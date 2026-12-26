@@ -37,9 +37,8 @@ export const Navigation: React.FC<Props> = ({
   return (
     <>
       <header
-        className="sticky top-0 z-50 h-14 border-b backdrop-blur-md transition-colors"
+        className="sticky top-0 z-50 h-14 border-b anye-glass-chrome transition-colors"
         style={{
-          backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 82%, transparent)',
           borderColor: 'var(--border-subtle)',
         }}
       >

@@ -121,7 +121,7 @@ export const Footer: React.FC<Props> = ({ showGrid, onToggleGrid, onNavigate }) 
               <li>自主地生活，自由地创造</li>
               <li>随遇而安 × 野蛮生长</li>
               <li>心有所安，志在旷野</li>
-              <li>Design.md V4.2</li>
+              <li>Design.md V4.3</li>
             </ul>
           </div>
 
@@ -130,8 +130,8 @@ export const Footer: React.FC<Props> = ({ showGrid, onToggleGrid, onNavigate }) 
               系统与 colophon
             </div>
             <ul className="flex flex-col gap-2 font-mono-meta" style={{ color: 'var(--text-secondary)' }}>
-              <li>Noto Serif SC · Inter</li>
-              <li>Instrument Serif · IBM Mono</li>
+              <li>KingHwaOldSong · Source Serif 4</li>
+              <li>PingFang · MiSans VF · DM Sans</li>
               <li>
                 <a
                   href="/llms.txt"

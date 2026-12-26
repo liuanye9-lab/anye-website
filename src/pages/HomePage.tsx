@@ -25,7 +25,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
   const [selectedSticker, setSelectedSticker] = useState<PersonalStickerItem | null>(null);
   const [windSway, setWindSway] = useState(false);
 
-  // Zero-Idle damped pointer parallax for flanking 3D stickers (stops rAF immediately when settled)
+  // Zero-Idle damped pointer parallax for flanking 3D stickers
   const leftRailRef = useRef<HTMLDivElement | null>(null);
   const rightRailRef = useRef<HTMLDivElement | null>(null);
 
@@ -63,7 +63,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
       if (window.innerWidth < 1024 || window.scrollY > window.innerHeight) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      tgtX = nx * 9;
+      tgtX = nx * 10;
       tgtY = ny * 6;
       if (rafId === null && !document.hidden) {
         rafId = window.requestAnimationFrame(tick);
@@ -86,7 +86,8 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
     return () => window.removeEventListener('anye:wind-gust', onGust);
   }, []);
 
-  const featuredWorks = WORKS.slice(0, 4);
+  const flagshipWork = WORKS[0]; // Personal OS
+  const secondaryWorks = WORKS.slice(1, 4); // Xiao Ye, form.LAY28.top, Enterprise AI
   const featuredArticles = ARTICLES.slice(0, 3);
   const recentNotes = NOTES.slice(0, 4);
 
@@ -99,11 +100,11 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
 
   return (
     <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
-      {/* 00 HERO — Poised First Fold + Scroll-Driven '破界入旷野' Horizon Portal */}
+      {/* 00 HERO — Scheme 2 Dual-Font Editorial Opening + Full-Bleed Wilderness Stage */}
       <section className="flex flex-col justify-between gap-6 pt-6 sm:pt-8">
         <div className="max-w-6xl w-full mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-            {/* Left Peripheral 3D Stickers (Desktop, damped pointer parallax, Zero-Idle) */}
+            {/* Left Peripheral 3D Stickers */}
             <div
               ref={leftRailRef}
               className="hidden lg:flex lg:col-span-2 flex-col items-center justify-between gap-4"
@@ -125,13 +126,12 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
               ))}
             </div>
 
-            {/* Center Editorial Identity — Visual Subtraction (no redundant eyebrow badge, zero orphan wrapping) */}
+            {/* Center Editorial Identity — KingHwaOldSong + Source Serif 4 × PingFang / MiSans VF */}
             <div className="lg:col-span-8 flex flex-col items-center text-center gap-6">
-              {/* Signature + Clean Bilingual Positioning */}
               <div className="flex flex-col items-center gap-3">
                 <AnyeSignature height={64} className="text-[var(--text-primary)]" />
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                  <span className="text-sm font-medium" style={{ color: 'var(--accent-primary)' }}>
+                  <span className="font-display-zh text-base sm:text-lg" style={{ color: 'var(--accent-primary)' }}>
                     自主地生活，自由地创造
                   </span>
                   <span className="hidden sm:inline text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -146,28 +146,28 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                 </div>
               </div>
 
-              {/* Balanced Two-Tone Statement (zero awkward mid-word orphan breaks, APCA-verified contrast) */}
+              {/* Dual-Font Signature Mix: Crisp PingFang/MiSans body × Poetic KingHwaOldSong highlights */}
               <div
-                className="max-w-2xl flex flex-col gap-2 text-lg sm:text-[22px] leading-[1.6] font-normal"
-                style={{ color: 'var(--text-muted)' }}
+                className="max-w-2xl flex flex-col gap-2 text-lg sm:text-[22px] leading-[1.65] font-normal"
+                style={{ color: 'var(--text-secondary)' }}
               >
                 <p>
                   你好，我是{' '}
-                  <strong className="font-medium text-[var(--text-primary)]">安野 Anye</strong>
+                  <span className="font-accent-em text-[1.14em]">安野 Anye</span>
                   ，也是 Lay。
                 </p>
                 <p className="text-pretty-zh" style={{ textWrap: 'balance' }}>
-                  从<strong className="font-medium text-[var(--text-primary)]">设计</strong>出发，走向{' '}
-                  <strong className="font-medium text-[var(--text-primary)] whitespace-nowrap">
+                  从 <span className="font-accent-em text-[1.14em]">设计</span> 出发，走向{' '}
+                  <span className="font-accent-em text-[1.14em] whitespace-nowrap">
                     AI、商业与组织
-                  </strong>
+                  </span>
                   ，
                   <br className="hidden sm:inline" />
                   把思考变成真实可验证的产品。
                 </p>
               </div>
 
-              {/* Clean, Balanced 4-Item Quick Entry Strip (Base-4 spacing, >=44px mobile touch targets, no stray punctuation) */}
+              {/* Clean 4-Item Quick Entry Bar */}
               <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
                 <button
                   type="button"
@@ -273,7 +273,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                 </div>
               )}
 
-              {/* Ergonomic Compact Index Strip (min-h >= 44px mobile / 32px desktop, BC-12 compliant) */}
+              {/* Ergonomic Compact Index Strip */}
               <div
                 className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
                 style={{ color: 'var(--text-muted)' }}
@@ -313,7 +313,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                 </button>
               </div>
 
-              {/* Mobile Personal Item Sticker Ribbon (with generous clearance so Orbling never overlaps) */}
+              {/* Mobile Personal Item Sticker Ribbon */}
               <div className="lg:hidden w-full overflow-x-auto pb-2">
                 <div className="inline-flex items-center gap-3 px-2">
                   {PERSONAL_STICKERS.map((item) => (
@@ -331,7 +331,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
               </div>
             </div>
 
-            {/* Right Peripheral 3D Stickers (Desktop, damped pointer parallax, Zero-Idle) */}
+            {/* Right Peripheral 3D Stickers */}
             <div
               ref={rightRailRef}
               className="hidden lg:flex lg:col-span-2 flex-col items-center justify-between gap-4"
@@ -355,14 +355,14 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
           </div>
         </div>
 
-        {/* VISIBLE IN FIRST FOLD: Scroll-Driven '破界入旷野' Horizon Portal with distant running silhouettes */}
+        {/* FULL-BLEED CINEMATIC HORIZON STAGE — Scroll-Driven '破界入旷野' */}
         <WildernessHorizonPortal onTriggerWind={onTriggerWind} />
       </section>
 
       {/* 00 何为安野 · 双态世界观与以终为始路径 */}
       <AnYeManifesto onNavigate={onNavigate} onTriggerWind={onTriggerWind} />
 
-      {/* 01 我正在做什么 */}
+      {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento (breaks generic 3-equal-card template!) */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
@@ -374,52 +374,96 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
               我正在做什么
             </h2>
           </div>
-          <span style={{ color: 'var(--text-muted)' }}>NOW</span>
+          <span style={{ color: 'var(--text-muted)' }}>NOW · BENTO</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {DOING_NOW.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.targetPage)}
-              className="anye-card anye-press group w-full h-full p-6 rounded-[20px] border text-left cursor-pointer"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              <span className="anye-press-inner flex flex-col gap-3">
-                <span className="flex items-center justify-between text-xs font-mono-meta">
-                  <span style={{ color: 'var(--text-muted)' }}>{item.index}</span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Flagship Focus (Left 7 Columns) */}
+          <button
+            type="button"
+            onClick={() => onNavigate(DOING_NOW[0].targetPage, 'personal-os')}
+            className="anye-card anye-press group md:col-span-7 p-6 sm:p-8 rounded-[24px] border text-left cursor-pointer flex flex-col justify-between gap-6"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
+            <span className="anye-press-inner flex flex-col gap-4">
+              <span className="flex items-center justify-between text-xs font-mono-meta">
+                <span style={{ color: 'var(--text-muted)' }}>{DOING_NOW[0].index} · 核心主线</span>
+                <span
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full"
+                  style={{
+                    backgroundColor: 'var(--bg-accent-subtle)',
+                    color: 'var(--accent-primary)',
+                  }}
+                >
                   <span
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full"
-                    style={{
-                      backgroundColor: 'var(--bg-accent-subtle)',
-                      color: 'var(--accent-primary)',
-                    }}
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
-                    />
-                    {item.status}
-                  </span>
-                </span>
-                <span className="font-display-zh text-lg sm:text-xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2">
-                  <span>{item.title}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 transition-opacity group-hover:opacity-100" />
-                </span>
-                <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-                  {item.summary}
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: 'var(--accent-primary)' }}
+                  />
+                  {DOING_NOW[0].status}
                 </span>
               </span>
-            </button>
-          ))}
+              <span className="font-display-zh text-2xl sm:text-3xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2">
+                <span>{DOING_NOW[0].title}</span>
+                <ArrowUpRight className="w-5 h-5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+              <span className="text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                {DOING_NOW[0].summary}
+              </span>
+            </span>
+
+            <span
+              className="pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+            >
+              <span>Human OS · Agent OS · Harness</span>
+              <span style={{ color: 'var(--accent-primary)' }}>查看原型记录 →</span>
+            </span>
+          </button>
+
+          {/* Companion Pair (Right 5 Columns Stacked) */}
+          <div className="md:col-span-5 flex flex-col gap-6">
+            {DOING_NOW.slice(1).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.targetPage)}
+                className="anye-card anye-press group flex-1 p-6 rounded-[24px] border text-left cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-subtle)',
+                }}
+              >
+                <span className="anye-press-inner flex flex-col gap-3">
+                  <span className="flex items-center justify-between text-xs font-mono-meta">
+                    <span style={{ color: 'var(--text-muted)' }}>{item.index}</span>
+                    <span
+                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full"
+                      style={{
+                        backgroundColor: 'var(--bg-accent-subtle)',
+                        color: 'var(--accent-primary)',
+                      }}
+                    >
+                      {item.status}
+                    </span>
+                  </span>
+                  <span className="font-display-zh text-xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2">
+                    <span>{item.title}</span>
+                    <ArrowUpRight className="w-4 h-4 opacity-50 transition-opacity group-hover:opacity-100" />
+                  </span>
+                  <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                    {item.summary}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 02 精选作品 */}
+      {/* 02 精选作品 — Flagship Editorial Split + 3-Item Curated Gallery */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
@@ -431,13 +475,63 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
               精选作品与实践
             </h2>
           </div>
-          <span style={{ color: 'var(--text-muted)' }}>
-            {featuredWorks.length} / {WORKS.length}
-          </span>
+          <span style={{ color: 'var(--text-muted)' }}>4 / {WORKS.length}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredWorks.map((work) => (
+        {/* Flagship 7:5 Feature Showcase */}
+        <article className="anye-surface-plate rounded-[24px] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border" style={{ borderColor: 'var(--border-subtle)' }}>
+          <button
+            type="button"
+            onClick={() => onNavigate('works', flagshipWork.id)}
+            className="lg:col-span-7 w-full text-left overflow-hidden rounded-[16px] cursor-pointer group"
+            aria-label={`查看作品详情：${flagshipWork.title}`}
+          >
+            <div className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
+              <WorkMotif motif={flagshipWork.visualMotif} title={flagshipWork.title} />
+            </div>
+          </button>
+
+          <div className="lg:col-span-5 flex flex-col gap-4 px-2">
+            <div className="flex items-center justify-between gap-2 text-xs font-mono-meta">
+              <span style={{ color: 'var(--text-muted)' }}>{flagshipWork.index} · FEATURED</span>
+              <span
+                className="px-3 py-1 rounded-full"
+                style={{
+                  backgroundColor: 'var(--bg-accent-subtle)',
+                  color: 'var(--accent-primary)',
+                }}
+              >
+                {flagshipWork.status}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('works', flagshipWork.id)}
+              className="min-h-[44px] sm:min-h-[36px] text-left cursor-pointer group inline-flex items-center"
+            >
+              <h3 className="font-display-zh text-2xl sm:text-3xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                {flagshipWork.title}
+              </h3>
+            </button>
+            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              {flagshipWork.subtitle}
+            </p>
+            <p className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+              {flagshipWork.paragraphs[1]}
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
+              {flagshipWork.tags.map((t) => (
+                <span key={t} className="px-3 py-1 rounded-full border" style={{ borderColor: 'var(--border-subtle)' }}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        {/* Secondary 3-Column Curated Works Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {secondaryWorks.map((work) => (
             <article key={work.id} className="group flex flex-col gap-4">
               <button
                 type="button"
@@ -450,11 +544,11 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                 </div>
               </button>
               <div className="flex flex-col gap-2 px-1">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onNavigate('works', work.id)}
-                    className="min-h-[44px] sm:min-h-[32px] text-left text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[32px] text-left font-display-zh text-lg font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     {work.id === 'xiao-ye' && <OrblingMini size={16} />}
                     <span>{work.title}</span>
@@ -470,15 +564,12 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                         color: 'var(--accent-primary)',
                       }}
                     >
-                      <span>访问站点</span>
+                      <span>访问</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
-                    <span
-                      className="font-mono-meta text-xs shrink-0"
-                      style={{ color: 'var(--accent-primary)' }}
-                    >
-                      {work.status}
+                    <span className="font-mono-meta text-xs shrink-0" style={{ color: 'var(--accent-primary)' }}>
+                      {work.index}
                     </span>
                   )}
                 </div>
@@ -539,10 +630,10 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                   <span>·</span>
                   <span>{art.readTime}</span>
                 </span>
-                <span className="font-display-zh text-xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                <span className="font-display-zh text-xl sm:text-2xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                   {art.title}
                 </span>
-                <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                <span className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
                   {art.excerpt}
                 </span>
               </button>
@@ -580,7 +671,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
                     <span style={{ color: 'var(--text-muted)' }}>{note.date}</span>
                     <span style={{ color: 'var(--accent-primary)' }}>{note.topic}</span>
                   </span>
-                  <span className="text-sm leading-[1.75] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                  <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
                     {note.content}
                   </span>
                 </button>
@@ -599,7 +690,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
         </div>
       </section>
 
-      {/* 04 愿景与价值交换 */}
+      {/* 04 愿景与价值交换 — Editorial 5:7 Asymmetric Split */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           id="value-exchange"
@@ -615,79 +706,80 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
           <span style={{ color: 'var(--text-muted)' }}>VISION &amp; EXCHANGE</span>
         </div>
 
-        <div className="max-w-3xl flex flex-col gap-4">
-          <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug font-medium text-[var(--text-primary)]">
-            {VALUE_EXCHANGE.visionHeadline}
-          </h3>
-          <div className="flex flex-col gap-3 text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-            {VALUE_EXCHANGE.visionBody.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="anye-surface-plate p-6 sm:p-8 rounded-[20px] flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h4 className="text-base font-medium text-[var(--text-primary)]">我可以提供</h4>
-              <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
-                OFFER
-              </span>
-            </div>
-            <ul className="flex flex-col gap-3 text-sm leading-[1.75]" style={{ color: 'var(--text-secondary)' }}>
-              {VALUE_EXCHANGE.offer.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                    style={{ backgroundColor: 'var(--accent-primary)' }}
-                  />
-                  <span>{item}</span>
-                </li>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 5-col Vision Statement */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug font-medium text-[var(--text-primary)]">
+              {VALUE_EXCHANGE.visionHeadline}
+            </h3>
+            <div className="flex flex-col gap-3 text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+              {VALUE_EXCHANGE.visionBody.map((line, i) => (
+                <p key={i}>{line}</p>
               ))}
-            </ul>
-          </div>
-
-          <div className="anye-surface-plate p-6 sm:p-8 rounded-[20px] flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <h4 className="text-base font-medium text-[var(--text-primary)]">我愿意寻找与购买</h4>
-              <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
-                SEEK
-              </span>
             </div>
-            <ul className="flex flex-col gap-3 text-sm leading-[1.75]" style={{ color: 'var(--text-secondary)' }}>
-              {VALUE_EXCHANGE.seek.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                    style={{ backgroundColor: 'var(--text-muted)' }}
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sm leading-relaxed max-w-2xl" style={{ color: 'var(--text-muted)' }}>
-            {VALUE_EXCHANGE.note}
-          </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('about')}
-            className="anye-press group min-h-[44px] sm:min-h-[40px] shrink-0 self-start sm:self-auto cursor-pointer"
-          >
-            <span
-              className="anye-press-inner inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-medium transition-opacity hover:opacity-90"
-              style={{
-                backgroundColor: 'var(--accent-primary)',
-                color: 'var(--text-on-accent)',
-              }}
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              {VALUE_EXCHANGE.note}
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="anye-press group self-start min-h-[44px] sm:min-h-[40px] cursor-pointer"
             >
-              <span>了解我与交流方式</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </span>
-          </button>
+              <span
+                className="anye-press-inner inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-medium transition-opacity hover:opacity-90"
+                style={{
+                  backgroundColor: 'var(--accent-primary)',
+                  color: 'var(--text-on-accent)',
+                }}
+              >
+                <span>了解我与交流方式</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </button>
+          </div>
+
+          {/* Right 7-col Stacked Tonal Surface Plates */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="anye-surface-plate p-6 sm:p-8 rounded-[24px] flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <h4 className="font-display-zh text-lg font-medium text-[var(--text-primary)]">我可以提供</h4>
+                <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
+                  OFFER
+                </span>
+              </div>
+              <ul className="flex flex-col gap-3 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+                {VALUE_EXCHANGE.offer.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0"
+                      style={{ backgroundColor: 'var(--accent-primary)' }}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="anye-surface-plate p-6 sm:p-8 rounded-[24px] flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <h4 className="font-display-zh text-lg font-medium text-[var(--text-primary)]">我愿意寻找与购买</h4>
+                <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                  SEEK
+                </span>
+              </div>
+              <ul className="flex flex-col gap-3 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+                {VALUE_EXCHANGE.seek.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0"
+                      style={{ backgroundColor: 'var(--text-muted)' }}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -695,7 +787,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <OrblingDivider label="ANYE SPACE" />
         <div className="text-center flex flex-col items-center gap-3">
-          <p className="font-display-zh text-xl sm:text-2xl text-[var(--text-primary)] tracking-wide">
+          <p className="font-display-zh text-2xl sm:text-3xl text-[var(--text-primary)] tracking-wide">
             心有所安，志在旷野。
           </p>
           <p className="text-sm" style={{ color: 'var(--text-muted)' }}>

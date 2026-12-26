@@ -1,47 +1,51 @@
 /* ==========================================================================
-   安野 Anye Space · Brand Design Tokens (V4.2 — APCA Perceptual Contrast Verified)
-   Default Theme: Deep Ink (Dark) | Pull-Cord Lamp Toggle -> Warm Paper (Light)
+   安野 Anye Space · Brand Design Tokens (V4.3 — Scheme 2 Apple Precision × Editorial)
+   Typography: KingHwaOldSong + Source Serif 4 (Display/Key) × PingFang / MiSans VF / DM Sans (Body)
+   Atmosphere: Obsidian Deep Ink (Dark) <-> Warm Alabaster Gallery (Light)
+   All contrast pairs verified with APCA |Lc| >= 68
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
   /* Core Brand Primitives */
-  --anye-ink: #171917;
-  --anye-paper: #F5F3EF;
+  --anye-ink: #101210;
+  --anye-paper: #F7F5F0;
   --anye-wild: #53664A;
   --anye-wild-soft: #8BA67B;
-  --anye-wild-dark: #B1CF9F;
-  --anye-stone: #C2C9BE;
+  --anye-wild-dark: #B5D4A3;
+  --anye-stone: #C4CBC0;
 
-  /* Semantic Surfaces (Default: Warm Deep Ink — Higher = Brighter) */
-  --bg-canvas: #141614;
-  --bg-surface: #1C1F1C;
-  --bg-elevated: #242824;
-  --bg-accent-subtle: #20281E;
+  /* Semantic Surfaces (Obsidian Deep Ink — Higher Elevation = Brighter) */
+  --bg-canvas: #101210;
+  --bg-surface: #181B18;
+  --bg-elevated: #212521;
+  --bg-accent-subtle: #1E271C;
+  --surface-glass: rgba(16, 18, 16, 0.76);
 
-  /* Semantic Text (APCA |Lc| >= 68 Verified across Canvas, Surface & Elevated) */
-  --text-primary: #F2F0EA;       /* APCA |Lc| 97.2 on #141614 */
-  --text-secondary: #D4D9D1;     /* APCA |Lc| 80.7 on #1C1F1C */
-  --text-muted: #C2C9BE;         /* APCA |Lc| 70+  on #141614 & #1C1F1C */
-  --text-on-accent: #131613;     /* APCA |Lc| 72+  on #B1CF9F */
+  /* Semantic Text (APCA |Lc| >= 70 Verified across Canvas, Surface & Elevated) */
+  --text-primary: #F4F3EE;       /* APCA |Lc| ~99 on #101210 */
+  --text-secondary: #D6DBD3;     /* APCA |Lc| ~83 on #181B18 */
+  --text-muted: #C2C9BE;         /* APCA |Lc| ~71 on #181B18 */
+  --text-on-accent: #101310;     /* APCA |Lc| ~75 on #B5D4A3 */
 
   /* Semantic Accent & Interactive */
-  --accent-primary: #B1CF9F;       /* APCA |Lc| 71+ on #141614, 68+ on #20281E */
-  --accent-primary-hover: #C2DDB2;
-  --accent-fill: #53664A;          /* Constant Brand Badge Green (#F5F3EF fg) */
-  --focus-ring: #B1CF9F;
+  --accent-primary: #B5D4A3;       /* Crisp luminous wilderness sage */
+  --accent-primary-hover: #C6E2B6;
+  --accent-fill: #53664A;
+  --focus-ring: #B5D4A3;
 
-  /* Semantic Borders & Hairlines (Subtle Surface Separation) */
-  --border-subtle: rgba(242, 240, 234, 0.08);
-  --border-strong: rgba(242, 240, 234, 0.16);
-  --rim-highlight: rgba(255, 255, 255, 0.06);
+  /* Semantic Borders & Specular Rim */
+  --border-subtle: rgba(244, 243, 238, 0.08);
+  --border-strong: rgba(244, 243, 238, 0.16);
+  --rim-highlight: rgba(255, 255, 255, 0.07);
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -16px rgba(0, 0, 0, 0.45);
   --decor-stone: #5B605A;
 
-  /* Typography Stack (V4.1 Frozen — Editorial Mix, SIL OFL 1.1) */
-  --font-display-zh: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-display-en: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-wordmark-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  /* Typography Stack (Scheme 2 — Apple Precision × Poetic Editorial) */
+  --font-display-zh: "Source Serif 4", "KingHwaOldSong", Georgia, serif;
+  --font-display-en: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-wordmark-zh: -apple-system, BlinkMacSystemFont, "PingFang SC", "MiSans VF", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "DM Sans", "PingFang SC", "MiSans VF", "Hiragino Sans GB", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
   /* Motion Tokens (Fluid Interfaces & Zero-Idle Discipline) */
@@ -53,28 +57,30 @@
 }
 
 [data-theme="light"] {
-  /* Semantic Surfaces (Lamp-On: Warm Paper) */
-  --bg-canvas: #F5F3EF;
-  --bg-surface: #EAE7DF;
+  /* Semantic Surfaces (Warm Alabaster Gallery — Crisp White Cards over Sunlit Paper) */
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
   --bg-elevated: #FAF9F6;
-  --bg-accent-subtle: #E3EBE0;
+  --bg-accent-subtle: #E6EFE2;
+  --surface-glass: rgba(246, 244, 239, 0.78);
 
-  /* Semantic Text (APCA |Lc| >= 74 Verified on #F5F3EF & #EAE7DF) */
-  --text-primary: #171917;       /* APCA |Lc| 97.4 */
-  --text-secondary: #373C36;     /* APCA |Lc| 81.9 */
-  --text-muted: #495048;         /* APCA |Lc| 74.6 on #EAE7DF, 81.7 on #F5F3EF */
-  --text-on-accent: #F7F6F2;     /* APCA |Lc| 89.2 on #3B4E33 */
+  /* Semantic Text (APCA |Lc| >= 74 Verified on #F6F4EF & #FFFFFF) */
+  --text-primary: #161816;
+  --text-secondary: #373C36;
+  --text-muted: #4A5149;
+  --text-on-accent: #F7F6F2;
 
   /* Semantic Accent & Interactive */
-  --accent-primary: #3B4E33;       /* APCA |Lc| 83.7 on #F5F3EF, 77.5 on #E3EBE0 */
-  --accent-primary-hover: #2E3F27;
-  --accent-fill: #3B4E33;
-  --focus-ring: #3B4E33;
+  --accent-primary: #374B30;
+  --accent-primary-hover: #2A3B24;
+  --accent-fill: #374B30;
+  --focus-ring: #374B30;
 
-  /* Semantic Borders & Hairlines */
-  --border-subtle: rgba(23, 25, 23, 0.08);
-  --border-strong: rgba(23, 25, 23, 0.16);
-  --rim-highlight: rgba(255, 255, 255, 0.65);
+  /* Semantic Borders & Physical Key-Light Shadow */
+  --border-subtle: rgba(22, 24, 22, 0.08);
+  --border-strong: rgba(22, 24, 22, 0.16);
+  --rim-highlight: rgba(255, 255, 255, 0.9);
+  --shadow-surface: 0 1px 2px rgba(22, 24, 22, 0.04), 0 10px 28px -12px rgba(22, 24, 22, 0.08);
   --decor-stone: #A5A8A3;
 }
 

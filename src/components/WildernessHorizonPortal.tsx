@@ -6,11 +6,11 @@ interface Props {
 }
 
 /* Authored Kinetic Moment (Core 05 §1):
-   '破界入旷野' — Scroll-driven horizon expansion with ultra-minimal distant running silhouettes.
+   Cinema-scale '破界入旷野' — Near-full-bleed horizon stage expanding outward on native scroll,
+   carrying 3 layered micro-scale backlit running silhouettes striding freely across the distant ridge.
    - Pure GPU transforms only (zero layout reflow, zero scrolljacking)
    - Strict Zero-Idle discipline: rAF runs ONLY while catching up to scroll target, then terminates */
 export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef(0);
   const targetRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -26,11 +26,11 @@ export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const applyVisuals = (p: number) => {
-      // Smoothly expand from poised Anchor frame (0.93) to boundless Wilderness (1.0)
-      const frameScale = 0.93 + p * 0.07;
-      const imgScale = 1.03 + p * 0.09;
-      const imgShiftX = p * -14;
-      const runnerShiftX = p * 54;
+      // Smoothly expand from poised Anchor frame (0.90) to boundless Wilderness (1.00)
+      const frameScale = 0.90 + p * 0.10;
+      const imgScale = 1.03 + p * 0.11;
+      const imgShiftX = p * -18;
+      const runnerShiftX = p * 74;
 
       if (frameRef.current) {
         frameRef.current.style.transform = `scale3d(${frameScale}, 1, 1)`;
@@ -62,8 +62,7 @@ export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
     };
 
     const onScroll = () => {
-      const y = window.scrollY;
-      targetRef.current = Math.min(1, Math.max(0, y / 380));
+      targetRef.current = Math.min(1, Math.max(0, window.scrollY / 400));
       if (rafRef.current === null && !document.hidden) {
         rafRef.current = window.requestAnimationFrame(tick);
       }
@@ -76,8 +75,7 @@ export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
       }
     };
 
-    // Apply initial poised state synchronously (zero idle loop on load)
-    const initialP = Math.min(1, Math.max(0, window.scrollY / 380));
+    const initialP = Math.min(1, Math.max(0, window.scrollY / 400));
     progressRef.current = initialP;
     targetRef.current = initialP;
     applyVisuals(initialP);
@@ -101,14 +99,14 @@ export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full max-w-5xl mx-auto px-4 sm:px-8">
-      {/* Concentric outer container: R_outer = 24px, Padding = 8px -> R_inner = 16px (BC-03) */}
+    <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-8">
+      {/* Concentric outer container: R_outer = 28px, Padding = 8px -> R_inner = 20px (BC-03 exact) */}
       <div
         ref={frameRef}
-        className="anye-surface-plate rounded-[24px] p-2 border origin-center"
+        className="anye-surface-plate rounded-[28px] p-2 border origin-center"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <div className="relative rounded-[16px] overflow-hidden aspect-[16/6] sm:aspect-[24/5] bg-[#1A201A]">
+        <div className="relative rounded-[20px] overflow-hidden aspect-[16/7] sm:aspect-[24/6] bg-[#181E18]">
           {/* Windswept Prairie Horizon Photograph */}
           <img
             ref={imgRef}
@@ -118,80 +116,100 @@ export const WildernessHorizonPortal: React.FC<Props> = ({ onTriggerWind }) => {
             className="w-full h-full object-cover object-center block"
           />
 
-          {/* Atmospheric dark scrim for high-contrast APCA legibility in both themes */}
+          {/* Layered Dusk/Dawn Atmospheric Scrim (preserves luminous golden sky + APCA text contrast) */}
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, rgba(16,19,16,0.82) 0%, rgba(16,19,16,0.34) 48%, rgba(16,19,16,0.72) 100%)',
+                'linear-gradient(90deg, rgba(14,17,14,0.82) 0%, rgba(14,17,14,0.22) 48%, rgba(14,17,14,0.68) 100%)',
             }}
           />
 
-          {/* Tiny poetic running silhouettes along the distant grassland ridge */}
+          {/* Three layered micro-scale backlit running silhouettes along the distant grassland crest */}
           <div
             ref={runnersRef}
             aria-hidden="true"
-            className={`absolute bottom-[13%] left-[52%] sm:left-[56%] flex items-end gap-5 pointer-events-none ${
+            className={`absolute bottom-[12%] left-[48%] sm:left-[53%] flex items-end gap-6 pointer-events-none ${
               gusting ? 'animate-runner-gust' : ''
             }`}
           >
-            {/* Lead runner silhouette (tiny, restrained, atmospheric backlit ink) */}
+            {/* Lead runner */}
             <svg
-              width="20"
-              height="20"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
-              className="opacity-85 drop-shadow-[0_1px_4px_rgba(220,235,212,0.35)]"
+              className="opacity-90 drop-shadow-[0_1px_4px_rgba(230,242,222,0.4)]"
             >
-              <circle cx="15.5" cy="5.5" r="1.9" fill="#172017" />
+              <circle cx="15.5" cy="5.5" r="1.9" fill="#141C14" />
               <path
                 d="M13.8 8.3l-2.6 2.9 2.9 2.4-1.4 5.2M11.6 11.4l-4.2-1.1M13.5 9.2l4.2 1.2M10.8 13.7l-4.1 3.7"
-                stroke="#172017"
+                stroke="#141C14"
                 strokeWidth="2.1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            {/* Companion runner slightly further in the distance */}
+            {/* Second runner slightly behind */}
             <svg
-              width="14"
-              height="14"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
-              className="opacity-65 -mb-0.5"
+              className="opacity-72"
             >
-              <circle cx="15.5" cy="5.5" r="2" fill="#1D271D" />
+              <circle cx="15.5" cy="5.5" r="2" fill="#1A241A" />
               <path
                 d="M13.8 8.5l-2.7 2.8 2.8 2.5-1.6 4.8M11.5 11.4l-4-1.2M13.6 9.3l3.9 1.4M10.7 13.8l-3.9 3.5"
-                stroke="#1D271D"
+                stroke="#1A241A"
                 strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {/* Distant third runner on the far ridge */}
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="hidden sm:block opacity-55"
+            >
+              <circle cx="15.5" cy="5.5" r="2.2" fill="#202B20" />
+              <path
+                d="M13.8 8.5l-2.7 2.8 2.8 2.5-1.6 4.8M11.5 11.4l-4-1.2M13.6 9.3l3.9 1.4M10.7 13.8l-3.9 3.5"
+                stroke="#202B20"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           </div>
 
-          {/* Crisp Editorial Overlay */}
-          <div className="absolute inset-0 px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
-            <div className="space-y-1 text-left">
-              <div className="font-mono-meta text-xs tracking-[0.14em] uppercase text-[#DDE8D6]">
+          {/* Crisp Editorial Overlay in KingHwaOldSong + Source Serif 4 */}
+          <div className="absolute inset-0 px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-1 text-left">
+              <span className="font-mono-meta text-xs tracking-[0.16em] uppercase text-[#DCE9D4]">
                 ANCHOR × WILDERNESS
-              </div>
-              <p className="font-display-zh text-sm sm:text-lg text-[#F6F5F0] leading-snug">
-                心有所安，志在旷野。向下滚动，推门迎风。
+              </span>
+              <p className="font-display-zh text-lg sm:text-2xl text-[#F7F6F1] leading-snug">
+                心有所安，志在旷野。
               </p>
+              <span className="hidden sm:inline text-xs text-[#E4ECE0]">
+                向下滚动，让视野从书房锚点奔向无边草原。
+              </span>
             </div>
 
             <button
               type="button"
               onClick={onTriggerWind}
-              className="anye-press min-h-[44px] sm:min-h-[36px] shrink-0 cursor-pointer"
+              className="anye-press min-h-[44px] sm:min-h-[40px] shrink-0 cursor-pointer"
               aria-label="吹一阵旷野的风（快捷键 W）"
             >
-              <span className="anye-press-inner inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono-meta bg-[#151A15]/85 text-[#F2F4EE] border border-[#B1CF9F]/45 hover:border-[#B1CF9F] transition-colors">
-                <Wind className="w-3.5 h-3.5 text-[#B1CF9F]" />
-                <span className="hidden sm:inline">吹一阵风 · W</span>
+              <span className="anye-press-inner inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono-meta bg-[#131813]/85 text-[#F4F6F0] border border-[#B5D4A3]/50 hover:border-[#B5D4A3] transition-colors">
+                <Wind className="w-4 h-4 text-[#B5D4A3]" />
+                <span className="hidden sm:inline">吹一阵旷野的风 · W</span>
                 <span className="sm:hidden">吹风</span>
               </span>
             </button>
