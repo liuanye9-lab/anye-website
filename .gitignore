@@ -22,3 +22,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Independent sub-project: FORM (form.lay28.top) — has its own Git repo inside form/repo
+form/
