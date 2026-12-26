@@ -22,6 +22,10 @@
       color var(--duration-theme) var(--ease-poised);
   }
 
+  [data-theme="dark"] body {
+    letter-spacing: 0.008em;
+  }
+
   ::selection {
     background-color: var(--accent-primary);
     color: var(--text-on-accent);
@@ -30,67 +34,111 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
-/* Ultra-subtle studio grain — pure, calm, zero noisy background effects */
+/* Pure, ultra-subtle studio grain — calm, zero noisy background clutter */
 [data-theme="dark"] .anye-canvas-texture {
-  background-image: radial-gradient(rgba(240, 237, 230, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(242, 240, 234, 0.032) 1px, transparent 0);
   background-size: 32px 32px;
 }
 
 [data-theme="light"] .anye-canvas-texture {
   background-image: radial-gradient(rgba(23, 25, 23, 0.025) 1px, transparent 0);
-  background-size: 28px 28px;
+  background-size: 32px 32px;
 }
 
-/* Typography utilities matching Design.md V4.1 */
+/* Typography utilities matching Design.md V4.2 & Core 03 */
 .font-display-zh {
   font-family: var(--font-display-zh);
+  text-wrap: balance;
 }
 .font-display-en {
   font-family: var(--font-display-en);
+  text-wrap: balance;
 }
 .font-wordmark-zh {
   font-family: var(--font-wordmark-zh);
   letter-spacing: 0.14em;
-  font-weight: 300;
+  font-weight: 400;
 }
 .font-mono-meta {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+.text-pretty-zh {
+  text-wrap: pretty;
+}
+
+/* Surfaces over Borders (Core 01 & 02): Higher = Brighter + subtle top specular rim */
+.anye-surface-plate {
+  background-color: var(--bg-surface);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
+
+/* Stationary Hit-Box Card (BC-17 compliant: outer trigger never moves on hover!) */
+.anye-card {
+  position: relative;
+  transition:
+    border-color 220ms var(--ease-poised),
+    background-color 220ms var(--ease-poised),
+    box-shadow 240ms var(--ease-poised);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
+.anye-card:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 52%, var(--border-subtle));
+}
+[data-theme="dark"] .anye-card:hover {
+  background-color: color-mix(in srgb, var(--bg-elevated) 72%, var(--bg-surface));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+[data-theme="light"] .anye-card:hover {
+  background-color: var(--bg-elevated);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 24px -14px rgba(23, 25, 23, 0.12);
+}
+
+/* Instant tactile press micro-feedback on inner visual layer (80-100ms, Core 05) */
+.anye-press:active > .anye-press-inner {
+  transform: scale(0.975);
+}
+.anye-press-inner {
+  transition: transform var(--duration-press) var(--ease-poised);
+}
 
 /* Pull-cord elastic lamp switch */
 .lamp-cord-button {
-  transition: transform var(--duration-theme) var(--ease-poised);
+  transition: transform 240ms var(--ease-poised);
   transform-origin: top center;
 }
 .lamp-cord-button.is-pulling {
-  transform: translateY(16px);
-  transition: transform 130ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(14px);
+  transition: transform 110ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes lampRipple {
   0% {
-    transform: scale(0.8);
+    transform: scale(0.92);
     opacity: 0.65;
   }
   100% {
-    transform: scale(2.8);
+    transform: scale(2.4);
     opacity: 0;
   }
 }
 .animate-lamp-ripple {
-  animation: lampRipple 520ms var(--ease-poised) forwards;
+  animation: lampRipple 480ms var(--ease-poised) forwards;
 }
 
-/* Page & section entrance */
+/* Clean entrance (never from scale(0), Core 05 §2.2) */
 @keyframes fadeRise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -98,13 +146,13 @@
   }
 }
 .animate-settle {
-  animation: fadeRise 580ms var(--ease-poised) both;
+  animation: fadeRise 320ms var(--ease-poised) both;
 }
 
 @keyframes drawerRowIn {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(-10px);
   }
   to {
     opacity: 1;
@@ -112,56 +160,24 @@
   }
 }
 .animate-drawer-row {
-  animation: drawerRowIn 380ms var(--ease-poised) both;
+  animation: drawerRowIn 260ms var(--ease-poised) both;
 }
 
-/* Gentle micro-gravity levitation for personal stickers & Orbling desktop pet */
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-.animate-float-slow {
-  animation: gentleFloat 5.6s ease-in-out infinite;
-}
-.animate-float-delayed-1 {
-  animation: gentleFloat 6.4s ease-in-out 0.9s infinite;
-}
-.animate-float-delayed-2 {
-  animation: gentleFloat 7.0s ease-in-out 1.8s infinite;
-}
-
-/* Orbling desktop pet signature animations */
-@keyframes orblingBreathe {
-  0%, 100% {
-    transform: translateY(0px) rotate(-1.5deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(1.5deg);
-  }
-}
-.animate-orbling-float {
-  animation: orblingBreathe 4.2s ease-in-out infinite;
-}
-
+/* One-shot interaction animations only (Zero-Idle when stationary, BC-18 compliant!) */
 @keyframes orblingSquish {
   0% { transform: scale(1, 1); }
-  25% { transform: scale(1.16, 0.84) translateY(4px); }
-  55% { transform: scale(0.92, 1.12) translateY(-10px); }
-  80% { transform: scale(1.04, 0.97) translateY(-2px); }
+  25% { transform: scale(1.12, 0.88) translateY(3px); }
+  58% { transform: scale(0.94, 1.08) translateY(-6px); }
   100% { transform: scale(1, 1) translateY(0); }
 }
 .animate-orbling-squish {
-  animation: orblingSquish 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: orblingSquish 400ms var(--ease-poised);
 }
 
 @keyframes sparkleDrift {
   0% {
     opacity: 0;
-    transform: translate(0, 0) scale(0.4);
+    transform: translate(0, 0) scale(0.5);
   }
   25% {
     opacity: 1;
@@ -169,151 +185,106 @@
   }
   100% {
     opacity: 0;
-    transform: translate(calc(var(--sx, 0px) * 1.6), -42px) scale(0.5);
+    transform: translate(calc(var(--sx, 0px) * 1.5), -38px) scale(0.5);
   }
 }
 .animate-sparkle {
-  animation: sparkleDrift 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sparkleDrift 700ms var(--ease-poised) forwards;
 }
 
-/* Mini Orbling pulse for inline UI accents */
-@keyframes corePulse {
-  0%, 100% {
-    opacity: 0.72;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-.animate-core-pulse {
-  animation: corePulse 3.2s ease-in-out infinite;
-}
-
-/* Tactile card spotlight hover */
-.anye-card {
-  position: relative;
-  transition:
-    transform 300ms var(--ease-poised),
-    border-color 260ms var(--ease-poised),
-    background-color 260ms var(--ease-poised),
-    box-shadow 300ms var(--ease-poised);
-}
-.anye-card:hover {
-  border-color: color-mix(in srgb, var(--accent-primary) 48%, var(--border-subtle));
-  transform: translateY(-2px);
-}
-[data-theme="dark"] .anye-card:hover {
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(148, 179, 131, 0.12);
-}
-[data-theme="light"] .anye-card:hover {
-  box-shadow: 0 12px 28px -14px rgba(23, 25, 23, 0.12);
-}
-
-/* Scroll reveal helper */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 640ms var(--ease-poised), transform 640ms var(--ease-poised);
-}
-
-/* Wilderness Wind Gust Easter Egg */
+/* Transient Wilderness Wind Gust Easter Egg (only runs on user trigger, stops cleanly) */
 @keyframes windRibbonSweep {
   0% {
     opacity: 0;
-    transform: translateX(-35vw) scaleX(0.7);
+    transform: translateX(-35vw) scaleX(0.75);
   }
   25% {
-    opacity: 0.7;
+    opacity: 0.65;
   }
   100% {
     opacity: 0;
-    transform: translateX(115vw) scaleX(1.25);
+    transform: translateX(115vw) scaleX(1.2);
   }
 }
 .animate-wind-ribbon {
-  animation: windRibbonSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: windRibbonSweep 2s var(--ease-poised) forwards;
 }
 
 @keyframes windMoteDrift {
   0% {
     opacity: 0;
-    transform: translate3d(-4vw, 0, 0) scale(0.5);
+    transform: translate3d(-4vw, 0, 0) scale(0.6);
   }
   20% {
-    opacity: 0.9;
-    transform: translate3d(20vw, calc(var(--wy, -18px) * 0.5), 0) scale(1);
+    opacity: 0.85;
+    transform: translate3d(22vw, calc(var(--wy, -16px) * 0.5), 0) scale(1);
   }
-  60% {
-    opacity: 0.75;
-    transform: translate3d(62vw, var(--wy, -18px), 0) scale(1.05);
+  65% {
+    opacity: 0.7;
+    transform: translate3d(64vw, var(--wy, -16px), 0) scale(1.04);
   }
   100% {
     opacity: 0;
-    transform: translate3d(108vw, calc(var(--wy, -18px) * 1.4), 0) scale(0.4);
+    transform: translate3d(108vw, calc(var(--wy, -16px) * 1.35), 0) scale(0.5);
   }
 }
 .animate-wind-mote {
   animation-name: windMoteDrift;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-poised);
   animation-fill-mode: forwards;
 }
 
 @keyframes stickerWindSway {
   0% { transform: rotate(0deg) translateX(0px); }
-  28% { transform: rotate(7deg) translateX(8px); }
-  62% { transform: rotate(-3.5deg) translateX(-3px); }
+  30% { transform: rotate(6deg) translateX(6px); }
+  65% { transform: rotate(-3deg) translateX(-2px); }
   100% { transform: rotate(0deg) translateX(0px); }
 }
 .animate-sticker-sway {
-  animation: stickerWindSway 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: stickerWindSway 1.5s var(--ease-poised);
 }
 
-/* Adaptive monochrome brand logos (warm-ivory in Dark mode, deep ink in Light mode) */
+/* Tiny silhouette sprint pulse during wind gust */
+@keyframes silhouetteRunGust {
+  0% { transform: translateX(0px); }
+  45% { transform: translateX(18px); }
+  100% { transform: translateX(26px); }
+}
+.animate-runner-gust {
+  animation: silhouetteRunGust 2.2s var(--ease-poised);
+}
+
+/* Adaptive monochrome brand logos */
 .logo-mono {
-  transition: filter 240ms var(--ease-poised);
+  transition: filter 220ms var(--ease-poised);
 }
 [data-theme="dark"] .logo-mono {
-  filter: brightness(0) invert(0.94);
+  filter: brightness(0) invert(0.95);
 }
 [data-theme="light"] .logo-mono {
   filter: brightness(0) opacity(0.88);
 }
 
+/* Dignified prefers-reduced-motion: remove large travel, keep crisp 150ms opacity clarity */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-settle,
   .animate-drawer-row,
-  .animate-float-slow,
-  .animate-float-delayed-1,
-  .animate-float-delayed-2,
-  .animate-orbling-float,
   .animate-orbling-squish,
   .animate-sparkle,
-  .animate-core-pulse,
   .animate-lamp-ripple,
   .animate-wind-ribbon,
   .animate-wind-mote,
-  .animate-sticker-sway {
+  .animate-sticker-sway,
+  .animate-runner-gust {
     animation: none !important;
-  }
-  .reveal-hidden,
-  .reveal-visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
   .lamp-cord-button,
   .lamp-cord-button.is-pulling,
-  .anye-card:hover {
-    transition: none;
-    transform: none;
+  .anye-press-inner {
+    transition: opacity 150ms ease;
+    transform: none !important;
   }
 }

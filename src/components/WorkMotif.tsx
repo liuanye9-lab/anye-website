@@ -95,7 +95,7 @@ export const WorkMotif: React.FC<{ motif: WorkItem['visualMotif']; title?: strin
             className="absolute inset-x-0 top-1/2 h-px opacity-25"
             style={{ backgroundColor: 'var(--accent-primary)' }}
           />
-          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-meta" style={{ color: 'var(--text-muted)' }}>
+          <div className="relative z-10 flex items-center justify-between text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
             <span>{meta.label}</span>
             <span
               className="w-2 h-2 rounded-full"
@@ -104,13 +104,13 @@ export const WorkMotif: React.FC<{ motif: WorkItem['visualMotif']; title?: strin
           </div>
           <div className="relative z-10 flex items-end justify-between">
             <span
-              className="font-display-en italic text-xl sm:text-2xl opacity-75"
+              className="font-display-en italic text-xl sm:text-2xl opacity-85"
               style={{ color: 'var(--text-primary)' }}
             >
               {title}
             </span>
-            <span className="font-mono-meta text-[10px] opacity-65" style={{ color: 'var(--text-muted)' }}>
-              ARTWORK SLOT · AI COVER READY
+            <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+              EDITION PLATE
             </span>
           </div>
         </div>

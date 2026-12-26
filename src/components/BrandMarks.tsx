@@ -60,16 +60,16 @@ export const AnyeLockup: React.FC<{
     <button
       type="button"
       onClick={onClick}
-      className="group inline-flex items-center gap-2 text-[var(--text-primary)] cursor-pointer focus-visible:outline-none"
+      className="group min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-[var(--text-primary)] cursor-pointer"
       aria-label="返回安野首页"
     >
-      <AnyeBadge size={size === 'sm' ? 24 : 30} variant="wild" className="transition-transform duration-300 group-hover:scale-105" />
+      <AnyeBadge size={size === 'sm' ? 24 : 30} variant="wild" className="transition-transform duration-200 group-hover:scale-105" />
       <span className={`font-wordmark-zh leading-none ${textCls}`}>安野</span>
       <span
-        className="w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-125"
+        className="w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-125"
         style={{ backgroundColor: 'var(--accent-primary)' }}
       />
-      <AnyeSignature height={sigH} className="-mt-0.5 opacity-95" />
+      <AnyeSignature height={sigH} className="opacity-95" />
     </button>
   );
 };

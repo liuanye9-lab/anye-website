@@ -1,12 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-/* 1. Miniature Orbling UI Emblem — weaves the pure frosted-sphere + tilted halo ring
-      into micro UI details: Hero cursor, section dividers, reading progress tip, essay sign-offs */
+/* 1. Miniature Orbling UI Emblem — Zero-Idle (no infinite idle pulse loop!) */
 export const OrblingMini: React.FC<{
   size?: number;
   className?: string;
   pulse?: boolean;
-}> = ({ size = 20, className = '', pulse = true }) => (
+}> = ({ size = 20, className = '' }) => (
   <span
     className={`relative inline-flex items-center justify-center align-middle shrink-0 ${className}`}
     style={{ width: size, height: size }}
@@ -15,7 +14,7 @@ export const OrblingMini: React.FC<{
     <img
       src="/images/mascot/xiao-ye-orbling.png"
       alt=""
-      className={`w-full h-full object-contain block ${pulse ? 'animate-core-pulse' : ''}`}
+      className="w-full h-full object-contain block"
       draggable={false}
     />
   </span>
@@ -23,12 +22,12 @@ export const OrblingMini: React.FC<{
 
 /* 2. Anye Signature Section Divider — clean hairline + centered mini Orbling crest */
 export const OrblingDivider: React.FC<{ label?: string }> = ({ label }) => (
-  <div className="flex items-center gap-4 my-2" aria-hidden="true">
+  <div className="flex items-center gap-4 py-2" aria-hidden="true">
     <span className="flex-1 h-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
     <div className="inline-flex items-center gap-2">
-      <OrblingMini size={20} pulse={false} />
+      <OrblingMini size={20} />
       {label && (
-        <span className="font-mono-meta text-[10px] tracking-[0.2em] uppercase" style={{ color: 'var(--text-muted)' }}>
+        <span className="font-mono-meta text-xs tracking-[0.16em] uppercase" style={{ color: 'var(--text-muted)' }}>
           {label}
         </span>
       )}
@@ -75,46 +74,20 @@ export const ReadingProgressOrb: React.FC = () => {
           backgroundColor: 'var(--accent-primary)',
         }}
       >
-        <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 drop-shadow-[0_0_8px_rgba(148,179,131,0.75)]">
-          <OrblingMini size={16} pulse={false} />
+        <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2">
+          <OrblingMini size={16} />
         </span>
       </div>
     </div>
   );
 };
 
-/* 4. Smooth Scroll-Reveal Wrapper using IntersectionObserver */
+/* 4. Non-Flashing Scroll Wrapper (BC-16 compliant: NEVER hides content in opacity:0 flash-replay!)
+      Preserves clean semantic spacing without triggering scroll-flash-replay. */
 export const ScrollReveal: React.FC<{
   children: React.ReactNode;
   delayMs?: number;
   className?: string;
-}> = ({ children, delayMs = 0, className = '' }) => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`${visible ? 'reveal-visible' : 'reveal-hidden'} ${className}`}
-    >
-      {children}
-    </div>
-  );
-};
+}> = ({ children, className = '' }) => (
+  <div className={className}>{children}</div>
+);

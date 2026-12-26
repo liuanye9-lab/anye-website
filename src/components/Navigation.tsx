@@ -43,12 +43,12 @@ export const Navigation: React.FC<Props> = ({
           borderColor: 'var(--border-subtle)',
         }}
       >
-        <div className="max-w-5xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-4">
           <AnyeLockup onClick={() => handleSelect('home')} size="sm" />
 
-          <div className="flex items-center gap-5 sm:gap-6">
-            {/* Desktop single-row links (matching guizang.ai restraint) */}
-            <nav className="hidden md:flex items-center gap-6 text-[13px]" aria-label="主导航">
+          <div className="flex items-center gap-4 sm:gap-6">
+            {/* Desktop single-row links */}
+            <nav className="hidden md:flex items-center gap-4 text-[13px]" aria-label="主导航">
               {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => {
                 const isActive = activePage === item.id;
                 return (
@@ -56,7 +56,7 @@ export const Navigation: React.FC<Props> = ({
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item.id)}
-                    className="relative py-1 transition-colors cursor-pointer"
+                    className="relative min-h-[32px] px-2 py-1 transition-colors cursor-pointer hover:text-[var(--text-primary)]"
                     style={{
                       color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
                       fontWeight: isActive ? 500 : 400,
@@ -65,7 +65,7 @@ export const Navigation: React.FC<Props> = ({
                     {item.label}
                     {isActive && (
                       <span
-                        className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
+                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
                         style={{ backgroundColor: 'var(--accent-primary)' }}
                       />
                     )}
@@ -81,30 +81,30 @@ export const Navigation: React.FC<Props> = ({
                 title={windAmbient ? '关闭旷野风声' : '听听旷野的风（环境白噪音）'}
                 aria-label={windAmbient ? '关闭旷野风声' : '开启旷野风声'}
                 aria-pressed={windAmbient}
-                className="relative h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-mono-meta border transition-all cursor-pointer hover:border-[var(--accent-primary)]"
+                className="relative min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] px-3 rounded-full inline-flex items-center justify-center gap-2 text-xs font-mono-meta border transition-colors cursor-pointer hover:border-[var(--accent-primary)]"
                 style={{
                   backgroundColor: windAmbient ? 'var(--bg-accent-subtle)' : 'transparent',
                   borderColor: windAmbient ? 'var(--accent-primary)' : 'var(--border-subtle)',
                   color: windAmbient ? 'var(--accent-primary)' : 'var(--text-muted)',
                 }}
               >
-                <Wind className="w-3.5 h-3.5" strokeWidth={1.6} />
+                <Wind className="w-4 h-4" strokeWidth={1.6} />
                 <span className="hidden sm:inline">{windAmbient ? '听风中' : '听风'}</span>
                 {windAmbient && (
                   <span
-                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: 'var(--accent-primary)' }}
                   />
                 )}
               </button>
 
-              {/* Minimal two-line drawer button (echoing Screenshot 1 & 2) */}
+              {/* Minimal two-line drawer button */}
               <button
                 type="button"
                 onClick={() => onToggleDrawer(!drawerOpen)}
                 aria-expanded={drawerOpen}
                 aria-label={drawerOpen ? '关闭目录导航' : '打开编号目录导航'}
-                className="w-8 h-8 rounded-lg inline-flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer hover:bg-[var(--bg-surface)]"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg inline-flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer hover:bg-[var(--bg-surface)]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 {drawerOpen ? (

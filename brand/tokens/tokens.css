@@ -1,5 +1,5 @@
 /* ==========================================================================
-   安野 Anye Space · Frozen Brand Design Tokens (V4.1)
+   安野 Anye Space · Brand Design Tokens (V4.2 — APCA Perceptual Contrast Verified)
    Default Theme: Deep Ink (Dark) | Pull-Cord Lamp Toggle -> Warm Paper (Light)
    ========================================================================== */
 
@@ -10,30 +10,31 @@
   --anye-paper: #F5F3EF;
   --anye-wild: #53664A;
   --anye-wild-soft: #8BA67B;
-  --anye-wild-dark: #94B383;
-  --anye-stone: #A5A8A3;
+  --anye-wild-dark: #B1CF9F;
+  --anye-stone: #C2C9BE;
 
-  /* Semantic Surfaces (Default: Warm Deep Ink — Nocturnal Studio) */
-  --bg-canvas: #151715;
-  --bg-surface: #1D201D;
-  --bg-elevated: #252925;
-  --bg-accent-subtle: #222A20;
+  /* Semantic Surfaces (Default: Warm Deep Ink — Higher = Brighter) */
+  --bg-canvas: #141614;
+  --bg-surface: #1C1F1C;
+  --bg-elevated: #242824;
+  --bg-accent-subtle: #20281E;
 
-  /* Semantic Text (WCAG 2.1 AA/AAA Verified) */
-  --text-primary: #F0EDE6;       /* 15.49:1 AAA on #151715 */
-  --text-secondary: #B7BBB4;     /* 9.64:1  AAA on #151715 */
-  --text-muted: #8E938C;         /* 5.79:1  AA  on #151715 / 5.14:1 on #1D201D */
-  --text-on-accent: #151715;     /* 8.21:1  AAA on #94B383 */
+  /* Semantic Text (APCA |Lc| >= 68 Verified across Canvas, Surface & Elevated) */
+  --text-primary: #F2F0EA;       /* APCA |Lc| 97.2 on #141614 */
+  --text-secondary: #D4D9D1;     /* APCA |Lc| 80.7 on #1C1F1C */
+  --text-muted: #C2C9BE;         /* APCA |Lc| 70+  on #141614 & #1C1F1C */
+  --text-on-accent: #131613;     /* APCA |Lc| 72+  on #B1CF9F */
 
   /* Semantic Accent & Interactive */
-  --accent-primary: #94B383;       /* 8.21:1 AAA on #151715 */
-  --accent-primary-hover: #A8C499; /* 9.95:1 AAA on #151715 */
-  --accent-fill: #53664A;          /* Constant Brand Badge Green (#F5F3EF fg, 5.63:1 AA) */
-  --focus-ring: #94B383;
+  --accent-primary: #B1CF9F;       /* APCA |Lc| 71+ on #141614, 68+ on #20281E */
+  --accent-primary-hover: #C2DDB2;
+  --accent-fill: #53664A;          /* Constant Brand Badge Green (#F5F3EF fg) */
+  --focus-ring: #B1CF9F;
 
-  /* Semantic Borders & Hairlines */
-  --border-subtle: #282C28;
-  --border-strong: #3C423C;
+  /* Semantic Borders & Hairlines (Subtle Surface Separation) */
+  --border-subtle: rgba(242, 240, 234, 0.08);
+  --border-strong: rgba(242, 240, 234, 0.16);
+  --rim-highlight: rgba(255, 255, 255, 0.06);
   --decor-stone: #5B605A;
 
   /* Typography Stack (V4.1 Frozen — Editorial Mix, SIL OFL 1.1) */
@@ -43,42 +44,45 @@
   --font-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Motion Tokens (Settles to Stillness) */
-  --ease-poised: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-theme: 420ms;
-  --duration-morph: 680ms;
-  --duration-entrance: 900ms;
+  /* Motion Tokens (Fluid Interfaces & Zero-Idle Discipline) */
+  --ease-poised: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-press: 100ms;
+  --duration-theme: 360ms;
+  --duration-morph: 560ms;
+  --duration-entrance: 640ms;
 }
 
 [data-theme="light"] {
   /* Semantic Surfaces (Lamp-On: Warm Paper) */
   --bg-canvas: #F5F3EF;
-  --bg-surface: #ECE9E2;
+  --bg-surface: #EAE7DF;
   --bg-elevated: #FAF9F6;
-  --bg-accent-subtle: #E6ECE3;
+  --bg-accent-subtle: #E3EBE0;
 
-  /* Semantic Text (WCAG 2.1 AA/AAA Verified on #F5F3EF) */
-  --text-primary: #171917;       /* 15.95:1 AAA */
-  --text-secondary: #4B514B;     /* 7.56:1  AAA */
-  --text-muted: #626862;         /* 5.16:1  AA  */
-  --text-on-accent: #F5F3EF;     /* 5.63:1  AA on #53664A */
+  /* Semantic Text (APCA |Lc| >= 74 Verified on #F5F3EF & #EAE7DF) */
+  --text-primary: #171917;       /* APCA |Lc| 97.4 */
+  --text-secondary: #373C36;     /* APCA |Lc| 81.9 */
+  --text-muted: #495048;         /* APCA |Lc| 74.6 on #EAE7DF, 81.7 on #F5F3EF */
+  --text-on-accent: #F7F6F2;     /* APCA |Lc| 89.2 on #3B4E33 */
 
   /* Semantic Accent & Interactive */
-  --accent-primary: #53664A;       /* 5.63:1 AA on #F5F3EF */
-  --accent-primary-hover: #42523A; /* 7.72:1 AAA on #F5F3EF */
-  --accent-fill: #53664A;
-  --focus-ring: #53664A;
+  --accent-primary: #3B4E33;       /* APCA |Lc| 83.7 on #F5F3EF, 77.5 on #E3EBE0 */
+  --accent-primary-hover: #2E3F27;
+  --accent-fill: #3B4E33;
+  --focus-ring: #3B4E33;
 
-  /* Semantic Borders & Hairlines (Non-text Decor Only) */
-  --border-subtle: #E2DFD7;
-  --border-strong: #C6C4BC;
-  --decor-stone: #A5A8A3;        /* 2.17:1 — strictly non-text/hairline only */
+  /* Semantic Borders & Hairlines */
+  --border-subtle: rgba(23, 25, 23, 0.08);
+  --border-strong: rgba(23, 25, 23, 0.16);
+  --rim-highlight: rgba(255, 255, 255, 0.65);
+  --decor-stone: #A5A8A3;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-theme: 0ms;
-    --duration-morph: 0ms;
-    --duration-entrance: 0ms;
+    --duration-press: 0ms;
+    --duration-theme: 150ms;
+    --duration-morph: 150ms;
+    --duration-entrance: 150ms;
   }
 }

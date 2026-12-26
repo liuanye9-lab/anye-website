@@ -47,7 +47,10 @@ export const OrblingCompanion: React.FC<Props> = ({
   const [petCount, setPetCount] = useState(0);
   const [noteIdx, setNoteIdx] = useState(0);
   const [squishing, setSquishing] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  // Start tucked as a compact pill on narrow mobile screens (< 640px) so it never overlaps stickers/text
+  const [hidden, setHidden] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [sparkles, setSparkles] = useState<SparkleParticle[]>([]);
 
@@ -223,11 +226,11 @@ export const OrblingCompanion: React.FC<Props> = ({
           spawnSparkles();
         }}
         title="唤出光核小灵 · Orbling"
-        className="fixed bottom-5 right-5 z-30 px-3 py-1.5 rounded-full text-[11px] font-mono-meta border backdrop-blur-md cursor-pointer transition-all hover:scale-105 hover:border-[var(--accent-primary)] inline-flex items-center gap-2"
+        className="fixed bottom-4 right-4 z-30 min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full text-xs font-mono-meta border backdrop-blur-md cursor-pointer transition-colors hover:border-[var(--accent-primary)] inline-flex items-center gap-2"
         style={{
           backgroundColor: 'var(--bg-elevated)',
           borderColor: 'var(--border-strong)',
-          color: 'var(--text-secondary)',
+          color: 'var(--text-primary)',
         }}
       >
         <img
@@ -235,7 +238,7 @@ export const OrblingCompanion: React.FC<Props> = ({
           alt=""
           className="w-4 h-4 object-contain"
         />
-        <span>唤出光核小灵</span>
+        <span>光核小灵</span>
       </button>
     );
   }
@@ -304,7 +307,7 @@ export const OrblingCompanion: React.FC<Props> = ({
       style={{
         transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
       }}
-      className="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5 select-none"
+      className="fixed bottom-4 right-4 sm:right-6 z-40 flex flex-col items-end gap-3 select-none"
     >
       {/* Speech Bubble */}
       {bubble && (
@@ -419,32 +422,32 @@ export const OrblingCompanion: React.FC<Props> = ({
           ))}
         </div>
 
-        {/* Sleepy zZ indicator */}
+        {/* Sleepy zZ indicator (Zero-Idle: static calm text, no infinite pulse) */}
         {mood === 'sleepy' && (
           <span
-            className="font-mono-meta text-[10px] mb-0.5 mr-2 opacity-70 animate-pulse"
+            className="font-mono-meta text-xs mr-2 opacity-85"
             style={{ color: 'var(--accent-primary)' }}
           >
             zZ
           </span>
         )}
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {/* Quick Pet Status Pill on Hover */}
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-2.5 py-1 rounded-full text-[10px] font-mono-meta border backdrop-blur-md cursor-pointer hover:border-[var(--accent-primary)]"
+            className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 min-h-[32px] px-3 py-1 rounded-full text-xs font-mono-meta border backdrop-blur-md cursor-pointer hover:border-[var(--accent-primary)]"
             style={{
-              backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 90%, transparent)',
+              backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 92%, transparent)',
               borderColor: 'var(--border-strong)',
-              color: 'var(--text-muted)',
+              color: 'var(--text-primary)',
             }}
           >
             {moodLabel} · 菜单
           </button>
 
-          {/* The Pure Original Orbling Desktop Pet */}
+          {/* The Pure Original Orbling Desktop Pet (Zero-Idle when still, responsive on interaction!) */}
           <button
             type="button"
             onPointerDown={handlePointerDown}
@@ -455,45 +458,43 @@ export const OrblingCompanion: React.FC<Props> = ({
             }}
             title="点击摸一摸抽碎碎念 · 按住可拖动到任意角落 · 右键开桌宠菜单"
             aria-label="光核小灵 Orbling 桌宠（点击互动或拖动）"
-            className={`relative w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] flex items-center justify-center focus-visible:outline-none ${
-              mood === 'dragging' ? 'cursor-grabbing scale-110' : 'cursor-grab'
+            className={`relative w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] flex items-center justify-center ${
+              mood === 'dragging' ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
             {/* Soft Ambient Glow Aura */}
             <span
               aria-hidden="true"
-              className="absolute inset-2 rounded-full blur-xl transition-all duration-300"
+              className="absolute inset-2 rounded-full blur-xl transition-opacity duration-300"
               style={{
                 backgroundColor:
-                  mood === 'happy'
-                    ? 'rgba(148, 179, 131, 0.45)'
+                  mood === 'happy' || mood === 'breeze'
+                    ? 'rgba(177, 207, 159, 0.42)'
                     : theme === 'dark'
-                      ? 'rgba(148, 179, 131, 0.24)'
-                      : 'rgba(83, 102, 74, 0.14)',
+                      ? 'rgba(177, 207, 159, 0.22)'
+                      : 'rgba(59, 78, 51, 0.14)',
               }}
             />
-            <div
-              className={`relative w-full h-full ${
-                mood === 'dragging' ? '' : 'animate-orbling-float'
-              }`}
-            >
+            <div className="relative w-full h-full">
               <div
                 className={`w-full h-full transition-transform duration-300 ${
                   squishing ? 'animate-orbling-squish' : ''
                 }`}
                 style={{
                   transform:
-                    mood === 'breeze'
-                      ? 'perspective(260px) rotateZ(12deg) translateX(6px) scale(1.06)'
-                      : `perspective(260px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                    mood === 'dragging'
+                      ? 'scale(1.06)'
+                      : mood === 'breeze'
+                        ? 'perspective(260px) rotateZ(12deg) translateX(6px) scale(1.06)'
+                        : `perspective(260px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                 }}
               >
                 <img
                   src="/images/mascot/xiao-ye-orbling.png"
                   alt="光核小灵 · Orbling"
                   draggable={false}
-                  className={`w-full h-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] transition-opacity duration-500 ${
-                    mood === 'sleepy' ? 'opacity-75' : 'opacity-100'
+                  className={`w-full h-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] transition-opacity duration-300 ${
+                    mood === 'sleepy' ? 'opacity-80' : 'opacity-100'
                   }`}
                 />
               </div>

@@ -85,7 +85,7 @@ export const PullCordLamp: React.FC<Props> = ({
         onClick={handleClick}
         title={isDark ? '安 · 静夜灯下 — 拉灯前往「野 · 晨光旷野」（长按跟随系统）' : '野 · 晨光旷野 — 关灯回到「安 · 静夜灯下」（长按跟随系统）'}
         aria-label={isDark ? '开灯切换至晨光旷野暖白模式' : '关灯切换至静夜墨黑深色模式'}
-        className={`lamp-cord-button group flex flex-col items-center cursor-pointer focus-visible:outline-none ${
+        className={`lamp-cord-button group flex flex-col items-center cursor-pointer ${
           pulling ? 'is-pulling' : ''
         }`}
       >
@@ -105,19 +105,19 @@ export const PullCordLamp: React.FC<Props> = ({
             />
           )}
           <span
-            className="relative w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:scale-105"
+            className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-colors duration-200"
             style={{
               backgroundColor: isDark ? '#222721' : '#FAF9F6',
-              borderColor: isDark ? '#3F4A3D' : '#CFCBC2',
+              borderColor: isDark ? '#455143' : '#C9C5BC',
               boxShadow: isDark
-                ? '0 0 20px rgba(229, 193, 123, 0.28), 0 4px 12px rgba(0, 0, 0, 0.35)'
+                ? '0 0 18px rgba(229, 193, 123, 0.24), 0 4px 12px rgba(0, 0, 0, 0.35)'
                 : '0 4px 14px rgba(23, 25, 23, 0.08)',
             }}
           >
             {isDark ? (
-              <Sun className="w-4 h-4 text-[#E5C17B]" strokeWidth={1.75} />
+              <Sun className="w-4 h-4 text-[#E5C17B] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
             ) : (
-              <Moon className="w-4 h-4 text-[#53664A]" strokeWidth={1.75} />
+              <Moon className="w-4 h-4 text-[#3B4E33] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.75} />
             )}
           </span>
         </span>
