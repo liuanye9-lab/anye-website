@@ -17,6 +17,12 @@ const COVER_META: Record<
     label: 'XIAO YE · MEMORY & CONTEXT',
     imagePath: '/images/works/xiao-ye.jpg',
   },
+  library: {
+    gradientDark: 'radial-gradient(circle at 70% 30%, rgba(148,179,131,0.36), rgba(25,28,25,0.98) 65%)',
+    gradientLight: 'radial-gradient(circle at 70% 30%, rgba(83,102,74,0.24), rgba(236,233,226,0.98) 68%)',
+    label: 'FORM.LAY28.TOP · DESIGN LIBRARY',
+    imagePath: '/images/works/form-lay28.jpg',
+  },
   flow: {
     gradientDark: 'radial-gradient(circle at 65% 65%, rgba(214,169,108,0.22), rgba(29,32,29,0.97) 68%)',
     gradientLight: 'radial-gradient(circle at 65% 65%, rgba(186,144,86,0.20), rgba(236,233,226,0.98) 68%)',

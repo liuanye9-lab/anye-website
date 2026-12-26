@@ -5,7 +5,7 @@
 
 ## Identity
 - Name: 安野 (Anye), also known as Lay
-- Background: Environmental Design & Minor in Computer Science and Technology (Northeast Agricultural University, Harbin; from Hunan)
+- Background: Design & Minor in Computer Science and Technology (Harbin; from Hunan)
 - Positioning: Starting from design, exploring AI, business, and organizations, turning thinking into verifiable real-world practice.
 - Core Values: 独立判断 (Independent Judgment), 实践求真 (Pragmatic Verification), 保持好奇 (Curiosity), 长期积累 (Compounding Assets), 真实连接 (Authentic Connection).
 
@@ -16,7 +16,7 @@
 
 ## Sections
 - / : Home (Identity, Now, Selected Works, Recent Writing & Notes, Vision & Value Exchange)
-- /works : Selected Works & Experiments (7 documented items with honest stage statuses)
+- /works : Selected Works & Experiments (8 documented items including form.LAY28.top design library)
 - /articles : Original Essays (4 full essays across AI & Organization, Business Practice, Cognition, Life & Growth)
 - /notes : Micro-notes & Evolving Thoughts (Chronological stream)
 - /uses : Tools & Working Methods (AI & Creation, Knowledge Management, Principles)

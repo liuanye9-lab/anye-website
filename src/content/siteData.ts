@@ -93,7 +93,8 @@ export interface WorkItem {
   tags: string[];
   status: string;
   kind: 'research' | 'client' | 'experience' | 'experiment';
-  visualMotif: 'orbit' | 'node' | 'flow' | 'grid' | 'harness' | 'vault' | 'space';
+  visualMotif: 'orbit' | 'node' | 'library' | 'flow' | 'grid' | 'harness' | 'vault' | 'space';
+  url?: string;
   paragraphs: string[];
   highlight?: string;
 }
@@ -129,8 +130,23 @@ export const WORKS: WorkItem[] = [
     ],
   },
   {
-    id: 'enterprise-ai',
+    id: 'form-lay28',
     index: '03',
+    title: 'form.LAY28.top',
+    subtitle: '个人打造的设计素材库',
+    tags: ['设计素材库', '独立站点', 'Design'],
+    status: '已上线 · 持续更新',
+    kind: 'experiment',
+    visualMotif: 'library',
+    url: 'https://form.lay28.top',
+    paragraphs: [
+      '我自己搭建并持续维护的设计素材库站点，沉淀在视觉探索、界面构建与日常设计实践中收集整理的高质量参考与可用素材。',
+      '希望把分散在各处的好设计与审美灵感组织成随时可查、随手可取的线上素材库，让每一次创造都能更轻盈地起手。',
+    ],
+  },
+  {
+    id: 'enterprise-ai',
+    index: '04',
     title: '企业 AI 应用探索',
     subtitle: '从业务诊断到阶段性交付',
     tags: ['Enterprise AI', '业务流程', '实践'],
@@ -145,7 +161,7 @@ export const WORKS: WorkItem[] = [
   },
   {
     id: 'feishu-ai',
-    index: '04',
+    index: '05',
     title: '企业 AI 场景与组织协作',
     subtitle: '飞书企业 AI 实践记录',
     tags: ['ToB', 'AI 应用', '组织协作'],
@@ -160,7 +176,7 @@ export const WORKS: WorkItem[] = [
   },
   {
     id: 'ai-coding-skills',
-    index: '05',
+    index: '06',
     title: 'AI Coding × Skills',
     subtitle: '把一次性的经验沉淀为可复用的方法',
     tags: ['AI Coding', 'Harness', 'Workflow'],
@@ -174,7 +190,7 @@ export const WORKS: WorkItem[] = [
   },
   {
     id: 'cognitive-vault',
-    index: '06',
+    index: '07',
     title: '个人认知资产库',
     subtitle: '把信息变成能够被理解和使用的知识',
     tags: ['Knowledge', 'Human OS', 'Learning'],
@@ -187,7 +203,7 @@ export const WORKS: WorkItem[] = [
   },
   {
     id: 'opc-space',
-    index: '07',
+    index: '08',
     title: '一人公司社群共享空间设计',
     subtitle: '从空间设计观察新型工作与协作关系',
     tags: ['空间设计', '共享社区', 'OPC'],
@@ -553,7 +569,7 @@ export const FRIENDS_DATA = {
 export const ABOUT_DATA = {
   intro: [
     '我是安野（Anye），也可以叫我 Lay。',
-    '我从湖南来到哈尔滨，在东北农业大学学习环境设计，并辅修计算机科学与技术。设计是我认识世界的起点，后来逐渐开始探索 AI、商业和组织如何改变人创造价值的方式。',
+    '我从湖南来到哈尔滨，学习设计，并辅修计算机科学与技术。设计是我认识世界的起点，后来逐渐开始探索 AI、商业和组织如何改变人创造价值的方式。',
     '我参与过行业研究，也尝试过面向真实客户的 AI 创业探索，在飞书接触企业 AI 的实际使用与组织协作。',
     '这些经历让我不断改变自己的问题：从一个东西能不能做出来，到它为什么值得做，再到如何让它在真实世界中产生价值。',
     '目前，我最感兴趣的是 AI 时代的商业化、组织关系和生产关系。我希望理解不同的人与智能体如何形成协作，以及如何通过持续实践获得独立判断与更大的创造能力。',
@@ -571,7 +587,7 @@ export const ABOUT_DATA = {
     },
   ],
   journey: [
-    { year: '2023', text: '从环境设计出发，学习人与空间、视觉与体验的关系。' },
+    { year: '2023', text: '从设计出发，学习人与空间、视觉与体验的关系。' },
     { year: '大学期间', text: '辅修计算机科学与技术，接触 AIGC、大模型应用、工作流与产品原型。' },
     { year: '2025', text: '开始接触行业研究和商业分析，思考技术与价值之间的关系。' },
     { year: '2026 上半年', text: '尝试企业 AI 创业，在真实客户场景中理解业务规则、需求与交付。' },

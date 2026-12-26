@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { WORKS, WorkItem } from '../content/siteData';
 import { WorkMotif } from '../components/WorkMotif';
 import { OrblingMini, ScrollReveal } from '../components/OrblingElements';
@@ -132,16 +133,33 @@ export const WorksPage: React.FC<Props> = ({ initialFocusId }) => {
                     )}
                   </div>
 
-                  {work.paragraphs.length > 2 && (
-                    <button
-                      type="button"
-                      onClick={() => setExpandedId(isOpen ? null : work.id)}
-                      className="text-xs font-mono-meta cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      {isOpen ? '收起详情 ↑' : '展开完整记录 ↓'}
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    {work.url && (
+                      <a
+                        href={work.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: 'var(--accent-primary)',
+                          color: 'var(--text-on-accent)',
+                        }}
+                      >
+                        <span>访问 {work.title}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {work.paragraphs.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(isOpen ? null : work.id)}
+                        className="text-xs font-mono-meta cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {isOpen ? '收起详情 ↑' : '展开完整记录 ↓'}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </article>
             </ScrollReveal>

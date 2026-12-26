@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Compass, Cpu, Smartphone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, X } from 'lucide-react';
 import {
   ARTICLES,
   DOING_NOW,
@@ -135,6 +135,22 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                     <OrblingMini size={16} pulse={false} />
                     <span className="font-medium">小叶 · Xiao Ye</span>
                   </button>
+                  <span>、</span>
+                  <a
+                    href="https://form.lay28.top"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="anye-card inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <Layers className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+                    <span className="font-medium">form.LAY28.top</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-75" style={{ color: 'var(--accent-primary)' }} />
+                  </a>
                   <span>与</span>
                   <button
                     type="button"
@@ -217,7 +233,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                   onClick={() => onNavigate('works')}
                   className="hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
                 >
-                  7 项真实实践
+                  {WORKS.length} 项真实实践
                 </button>
                 <span>·</span>
                 <button
@@ -368,12 +384,29 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
                       {work.id === 'xiao-ye' && <OrblingMini size={16} pulse={false} />}
                       <span>{work.title}</span>
                     </h3>
-                    <span
-                      className="font-mono-meta text-[11px] shrink-0"
-                      style={{ color: 'var(--accent-primary)' }}
-                    >
-                      {work.status}
-                    </span>
+                    {work.url ? (
+                      <a
+                        href={work.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-mono-meta text-[11px] shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full transition-opacity hover:opacity-85"
+                        style={{
+                          backgroundColor: 'var(--bg-accent-subtle)',
+                          color: 'var(--accent-primary)',
+                        }}
+                      >
+                        <span>访问站点</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <span
+                        className="font-mono-meta text-[11px] shrink-0"
+                        style={{ color: 'var(--accent-primary)' }}
+                      >
+                        {work.status}
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                     {work.subtitle} — {work.paragraphs[0]}
