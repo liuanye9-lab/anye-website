@@ -83,8 +83,8 @@ export const PullCordLamp: React.FC<Props> = ({
         onPointerUp={clearHold}
         onPointerLeave={clearHold}
         onClick={handleClick}
-        title={isDark ? '点击开灯（暖白）· 长按跟随系统' : '点击关灯（墨黑）· 长按跟随系统'}
-        aria-label={isDark ? '开灯切换至暖白浅色模式' : '关灯切换至墨黑深色模式'}
+        title={isDark ? '安 · 静夜灯下 — 拉灯前往「野 · 晨光旷野」（长按跟随系统）' : '野 · 晨光旷野 — 关灯回到「安 · 静夜灯下」（长按跟随系统）'}
+        aria-label={isDark ? '开灯切换至晨光旷野暖白模式' : '关灯切换至静夜墨黑深色模式'}
         className={`lamp-cord-button group flex flex-col items-center cursor-pointer focus-visible:outline-none ${
           pulling ? 'is-pulling' : ''
         }`}

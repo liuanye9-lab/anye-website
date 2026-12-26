@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, Wind, X } from 'lucide-react';
 import {
   ARTICLES,
   DOING_NOW,
@@ -13,15 +13,27 @@ import { AnyeSignature } from '../components/BrandMarks';
 import { WorkMotif } from '../components/WorkMotif';
 import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini, ScrollReveal } from '../components/OrblingElements';
+import { AnYeManifesto } from '../components/AnYeManifesto';
 
 interface Props {
   onNavigate: (page: PageId, detailId?: string) => void;
+  onTriggerWind: () => void;
 }
 
 const FLOAT_CLASSES = ['animate-float-slow', 'animate-float-delayed-1', 'animate-float-delayed-2'];
 
-export const HomePage: React.FC<Props> = ({ onNavigate }) => {
+export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
   const [selectedSticker, setSelectedSticker] = useState<PersonalStickerItem | null>(null);
+  const [windSway, setWindSway] = useState(false);
+
+  useEffect(() => {
+    const onGust = () => {
+      setWindSway(true);
+      window.setTimeout(() => setWindSway(false), 1800);
+    };
+    window.addEventListener('anye:wind-gust', onGust);
+    return () => window.removeEventListener('anye:wind-gust', onGust);
+  }, []);
 
   const featuredWorks = WORKS.slice(0, 4);
   const featuredArticles = ARTICLES.slice(0, 3);
@@ -45,7 +57,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
               {leftStickers.map((item, idx) => (
                 <div
                   key={item.id}
-                  className={idx === 1 ? '-translate-x-5' : idx === 2 ? 'translate-x-3' : 'translate-x-1'}
+                  className={`${idx === 1 ? '-translate-x-5' : idx === 2 ? 'translate-x-3' : 'translate-x-1'} ${
+                    windSway ? 'animate-sticker-sway' : ''
+                  }`}
                 >
                   <PersonalSticker
                     item={item}
@@ -277,7 +291,9 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
               {rightStickers.map((item, idx) => (
                 <div
                   key={item.id}
-                  className={idx === 1 ? 'translate-x-5' : idx === 2 ? '-translate-x-3' : '-translate-x-1'}
+                  className={`${idx === 1 ? 'translate-x-5' : idx === 2 ? '-translate-x-3' : '-translate-x-1'} ${
+                    windSway ? 'animate-sticker-sway' : ''
+                  }`}
                 >
                   <PersonalSticker
                     item={item}
@@ -296,20 +312,35 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
         {/* Bottom Fold Cue */}
         <div className="max-w-5xl w-full mx-auto px-5 sm:px-8 pb-5">
           <div
-            className="pt-4 border-t flex items-center justify-between text-xs font-mono-meta"
+            className="pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta"
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
           >
             <div className="flex items-center gap-3">
-              <span>01</span>
-              <span className="font-sans text-[var(--text-secondary)]">我正在做什么</span>
+              <span>00</span>
+              <span className="font-sans text-[var(--text-secondary)]">何为安野 · 旷野世界观</span>
             </div>
-            <span>点两侧物件贴纸看故事 · 拖右下角光核小灵</span>
+            <span>点两侧贴纸看故事 · 按 W 吹一阵旷野的风</span>
           </div>
         </div>
       </section>
 
+      {/* 00 何为安野 · 精神内核、旷野地平线与以终为始路径 */}
+      <AnYeManifesto onNavigate={onNavigate} onTriggerWind={onTriggerWind} />
+
       {/* 01 我正在做什么 */}
       <ScrollReveal className="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
+        <div
+          className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <div className="flex items-center gap-3">
+            <span style={{ color: 'var(--text-muted)' }}>01</span>
+            <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
+              我正在做什么
+            </h2>
+          </div>
+          <span style={{ color: 'var(--text-muted)' }}>NOW</span>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {DOING_NOW.map((item, idx) => (
             <ScrollReveal key={item.id} delayMs={idx * 70}>
@@ -627,13 +658,28 @@ export const HomePage: React.FC<Props> = ({ onNavigate }) => {
       {/* Closing Epigraph with Signature Orbling Divider */}
       <ScrollReveal className="max-w-5xl mx-auto px-5 sm:px-8 pt-4 space-y-8">
         <OrblingDivider label="ANYE SPACE" />
-        <div className="text-center space-y-2.5">
+        <div className="text-center space-y-3">
           <p className="font-display-zh text-xl sm:text-2xl text-[var(--text-primary)] tracking-wide">
             心有所安，志在旷野。
           </p>
           <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
             这里记录我的探索，而不是一个已经完成的答案。
           </p>
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={onTriggerWind}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-mono-meta cursor-pointer transition-all hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <Wind className="w-3.5 h-3.5" />
+              <span>吹一阵旷野的风 · W</span>
+            </button>
+          </div>
         </div>
       </ScrollReveal>
     </div>

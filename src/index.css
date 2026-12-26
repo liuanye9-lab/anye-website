@@ -222,6 +222,58 @@
   transition: opacity 640ms var(--ease-poised), transform 640ms var(--ease-poised);
 }
 
+/* Wilderness Wind Gust Easter Egg */
+@keyframes windRibbonSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-35vw) scaleX(0.7);
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(115vw) scaleX(1.25);
+  }
+}
+.animate-wind-ribbon {
+  animation: windRibbonSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes windMoteDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4vw, 0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.9;
+    transform: translate3d(20vw, calc(var(--wy, -18px) * 0.5), 0) scale(1);
+  }
+  60% {
+    opacity: 0.75;
+    transform: translate3d(62vw, var(--wy, -18px), 0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(108vw, calc(var(--wy, -18px) * 1.4), 0) scale(0.4);
+  }
+}
+.animate-wind-mote {
+  animation-name: windMoteDrift;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes stickerWindSway {
+  0% { transform: rotate(0deg) translateX(0px); }
+  28% { transform: rotate(7deg) translateX(8px); }
+  62% { transform: rotate(-3.5deg) translateX(-3px); }
+  100% { transform: rotate(0deg) translateX(0px); }
+}
+.animate-sticker-sway {
+  animation: stickerWindSway 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Adaptive monochrome brand logos (warm-ivory in Dark mode, deep ink in Light mode) */
 .logo-mono {
   transition: filter 240ms var(--ease-poised);
@@ -246,7 +298,10 @@
   .animate-orbling-squish,
   .animate-sparkle,
   .animate-core-pulse,
-  .animate-lamp-ripple {
+  .animate-lamp-ripple,
+  .animate-wind-ribbon,
+  .animate-wind-mote,
+  .animate-sticker-sway {
     animation: none !important;
   }
   .reveal-hidden,

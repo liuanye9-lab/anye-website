@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Volume2, VolumeX, X } from 'lucide-react';
+import { Wind, X } from 'lucide-react';
 import { NAV_ITEMS, PageId } from '../content/siteData';
 import { AnyeLockup } from './BrandMarks';
 import { OrblingMini } from './OrblingElements';
@@ -7,19 +7,19 @@ import { OrblingMini } from './OrblingElements';
 interface Props {
   activePage: PageId;
   drawerOpen: boolean;
-  soundEnabled: boolean;
+  windAmbient: boolean;
   onNavigate: (page: PageId) => void;
   onToggleDrawer: (open: boolean) => void;
-  onToggleSound: () => void;
+  onToggleWindAmbient: () => void;
 }
 
 export const Navigation: React.FC<Props> = ({
   activePage,
   drawerOpen,
-  soundEnabled,
+  windAmbient,
   onNavigate,
   onToggleDrawer,
-  onToggleSound,
+  onToggleWindAmbient,
 }) => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -77,13 +77,25 @@ export const Navigation: React.FC<Props> = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={onToggleSound}
-                title={soundEnabled ? '关闭微交互音效' : '开启微交互音效'}
-                aria-label={soundEnabled ? '关闭微交互音效' : '开启微交互音效'}
-                className="w-8 h-8 rounded-lg inline-flex items-center justify-center transition-colors cursor-pointer hover:bg-[var(--bg-surface)]"
-                style={{ color: 'var(--text-muted)' }}
+                onClick={onToggleWindAmbient}
+                title={windAmbient ? '关闭旷野风声' : '听听旷野的风（环境白噪音）'}
+                aria-label={windAmbient ? '关闭旷野风声' : '开启旷野风声'}
+                aria-pressed={windAmbient}
+                className="relative h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-mono-meta border transition-all cursor-pointer hover:border-[var(--accent-primary)]"
+                style={{
+                  backgroundColor: windAmbient ? 'var(--bg-accent-subtle)' : 'transparent',
+                  borderColor: windAmbient ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                  color: windAmbient ? 'var(--accent-primary)' : 'var(--text-muted)',
+                }}
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4" strokeWidth={1.6} /> : <VolumeX className="w-4 h-4" strokeWidth={1.6} />}
+                <Wind className="w-3.5 h-3.5" strokeWidth={1.6} />
+                <span className="hidden sm:inline">{windAmbient ? '听风中' : '听风'}</span>
+                {windAmbient && (
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: 'var(--accent-primary)' }}
+                  />
+                )}
               </button>
 
               {/* Minimal two-line drawer button (echoing Screenshot 1 & 2) */}
@@ -172,7 +184,7 @@ export const Navigation: React.FC<Props> = ({
               style={{ color: 'var(--text-muted)' }}
             >
               <span>自主地生活，自由地创造 · LIVE WITH AGENCY</span>
-              <span>ESC 关闭 · G 网格</span>
+              <span>ESC 关闭 · W 吹风 · G 网格</span>
             </div>
           </div>
         </div>
