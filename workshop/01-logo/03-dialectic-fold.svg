@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Anye Logo Concept C - Dialectic Fold">
+  <!-- Lower-Left Grounded Arch (安 · 沉稳立根): C=(23,47.5) R=14.5 r=6.7 -->
+  <path d="M8.5 53.5 L8.5 47.5 A14.5 14.5 0 0 1 37.5 47.5 L37.5 53.5 L29.7 53.5 L29.7 47.5 A6.7 6.7 0 0 0 16.3 47.5 L16.3 53.5 Z" fill="#171917"/>
+  <!-- Upper-Right Open Vessel (野 · 敞开向天): C=(41,16.5) R=14.5 r=6.7, diagonal gap 6.85u -->
+  <path d="M26.5 10.5 L26.5 16.5 A14.5 14.5 0 0 0 55.5 16.5 L55.5 10.5 L47.7 10.5 L47.7 16.5 A6.7 6.7 0 0 1 34.3 16.5 L34.3 10.5 Z" fill="#171917"/>
+</svg>

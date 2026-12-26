@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "../brand/tokens/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition:
+      background-color var(--duration-theme) var(--ease-poised),
+      color var(--duration-theme) var(--ease-poised);
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Ultra-subtle studio grain — pure, calm, zero noisy background effects */
+[data-theme="dark"] .anye-canvas-texture {
+  background-image: radial-gradient(rgba(240, 237, 230, 0.04) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+[data-theme="light"] .anye-canvas-texture {
+  background-image: radial-gradient(rgba(23, 25, 23, 0.025) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Typography utilities matching Design.md V4.1 */
+.font-display-zh {
+  font-family: var(--font-display-zh);
+}
+.font-display-en {
+  font-family: var(--font-display-en);
+}
+.font-wordmark-zh {
+  font-family: var(--font-wordmark-zh);
+  letter-spacing: 0.14em;
+  font-weight: 300;
+}
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pull-cord elastic lamp switch */
+.lamp-cord-button {
+  transition: transform var(--duration-theme) var(--ease-poised);
+  transform-origin: top center;
+}
+.lamp-cord-button.is-pulling {
+  transform: translateY(16px);
+  transition: transform 130ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes lampRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+.animate-lamp-ripple {
+  animation: lampRipple 520ms var(--ease-poised) forwards;
+}
+
+/* Page & section entrance */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-settle {
+  animation: fadeRise 580ms var(--ease-poised) both;
+}
+
+@keyframes drawerRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-drawer-row {
+  animation: drawerRowIn 380ms var(--ease-poised) both;
+}
+
+/* Gentle micro-gravity levitation for personal stickers & Orbling desktop pet */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.animate-float-slow {
+  animation: gentleFloat 5.6s ease-in-out infinite;
+}
+.animate-float-delayed-1 {
+  animation: gentleFloat 6.4s ease-in-out 0.9s infinite;
+}
+.animate-float-delayed-2 {
+  animation: gentleFloat 7.0s ease-in-out 1.8s infinite;
+}
+
+/* Orbling desktop pet signature animations */
+@keyframes orblingBreathe {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+.animate-orbling-float {
+  animation: orblingBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes orblingSquish {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.16, 0.84) translateY(4px); }
+  55% { transform: scale(0.92, 1.12) translateY(-10px); }
+  80% { transform: scale(1.04, 0.97) translateY(-2px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+.animate-orbling-squish {
+  animation: orblingSquish 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sparkleDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(var(--sx, 0px), -14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--sx, 0px) * 1.6), -42px) scale(0.5);
+  }
+}
+.animate-sparkle {
+  animation: sparkleDrift 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mini Orbling pulse for inline UI accents */
+@keyframes corePulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.animate-core-pulse {
+  animation: corePulse 3.2s ease-in-out infinite;
+}
+
+/* Tactile card spotlight hover */
+.anye-card {
+  position: relative;
+  transition:
+    transform 300ms var(--ease-poised),
+    border-color 260ms var(--ease-poised),
+    background-color 260ms var(--ease-poised),
+    box-shadow 300ms var(--ease-poised);
+}
+.anye-card:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 48%, var(--border-subtle));
+  transform: translateY(-2px);
+}
+[data-theme="dark"] .anye-card:hover {
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(148, 179, 131, 0.12);
+}
+[data-theme="light"] .anye-card:hover {
+  box-shadow: 0 12px 28px -14px rgba(23, 25, 23, 0.12);
+}
+
+/* Scroll reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 640ms var(--ease-poised), transform 640ms var(--ease-poised);
+}
+
+/* Adaptive monochrome brand logos (warm-ivory in Dark mode, deep ink in Light mode) */
+.logo-mono {
+  transition: filter 240ms var(--ease-poised);
+}
+[data-theme="dark"] .logo-mono {
+  filter: brightness(0) invert(0.94);
+}
+[data-theme="light"] .logo-mono {
+  filter: brightness(0) opacity(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-settle,
+  .animate-drawer-row,
+  .animate-float-slow,
+  .animate-float-delayed-1,
+  .animate-float-delayed-2,
+  .animate-orbling-float,
+  .animate-orbling-squish,
+  .animate-sparkle,
+  .animate-core-pulse,
+  .animate-lamp-ripple {
+    animation: none !important;
+  }
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .lamp-cord-button,
+  .lamp-cord-button.is-pulling,
+  .anye-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

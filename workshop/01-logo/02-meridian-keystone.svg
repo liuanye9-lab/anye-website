@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Anye Logo Concept B - Meridian Keystone">
+  <!-- Eccentric Open Meridian Ring: outer C=(32,32) R=23, inner C=(35.5,28.5) r=14.2 -->
+  <!-- Grounded 13.75u thick at bottom-left (安), tapering to crisp 5.74u open portals at top & right (野) -->
+  <path d="M32 9 A23 23 0 1 0 55 32 L49.26 32 A14.2 14.2 0 1 1 32 14.74 Z" fill="#171917"/>
+  <!-- Stable Anchor Core (安 · 内在主体) -->
+  <circle cx="34.5" cy="29.5" r="6.4" fill="#171917"/>
+</svg>

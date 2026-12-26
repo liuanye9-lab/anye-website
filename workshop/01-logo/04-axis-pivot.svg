@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Anye Logo Concept D - Axis Pivot">
+  <!-- Stable Anchor Core (安 · 坐标原点) -->
+  <circle cx="26" cy="38" r="6.2" fill="#171917"/>
+  <!-- Grounded Horizontal Axis Arm (理性秩序 · 左向基准) -->
+  <rect x="7" y="35.3" width="8.2" height="5.4" rx="1" fill="#171917"/>
+  <!-- Grounded Vertical Root Arm (立根现实 · 下向基准) -->
+  <rect x="23.3" y="48.8" width="5.4" height="8.2" rx="1" fill="#171917"/>
+  <!-- Unbound Expanding Field Sail (野 · 右上自由场域) -->
+  <path d="M32.6 26.8 C35.8 17.0 43.2 10.2 53.4 8.4 C54.9 8.1 56.1 9.4 55.8 10.9 C54.0 21.1 47.2 28.5 37.4 31.7 C34.5 32.6 31.7 29.7 32.6 26.8 Z" fill="#171917"/>
+</svg>

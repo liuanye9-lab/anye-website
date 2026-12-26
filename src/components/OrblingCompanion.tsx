@@ -1,0 +1,457 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Compass, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { ARTICLES, NOTES, PageId, WORKS } from '../content/siteData';
+
+interface Props {
+  theme: 'dark' | 'light';
+  activePage: PageId;
+  onNavigate: (page: PageId, detailId?: string) => void;
+  onToggleTheme: () => void;
+}
+
+type PetMood = 'awake' | 'happy' | 'sleepy' | 'dragging';
+
+interface SparkleParticle {
+  id: number;
+  sx: number;
+  left: number;
+}
+
+const PAGE_GREETINGS: Record<PageId, string> = {
+  home: '欢迎来到安野空间，试试拖我换个角落，或者点我抽一条碎碎念。',
+  works: '这里记录了 7 个真实探索与实践，有的已交付，有的还在生长。',
+  articles: '长文阅读模式：我会安静漂在角落，绝不打扰你的思考。',
+  notes: '碎碎念是我最喜欢收集的灵感碎片，点击我可以随机拾遗。',
+  uses: '滑到最上面，可以逐代点看安野从 iPhone 6 到 iPhone 17 的演变！',
+  friends: '正在寻找同样认真创造、拥有独立思考的同路人。',
+  about: '心有所安，志在旷野。欢迎带着一个真实问题来交流。',
+};
+
+export const OrblingCompanion: React.FC<Props> = ({
+  theme,
+  activePage,
+  onNavigate,
+  onToggleTheme,
+}) => {
+  const [mood, setMood] = useState<PetMood>('awake');
+  const [bubble, setBubble] = useState<{ tag: string; text: string } | null>(null);
+  const [petCount, setPetCount] = useState(0);
+  const [noteIdx, setNoteIdx] = useState(0);
+  const [squishing, setSquishing] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sparkles, setSparkles] = useState<SparkleParticle[]>([]);
+
+  // Subtle magnetic gaze tilt toward cursor
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  // Draggable offset relative to default bottom-right anchor
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    active: boolean;
+    moved: boolean;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  }>({ active: false, moved: false, startX: 0, startY: 0, origX: 0, origY: 0 });
+
+  const petRef = useRef<HTMLDivElement | null>(null);
+  const prevTheme = useRef(theme);
+  const prevPage = useRef(activePage);
+  const bubbleTimer = useRef<number | null>(null);
+  const idleTimer = useRef<number | null>(null);
+  const sparkleId = useRef(1);
+
+  const showBubble = (tag: string, text: string, ms = 5200) => {
+    if (bubbleTimer.current) window.clearTimeout(bubbleTimer.current);
+    setBubble({ tag, text });
+    bubbleTimer.current = window.setTimeout(() => setBubble(null), ms);
+  };
+
+  const spawnSparkles = () => {
+    const batch: SparkleParticle[] = [-22, -6, 12, 24].map((sx, idx) => ({
+      id: sparkleId.current++,
+      sx,
+      left: 26 + idx * 14,
+    }));
+    setSparkles((prev) => [...prev, ...batch]);
+    window.setTimeout(() => {
+      setSparkles((prev) => prev.filter((p) => !batch.some((b) => b.id === p.id)));
+    }, 820);
+  };
+
+  const triggerSquish = () => {
+    setSquishing(false);
+    window.requestAnimationFrame(() => {
+      setSquishing(true);
+      window.setTimeout(() => setSquishing(false), 480);
+    });
+  };
+
+  // Gentle cursor gaze tracking + sleepy idle detection (26s without pointer movement)
+  useEffect(() => {
+    const resetIdle = () => {
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+      setMood((m) => (m === 'sleepy' ? 'awake' : m));
+      idleTimer.current = window.setTimeout(() => {
+        setMood((m) => (m === 'dragging' ? m : 'sleepy'));
+      }, 26000);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      resetIdle();
+      if (dragRef.current.active) {
+        const dx = e.clientX - dragRef.current.startX;
+        const dy = e.clientY - dragRef.current.startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          dragRef.current.moved = true;
+          setMood('dragging');
+        }
+        // Keep comfortably within viewport bounds
+        const maxLeft = -(window.innerWidth - 110);
+        const maxUp = -(window.innerHeight - 140);
+        setOffset({
+          x: Math.min(12, Math.max(maxLeft, dragRef.current.origX + dx)),
+          y: Math.min(12, Math.max(maxUp, dragRef.current.origY + dy)),
+        });
+        return;
+      }
+
+      if (!petRef.current) return;
+      const rect = petRef.current.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 360));
+      setTilt({ rx: -ny * 10, ry: nx * 12 });
+    };
+
+    const onUp = () => {
+      if (dragRef.current.active) {
+        const wasMoved = dragRef.current.moved;
+        dragRef.current.active = false;
+        if (wasMoved) {
+          setMood('awake');
+          triggerSquish();
+          showBubble('光核小灵 · 落锚', '新坐标很舒服，我就先停在这里陪你。', 2800);
+        }
+      }
+    };
+
+    resetIdle();
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+      if (bubbleTimer.current) window.clearTimeout(bubbleTimer.current);
+    };
+  }, []);
+
+  // React warmly to pull-cord lamp switch
+  useEffect(() => {
+    if (prevTheme.current !== theme) {
+      prevTheme.current = theme;
+      setMood('happy');
+      triggerSquish();
+      spawnSparkles();
+      if (theme === 'light') {
+        showBubble('光核小灵 · 开灯态', '暖白纸感亮起来了，光线很柔和。', 3600);
+      } else {
+        showBubble('光核小灵 · 夜航态', '回到墨黑工作室，光核已点亮，继续创造。', 3600);
+      }
+      window.setTimeout(() => setMood('awake'), 1600);
+    }
+  }, [theme]);
+
+  // Subtle contextual whisper on page transitions (only if bubble wasn't just manually opened)
+  useEffect(() => {
+    if (prevPage.current !== activePage) {
+      prevPage.current = activePage;
+      setMenuOpen(false);
+      triggerSquish();
+      showBubble('光核小灵', PAGE_GREETINGS[activePage], 3800);
+    }
+  }, [activePage]);
+
+  // External summon listener (e.g. clicking the mini Orbling cursor in Hero!)
+  useEffect(() => {
+    const onSummon = () => {
+      setHidden(false);
+      setMood('happy');
+      triggerSquish();
+      spawnSparkles();
+      showBubble('光核小灵 · Orbling', '嗨！我是安野空间的守护光灵——可以拖动我、戳我抽碎碎念，或者一起拉灯切换夜航/暖白模式。', 5500);
+      window.setTimeout(() => setMood('awake'), 1600);
+    };
+    window.addEventListener('orbling:summon', onSummon);
+    return () => window.removeEventListener('orbling:summon', onSummon);
+  }, []);
+
+  if (hidden) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setHidden(false);
+          triggerSquish();
+          spawnSparkles();
+        }}
+        title="唤出光核小灵 · Orbling"
+        className="fixed bottom-5 right-5 z-30 px-3 py-1.5 rounded-full text-[11px] font-mono-meta border backdrop-blur-md cursor-pointer transition-all hover:scale-105 hover:border-[var(--accent-primary)] inline-flex items-center gap-2"
+        style={{
+          backgroundColor: 'var(--bg-elevated)',
+          borderColor: 'var(--border-strong)',
+          color: 'var(--text-secondary)',
+        }}
+      >
+        <img
+          src="/images/mascot/xiao-ye-orbling.png"
+          alt=""
+          className="w-4 h-4 object-contain"
+        />
+        <span>唤出光核小灵</span>
+      </button>
+    );
+  }
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: offset.x,
+      origY: offset.y,
+    };
+  };
+
+  const handlePetClick = () => {
+    if (dragRef.current.moved) return;
+    const nextCount = petCount + 1;
+    setPetCount(nextCount);
+    setMood('happy');
+    triggerSquish();
+    spawnSparkles();
+    const n = NOTES[noteIdx % NOTES.length];
+    setNoteIdx((i) => i + 1);
+    showBubble(`光核拾遗 #${nextCount} · ${n.topic}`, n.content, 6500);
+    window.setTimeout(() => setMood('awake'), 1400);
+  };
+
+  const handleWander = () => {
+    setMenuOpen(false);
+    const pool: { page: PageId; id?: string }[] = [
+      ...WORKS.map((w) => ({ page: 'works' as PageId, id: w.id })),
+      ...ARTICLES.map((a) => ({ page: 'articles' as PageId, id: a.id })),
+      { page: 'uses' },
+      { page: 'notes' },
+    ];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    onNavigate(pick.page, pick.id);
+  };
+
+  const moodLabel =
+    mood === 'dragging'
+      ? '移动锚点中…'
+      : mood === 'sleepy'
+        ? '安静打盹中 zZ'
+        : mood === 'happy'
+          ? '灵感发光中 ✨'
+          : theme === 'dark'
+            ? '夜航陪伴中'
+            : '暖光陪伴中';
+
+  return (
+    <div
+      style={{
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+      }}
+      className="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5 select-none"
+    >
+      {/* Speech Bubble */}
+      {bubble && (
+        <div
+          className="max-w-[270px] sm:max-w-[305px] p-3.5 rounded-2xl border backdrop-blur-md shadow-xl animate-settle text-left space-y-2"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 92%, transparent)',
+            borderColor: 'var(--border-strong)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono-meta">
+            <span style={{ color: 'var(--accent-primary)' }}>{bubble.tag}</span>
+            <button
+              type="button"
+              onClick={() => setBubble(null)}
+              className="p-0.5 rounded cursor-pointer"
+              style={{ color: 'var(--text-muted)' }}
+              aria-label="关闭气泡"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          </div>
+          <p className="text-xs leading-[1.72]" style={{ color: 'var(--text-secondary)' }}>
+            {bubble.text}
+          </p>
+        </div>
+      )}
+
+      {/* Compact Desktop Pet Action Dock (appears on toggle) */}
+      {menuOpen && (
+        <div
+          className="p-1.5 rounded-2xl border backdrop-blur-md shadow-xl animate-settle flex items-center gap-1 text-[11px] font-mono-meta"
+          style={{
+            backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 95%, transparent)',
+            borderColor: 'var(--border-strong)',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={handlePetClick}
+            className="px-2.5 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--accent-primary)]"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>拾遗</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleWander}
+            className="px-2.5 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--accent-primary)]"
+          >
+            <Compass className="w-3 h-3" />
+            <span>漫游</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onToggleTheme();
+            }}
+            className="px-2.5 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--accent-primary)]"
+          >
+            {theme === 'dark' ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}
+            <span>{theme === 'dark' ? '开灯' : '关灯'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              setHidden(true);
+            }}
+            className="p-1.5 rounded-xl cursor-pointer transition-colors hover:bg-[var(--bg-surface)]"
+            title="暂时收起"
+            aria-label="暂时收起光核小灵"
+          >
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
+
+      {/* Main Draggable & Pettable Orbling Figure */}
+      <div
+        ref={petRef}
+        className="relative group flex flex-col items-end"
+      >
+        {/* Floating Sparkle Particles on Pet */}
+        <div className="pointer-events-none absolute -top-2 inset-x-0 h-10 overflow-visible">
+          {sparkles.map((p) => (
+            <span
+              key={p.id}
+              className="animate-sparkle absolute bottom-0 w-1.5 h-1.5 rounded-full"
+              style={
+                {
+                  left: `${p.left}%`,
+                  backgroundColor: 'var(--accent-primary)',
+                  boxShadow: '0 0 8px var(--accent-primary)',
+                  '--sx': `${p.sx}px`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+
+        {/* Sleepy zZ indicator */}
+        {mood === 'sleepy' && (
+          <span
+            className="font-mono-meta text-[10px] mb-0.5 mr-2 opacity-70 animate-pulse"
+            style={{ color: 'var(--accent-primary)' }}
+          >
+            zZ
+          </span>
+        )}
+
+        <div className="flex items-center gap-1.5">
+          {/* Quick Pet Status Pill on Hover */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-2.5 py-1 rounded-full text-[10px] font-mono-meta border backdrop-blur-md cursor-pointer hover:border-[var(--accent-primary)]"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 90%, transparent)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-muted)',
+            }}
+          >
+            {moodLabel} · 菜单
+          </button>
+
+          {/* The Pure Original Orbling Desktop Pet */}
+          <button
+            type="button"
+            onPointerDown={handlePointerDown}
+            onClick={handlePetClick}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setMenuOpen((o) => !o);
+            }}
+            title="点击摸一摸抽碎碎念 · 按住可拖动到任意角落 · 右键开桌宠菜单"
+            aria-label="光核小灵 Orbling 桌宠（点击互动或拖动）"
+            className={`relative w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] flex items-center justify-center focus-visible:outline-none ${
+              mood === 'dragging' ? 'cursor-grabbing scale-110' : 'cursor-grab'
+            }`}
+          >
+            {/* Soft Ambient Glow Aura */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-2 rounded-full blur-xl transition-all duration-300"
+              style={{
+                backgroundColor:
+                  mood === 'happy'
+                    ? 'rgba(148, 179, 131, 0.45)'
+                    : theme === 'dark'
+                      ? 'rgba(148, 179, 131, 0.24)'
+                      : 'rgba(83, 102, 74, 0.14)',
+              }}
+            />
+            <div
+              className={`relative w-full h-full ${
+                mood === 'dragging' ? '' : 'animate-orbling-float'
+              }`}
+            >
+              <div
+                className={`w-full h-full transition-transform duration-150 ${
+                  squishing ? 'animate-orbling-squish' : ''
+                }`}
+                style={{
+                  transform: `perspective(260px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                }}
+              >
+                <img
+                  src="/images/mascot/xiao-ye-orbling.png"
+                  alt="光核小灵 · Orbling"
+                  draggable={false}
+                  className={`w-full h-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] transition-opacity duration-500 ${
+                    mood === 'sleepy' ? 'opacity-75' : 'opacity-100'
+                  }`}
+                />
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

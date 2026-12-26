@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Anye Logo Concept 1 - Breakout Orbit">
+  <!-- Grounded Inner Cradle (安 · 随遇而安的稳态定力): C1=(24.5,39.5) R1=11.5 -->
+  <path d="M32.63 47.63 A11.5 11.5 0 0 1 16.37 31.37" stroke="#171917" stroke-width="8.2" stroke-linecap="round"/>
+  <!-- Expanded Breakout Arc (野 · 突破认知边界，1.52x 尺度野蛮生长): C2=(34.5,29.5) R2=17.5 -->
+  <path d="M22.13 17.13 A17.5 17.5 0 0 1 46.87 41.87" stroke="#171917" stroke-width="8.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "brand": "安野 Anye Space",
+  "version": "4.1-step04",
+  "corePrinciple": "Motion has purpose and settles to stillness (动效有任务，操作结束后回归静止)",
+  "defaultTheme": "dark",
+  "themeSwitch": {
+    "metaphor": "Pull-Cord Lamp Switch (拉灯式开关 · 墨黑关灯态 ↔ 暖白开灯态)",
+    "interaction": {
+      "click": "Elastic cord pull (+14px) and rebound (420ms) toggling dark/light theme",
+      "longPress": "Follow OS system preference (optional enhancement)"
+    },
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationMs": 420
+  },
+  "anchorFieldGraphic": {
+    "visualOrigin": "Visual Reference Board — Stable Anchor + Expanding Continuous Surfaces",
+    "elements": {
+      "anchorNode": "Fixed solid wild-green pivot point representing agency and inner composure (安)",
+      "coordinateHairlines": "Subtle orthogonal hairlines + two faint concentric reference rings representing rational order (以终为始)",
+      "expandingSurfaces": "4 layered translucent cubic-Bezier ribbons radiating outward from the anchor representing exploration and growth (野)"
+    },
+    "states": {
+      "now": {
+        "label": "现在 · Now",
+        "meaning": "Focused forward trajectory (母板基准形态)",
+        "spreadAngle": "balanced upward-right",
+        "settlesToStillness": true
+      },
+      "lab": {
+        "label": "创造 · Lab",
+        "meaning": "Expansive ambitious growth (野蛮生长与跨界创造)",
+        "spreadAngle": "wide elevated surge",
+        "settlesToStillness": true
+      },
+      "thinking": {
+        "label": "思考 · Thinking",
+        "meaning": "Calm horizon restraint yielding space to reading (静心沉淀)",
+        "spreadAngle": "low calm horizontal",
+        "settlesToStillness": true
+      },
+      "exchange": {
+        "label": "连接 · Exchange",
+        "meaning": "Open welcoming symmetry for trust and value exchange (开放连接)",
+        "spreadAngle": "open bilateral embrace",
+        "settlesToStillness": true
+      }
+    },
+    "timing": {
+      "entranceMs": 900,
+      "stateMorphMs": 680,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "continuousAmbientLoop": false
+    },
+    "reducedMotionFallback": "Disable cord bounce and surface morph interpolation; render crisp static state SVG immediately with 0ms transition."
+  }
+}
