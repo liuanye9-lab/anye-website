@@ -758,17 +758,17 @@ export interface SocialPlatformItem {
 
 export const FRIENDS_DATA = {
   intro:
-    '相比单向关注，我更期待与认真思考、持续创造的同行者建立真实连接。你可以先通过 Bonjour 数字名片认识我，也可以在下方任一平台带着一个问题随时打招呼。',
+    '相比单向关注，我更期待与认真思考、持续创造的同行者建立真实连接。你可以点开我的 Bonjour 数字名片，或者直接复制微信号 Lay--28 带着一个问题随时打招呼。',
   bonjour: {
     name: 'Bonjour!',
     badge: 'DIGITAL CARD · 数字名片',
-    headline: '在 Bonjour 上认识更立体的安野',
+    headline: 'Lay - 社区 Builder | Bonjour! 数字名片',
     description:
-      'Bonjour 是面向 AI 创客与数字手艺人的赛博数字名片社区。在这里你可以看到我的动态「个人说明书」——正在推进的 Side Project、关注的问题与热爱的物件，也可以一键交换名片、加我好友。',
-    url: 'https://bonjour.bio',
+      'Bonjour 是面向 AI 创客与数字手艺人的赛博数字名片社区。在这里你可以看到我的动态「个人说明书」——正在推进的 Side Project、社区实践与关注的问题，也可以一键加我好友、交换名片。',
+    url: 'https://bonjour.bio/s57w0q',
     cta: '访问 Bonjour 名片 · 加好友',
     logoSrc: '/images/logos/bonjour-icon.png',
-    highlights: ['动态个人说明书', 'AI Builder 社区', '一键交换好友名片'],
+    highlights: ['Lay · 社区 Builder', '动态个人说明书', '一键交换好友名片'],
   },
   socials: [
     {
@@ -779,35 +779,6 @@ export const FRIENDS_DATA = {
       url: 'https://github.com/liuanye9-lab',
       cta: '前往主页',
       logoSrc: '/images/logos/github.svg',
-      logoMono: true,
-    },
-    {
-      id: 'jike',
-      name: '即刻',
-      tagline: '日常碎片与 AI 讨论',
-      description: '和独立开发者、产品人交流正在发生的想法。',
-      url: 'https://web.okjike.com',
-      cta: '去即刻看我',
-      logoSrc: '/images/logos/jike-app.jpg',
-      logoRounded: true,
-    },
-    {
-      id: 'xiaohongshu',
-      name: '小红书',
-      tagline: '生活方式与设计记录',
-      description: '记录视觉审美、数码物件、运动与创造日常。',
-      url: 'https://www.xiaohongshu.com',
-      cta: '关注动态',
-      logoSrc: '/images/logos/xiaohongshu.svg',
-    },
-    {
-      id: 'x',
-      name: 'X (Twitter)',
-      tagline: '国际视野与前沿观察',
-      description: '追踪全球 AI 生态、独立产品与跨文化思考。',
-      url: 'https://x.com',
-      cta: 'Follow on X',
-      logoSrc: '/images/logos/x.svg',
       logoMono: true,
     },
   ] as SocialPlatformItem[],

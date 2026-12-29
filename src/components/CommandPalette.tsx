@@ -54,8 +54,8 @@ const QUICK_QA: { id: string; q: string; a: string; ctaLabel: string; page: Page
   {
     id: 'connect',
     q: '适合聊什么 / 怎么联系？',
-    a: '欢迎带着一个真实问题来聊 AI 产品、Agent 工作流、设计体系或企业 AI 诊断；也欢迎用具体反例挑战我的观点。当前可通过 GitHub @liuanye9-lab 或关注即将绑定的 Bonjour 名片。',
-    ctaLabel: '前往连接与友链',
+    a: '欢迎带着一个真实问题来聊 AI 产品、Agent 工作流、设计体系或企业 AI 诊断；也欢迎用具体反例挑战我的观点。可直接访问 Bonjour 数字名片（Lay - 社区 Builder）或添加微信 Lay--28。',
+    ctaLabel: '前往名片与联系方式',
     page: 'friends',
   },
 ];

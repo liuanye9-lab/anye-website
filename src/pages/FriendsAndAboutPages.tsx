@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { ABOUT_DATA, FRIENDS_DATA, PageId } from '../content/siteData';
 import {
+  BONJOUR_CARD,
   REAL_FRIENDS,
   SPIRITUAL_REFERENCES,
   VERIFIED_PORTALS,
+  WECHAT_CONTACT,
 } from '../content/socialLinks';
 import { PERSONAL_STICKERS } from '../content/personalItems';
 import { AnyeSignature } from '../components/BrandMarks';
@@ -18,22 +20,31 @@ interface FriendsProps {
 }
 
 export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
-  const [copied, setCopied] = useState(false);
+  const [copiedExchange, setCopiedExchange] = useState(false);
+  const [copiedWechat, setCopiedWechat] = useState(false);
+
+  const handleCopyWechat = async () => {
+    try {
+      await navigator.clipboard.writeText(WECHAT_CONTACT.wechatId);
+      setCopiedWechat(true);
+      onToast?.(`已复制微信号 ${WECHAT_CONTACT.wechatId}，欢迎备注来意添加`);
+      window.setTimeout(() => setCopiedWechat(false), 2200);
+    } catch {
+      onToast?.(`微信号：${WECHAT_CONTACT.wechatId}`);
+    }
+  };
 
   const handleCopyExchange = async () => {
     const info = `名称：安野 Anye\n网址：https://anye.space\n简介：心有所安，志在旷野。自主地生活，自由地创造。`;
     try {
       await navigator.clipboard.writeText(info);
-      setCopied(true);
-      onToast?.('已复制安野友链信息，欢迎交换链接');
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopiedExchange(true);
+      onToast?.('已复制安野友链信息，欢迎加微信 Lay--28 交换链接');
+      window.setTimeout(() => setCopiedExchange(false), 2200);
     } catch {
       onToast?.('安野 Anye · https://anye.space');
     }
   };
-
-  const githubPortal = VERIFIED_PORTALS.find((p) => p.id === 'github')!;
-  const otherPortals = VERIFIED_PORTALS.filter((p) => p.id !== 'github');
 
   return (
     <div className="flex flex-col pb-24">
@@ -44,11 +55,11 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
         enLabel="FRIENDS & CONNECT · 友链与真实连接"
         coordinate="旷野同行 · FELLOW TRAVELERS"
         title="去认识认真创造的人。"
-        subtitle="相比单向关注，我更期待与认真思考、持续创造的同行者建立真实连接。本页仅收录已核实的真实链接——尚未挂接个人主页直链的平台如实标注，绝不跳往空壳官网。"
+        subtitle={FRIENDS_DATA.intro}
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-14">
-        {/* 01 Verified Portals & Honest Social Cards */}
+        {/* 01 Bonjour Digital Card, WeChat & GitHub */}
         <section className="flex flex-col gap-6">
           <div
             className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
@@ -56,12 +67,12 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
           >
             <div className="flex items-center gap-3">
               <span style={{ color: 'var(--accent-primary)' }}>01</span>
-              <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">我的在线坐标与社交名片</h2>
+              <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">数字名片与联系方式</h2>
             </div>
-            <span style={{ color: 'var(--text-muted)' }}>VERIFIED PORTALS</span>
+            <span style={{ color: 'var(--text-muted)' }}>BONJOUR · WECHAT · GITHUB</span>
           </div>
 
-          {/* Verified Primary Portal Card: GitHub */}
+          {/* Featured Live Bonjour Card (https://bonjour.bio/s57w0q) */}
           <SpotlightCard
             className="anye-card anye-stagger rounded-[24px] border"
             style={{
@@ -71,7 +82,7 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
             }}
           >
             <a
-              href={githubPortal.url || '#'}
+              href={BONJOUR_CARD.url}
               target="_blank"
               rel="noreferrer"
               className="anye-press group relative p-6 sm:p-8 block"
@@ -87,16 +98,16 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
                       }}
                     >
                       <img
-                        src={githubPortal.logoSrc}
-                        alt="GitHub logo"
-                        className="w-full h-full object-contain logo-mono"
+                        src={BONJOUR_CARD.logoSrc}
+                        alt="Bonjour logo"
+                        className="w-full h-full object-contain rounded-full"
                         draggable={false}
                       />
                     </span>
                     <span className="flex flex-col gap-1">
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="text-lg font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                          {githubPortal.name} · {githubPortal.handle}
+                          {BONJOUR_CARD.title}
                         </span>
                         <span
                           className="font-mono-meta text-xs px-3 py-1 rounded-full"
@@ -105,17 +116,32 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
                             color: 'var(--accent-primary)',
                           }}
                         >
-                          已核实直链
+                          {BONJOUR_CARD.badge}
                         </span>
                       </span>
-                      <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                        {githubPortal.tagline}
+                      <span className="text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
+                        bonjour.bio/s57w0q
                       </span>
                     </span>
                   </span>
 
                   <span className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-                    {githubPortal.description}
+                    {BONJOUR_CARD.description}
+                  </span>
+
+                  <span className="flex flex-wrap gap-2">
+                    {BONJOUR_CARD.highlights.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-mono-meta px-3 py-1 rounded-full border"
+                        style={{
+                          borderColor: 'var(--border-subtle)',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </span>
                 </span>
 
@@ -127,7 +153,7 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
                       color: 'var(--text-on-accent)',
                     }}
                   >
-                    <span>前往 GitHub 主页</span>
+                    <span>{BONJOUR_CARD.cta}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </span>
@@ -135,59 +161,84 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
             </a>
           </SpotlightCard>
 
-          {/* Other Social Cards (Honest Pending Status — Zero Fake Homepage Links) */}
+          {/* Direct Verified Portals: WeChat (1-Click Copy Lay--28) + GitHub (@liuanye9-lab) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {otherPortals.map((s, idx) => {
-              const cardContent = (
-                <div className="p-5 flex items-start gap-4 h-full">
-                  <div
-                    className={`w-11 h-11 rounded-[12px] border flex items-center justify-center shrink-0 overflow-hidden ${
-                      s.logoRounded ? 'p-0' : 'p-2'
-                    }`}
+            {VERIFIED_PORTALS.map((portal, idx) => {
+              if (portal.copyValue) {
+                return (
+                  <SpotlightCard
+                    key={portal.id}
+                    className="anye-card anye-stagger h-full rounded-[20px] border"
                     style={{
-                      backgroundColor: 'var(--bg-elevated)',
-                      borderColor: 'var(--border-strong)',
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: copiedWechat ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                      ['--stagger' as string]: idx + 1,
                     }}
                   >
-                    <img
-                      src={s.logoSrc}
-                      alt={`${s.name} logo`}
-                      className={`${s.logoRounded ? 'w-full h-full object-cover' : 'w-6 h-6 object-contain'} ${
-                        s.logoMono ? 'logo-mono' : ''
-                      }`}
-                      draggable={false}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-[var(--text-primary)]">{s.name}</span>
-                      {s.url ? (
-                        <ArrowUpRight className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
-                      ) : (
+                    <button
+                      type="button"
+                      onClick={handleCopyWechat}
+                      className="anye-press group w-full h-full p-6 text-left cursor-pointer block"
+                    >
+                      <span className="anye-press-inner flex items-start gap-4 h-full">
                         <span
-                          className="font-mono-meta text-xs px-2 py-0.5 rounded-full border shrink-0"
+                          className="w-11 h-11 rounded-[12px] border flex items-center justify-center shrink-0 p-2 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105"
                           style={{
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--text-muted)',
+                            backgroundColor: 'var(--bg-elevated)',
+                            borderColor: 'var(--border-strong)',
                           }}
                         >
-                          {s.statusNote || '待补充'}
+                          <img
+                            src={portal.logoSrc}
+                            alt={`${portal.name} logo`}
+                            className="w-6 h-6 object-contain"
+                            draggable={false}
+                          />
                         </span>
-                      )}
-                    </div>
-                    <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
-                      {s.tagline}
-                    </span>
-                    <p className="text-xs leading-relaxed pt-1" style={{ color: 'var(--text-secondary)' }}>
-                      {s.description}
-                    </p>
-                  </div>
-                </div>
-              );
 
-              return s.url ? (
+                        <span className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                          <span className="flex flex-col gap-1">
+                            <span className="flex items-center justify-between gap-2">
+                              <span className="text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                                {portal.name}
+                              </span>
+                              <span
+                                className="inline-flex items-center gap-1 font-mono-meta text-xs px-3 py-1 rounded-full shrink-0"
+                                style={{
+                                  backgroundColor: 'var(--bg-accent-subtle)',
+                                  color: 'var(--accent-primary)',
+                                }}
+                              >
+                                {copiedWechat ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5" />
+                                    <span>已复制</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>{portal.handle}</span>
+                                  </>
+                                )}
+                              </span>
+                            </span>
+                            <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
+                              {portal.tagline}
+                            </span>
+                            <span className="text-xs leading-[1.8] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                              {portal.description}
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </button>
+                  </SpotlightCard>
+                );
+              }
+
+              return (
                 <SpotlightCard
-                  key={s.id}
+                  key={portal.id}
                   className="anye-card anye-stagger h-full rounded-[20px] border"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
@@ -195,21 +246,44 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
                     ['--stagger' as string]: idx + 1,
                   }}
                 >
-                  <a href={s.url} target="_blank" rel="noreferrer" className="block h-full">
-                    {cardContent}
+                  <a
+                    href={portal.url || '#'}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="anye-press group h-full p-6 block"
+                  >
+                    <span className="anye-press-inner flex items-start gap-4 h-full">
+                      <span
+                        className="w-11 h-11 rounded-[12px] border flex items-center justify-center shrink-0 p-2 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105"
+                        style={{
+                          backgroundColor: 'var(--bg-elevated)',
+                          borderColor: 'var(--border-strong)',
+                        }}
+                      >
+                        <img
+                          src={portal.logoSrc}
+                          alt={`${portal.name} logo`}
+                          className={`w-6 h-6 object-contain ${portal.logoMono ? 'logo-mono' : ''}`}
+                          draggable={false}
+                        />
+                      </span>
+                      <span className="flex-1 min-w-0 flex flex-col gap-1">
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                            {portal.name} · {portal.handle}
+                          </span>
+                          <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                        </span>
+                        <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
+                          {portal.tagline}
+                        </span>
+                        <span className="text-xs leading-[1.8] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                          {portal.description}
+                        </span>
+                      </span>
+                    </span>
                   </a>
                 </SpotlightCard>
-              ) : (
-                <div
-                  key={s.id}
-                  className="anye-surface-low anye-stagger h-full rounded-[20px] border"
-                  style={{
-                    borderColor: 'var(--border-subtle)',
-                    ['--stagger' as string]: idx + 1,
-                  }}
-                >
-                  {cardContent}
-                </div>
               );
             })}
           </div>
@@ -294,7 +368,7 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
                   color: 'var(--text-primary)',
                 }}
               >
-                {copied ? (
+                {copiedExchange ? (
                   <>
                     <Check className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
                     <span>已复制本站名片</span>
@@ -366,10 +440,23 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
 interface AboutProps {
   theme: 'dark' | 'light';
   onNavigate?: (page: PageId, detailId?: string) => void;
+  onToast?: (msg: string) => void;
 }
 
-export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate }) => {
+export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) => {
   const [activeMilestone, setActiveMilestone] = useState<number>(ABOUT_DATA.journey.length - 1);
+  const [copiedWx, setCopiedWx] = useState(false);
+
+  const handleCopyWx = async () => {
+    try {
+      await navigator.clipboard.writeText(WECHAT_CONTACT.wechatId);
+      setCopiedWx(true);
+      onToast?.(`已复制微信号 ${WECHAT_CONTACT.wechatId}，欢迎备注来意添加`);
+      window.setTimeout(() => setCopiedWx(false), 2200);
+    } catch {
+      onToast?.(`微信号：${WECHAT_CONTACT.wechatId}`);
+    }
+  };
 
   return (
     <div className="flex flex-col pb-24">
@@ -545,7 +632,7 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate }) => {
 
         <OrblingDivider label="ANYE · ORBLING" />
 
-        {/* Contact & Verified Direct Bridge */}
+        {/* Contact & Verified Direct Bridge (Bonjour + WeChat Lay--28) */}
         <SpotlightCard
           className="anye-surface-plate p-6 sm:p-8 rounded-[24px] border flex flex-col gap-5"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -570,7 +657,7 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate }) => {
           >
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="https://github.com/liuanye9-lab"
+                href={BONJOUR_CARD.url}
                 target="_blank"
                 rel="noreferrer"
                 className="anye-press min-h-[44px] sm:min-h-[40px] inline-flex items-center"
@@ -582,22 +669,41 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate }) => {
                     color: 'var(--text-on-accent)',
                   }}
                 >
-                  <span>前往 GitHub @liuanye9-lab</span>
+                  <span>Bonjour 数字名片</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyWx}
+                className="anye-state-layer min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-full border inline-flex items-center gap-2 text-xs font-medium cursor-pointer whitespace-nowrap"
+                style={{
+                  borderColor: copiedWx ? 'var(--accent-primary)' : 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                {copiedWx ? (
+                  <>
+                    <Check className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                    <span>已复制微信 {WECHAT_CONTACT.wechatId}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                    <span>微信：{WECHAT_CONTACT.wechatId}</span>
+                  </>
+                )}
+              </button>
 
               {onNavigate && (
                 <button
                   type="button"
                   onClick={() => onNavigate('friends')}
-                  className="anye-state-layer min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-full border inline-flex items-center gap-2 text-xs font-medium cursor-pointer"
-                  style={{
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
+                  className="anye-state-layer min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-full inline-flex items-center gap-2 text-xs font-medium cursor-pointer whitespace-nowrap"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
-                  <span>查看友链与在线坐标</span>
+                  <span>友链与坐标</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}

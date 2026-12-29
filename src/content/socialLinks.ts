@@ -1,7 +1,7 @@
 /**
  * ============================================================================
- * 安野 Anye · 公开链接与真实友链集中配置
- * 仅填写已核实的真实链接；未配置直链的平台如实标注状态，绝不跳往平台官网充数。
+ * 安野 Anye · 公开联系渠道与真实友链集中配置
+ * 仅收录已核实的真实链接与微信号。
  * ============================================================================
  */
 
@@ -11,8 +11,9 @@ export interface VerifiedLink {
   handle: string;
   tagline: string;
   description: string;
-  url: string | null; // null = 暂未绑定个人直链（不提供假链接）
-  statusNote?: string;
+  url: string | null;
+  copyValue?: string;
+  ctaLabel: string;
   logoSrc: string;
   logoMono?: boolean;
   logoRounded?: boolean;
@@ -34,8 +35,41 @@ export interface FriendSite {
   tagline: string;
 }
 
-/** 01 真实可直达的个人坐标与社交配置 */
+export const BONJOUR_CARD = {
+  name: 'Bonjour!',
+  badge: 'DIGITAL CARD · 数字名片',
+  title: 'Lay - 社区 Builder | Bonjour! 数字名片',
+  headline: '在 Bonjour 上认识更立体的安野（Lay · 社区 Builder）',
+  description:
+    '这里有我的实时动态「个人说明书」——正在推进的 Side Project、社区实践、关注的问题与喜欢的物件，欢迎直接加我好友、交换数字名片。',
+  url: 'https://bonjour.bio/s57w0q',
+  cta: '访问 Bonjour 名片 · 加好友',
+  logoSrc: '/images/logos/bonjour-icon.png',
+  highlights: ['Lay · 社区 Builder', '动态个人说明书', '一键交换好友名片'],
+};
+
+export const WECHAT_CONTACT = {
+  id: 'wechat',
+  name: '微信 · WeChat',
+  wechatId: 'Lay--28',
+  tagline: '直接交流 · 备注来意',
+  description: '无论是 AI 产品共创、设计交流、企业场景探讨还是独立站友链，都欢迎直接加微信聊。',
+  logoSrc: '/images/logos/wechat.svg',
+};
+
+/** 01 真实可直达的个人联系坐标 */
 export const VERIFIED_PORTALS: VerifiedLink[] = [
+  {
+    id: 'wechat',
+    name: '微信 · WeChat',
+    handle: 'Lay--28',
+    tagline: '直接交流 · 欢迎备注来意',
+    description: 'AI 产品共创、设计切磋、独立站友链或带着一个具体问题来聊，点一下即可复制微信号。',
+    url: null,
+    copyValue: 'Lay--28',
+    ctaLabel: '复制微信号 Lay--28',
+    logoSrc: '/images/logos/wechat.svg',
+  },
   {
     id: 'github',
     name: 'GitHub',
@@ -43,55 +77,13 @@ export const VERIFIED_PORTALS: VerifiedLink[] = [
     tagline: '开源代码与站点源码',
     description: '存放安野空间源码、AI Coding Skills 与 Personal OS 工程实验。',
     url: 'https://github.com/liuanye9-lab',
+    ctaLabel: '访问 GitHub 主页',
     logoSrc: '/images/logos/github.svg',
-    logoMono: true,
-  },
-  {
-    id: 'bonjour',
-    name: 'Bonjour!',
-    handle: '数字名片 · 即将绑定直链',
-    tagline: '赛博个人说明书与好友交换',
-    description: '面向 AI 创客与独立手艺人的数字名片社区，个人主页直链核实后将立刻挂接。',
-    url: null,
-    statusNote: '直链配置中 · 暂通过 GitHub 联系',
-    logoSrc: '/images/logos/bonjour-icon.png',
-    logoMono: true,
-  },
-  {
-    id: 'jike',
-    name: '即刻',
-    handle: '日常碎片与 AI 讨论',
-    tagline: '独立开发者与产品人社区',
-    description: '和同频创造者交流正在发生的想法与产品观察。',
-    url: null,
-    statusNote: '直链待补充',
-    logoSrc: '/images/logos/jike-app.jpg',
-    logoRounded: true,
-  },
-  {
-    id: 'xiaohongshu',
-    name: '小红书',
-    handle: '生活方式与设计记录',
-    tagline: '审美、数码物件与运动日常',
-    description: '记录视觉探索、随身器物、骑行健身与创造日常。',
-    url: null,
-    statusNote: '直链待补充',
-    logoSrc: '/images/logos/xiaohongshu.svg',
-  },
-  {
-    id: 'x',
-    name: 'X (Twitter)',
-    handle: '国际视野与前沿观察',
-    tagline: '全球 AI 与独立产品动态',
-    description: '跨语言追踪 AI 生态、设计系统与独立创造者思考。',
-    url: null,
-    statusNote: '直链待补充',
-    logoSrc: '/images/logos/x.svg',
     logoMono: true,
   },
 ];
 
-/** 02 真实友链名单（每新增一位真正建立联系的独立站朋友即补充于此） */
+/** 02 真实友链名单 */
 export const REAL_FRIENDS: FriendSite[] = [
   {
     id: 'form-lay28',

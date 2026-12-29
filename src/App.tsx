@@ -277,7 +277,9 @@ export function App() {
         {activePage === 'notes' && <NotesPage theme={theme} />}
         {activePage === 'uses' && <UsesPage theme={theme} />}
         {activePage === 'friends' && <FriendsPage theme={theme} onToast={triggerToast} />}
-        {activePage === 'about' && <AboutPage theme={theme} onNavigate={handleNavigate} />}
+        {activePage === 'about' && (
+          <AboutPage theme={theme} onNavigate={handleNavigate} onToast={triggerToast} />
+        )}
       </main>
 
       <Footer
