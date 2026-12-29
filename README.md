@@ -10,7 +10,6 @@
 - **Frontend**: React 19 + TypeScript + Vite 6 + Tailwind CSS v4
 - **Brand System**: [Design.md](./Design.md) (V4.1) & [`brand/`](./brand/)（`Anye` 手写签名标识、旷野绿徽章、深墨 / 暖白双色灯光主题、人文编辑部混排）
 - **Site IP**: 光核小灵 · Orbling（可拖拽/互动桌宠与全站微元素）
-- **Agent Access**: [`public/llms.txt`](./public/llms.txt)
 
 ## 本地开发与构建
 

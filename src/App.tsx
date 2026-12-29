@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PageId } from './content/siteData';
 import { Navigation } from './components/Navigation';
 import { PullCordLamp } from './components/PullCordLamp';
 import { OrblingCompanion } from './components/OrblingCompanion';
 import { ReadingProgressOrb } from './components/OrblingElements';
-import { WildernessWind } from './components/WildernessWind';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { WorksPage } from './pages/WorksPage';
@@ -12,7 +11,6 @@ import { ArticlesPage } from './pages/ArticlesPage';
 import { NotesPage } from './pages/NotesPage';
 import { UsesPage } from './pages/UsesPage';
 import { AboutPage, FriendsPage } from './pages/FriendsAndAboutPages';
-import { prairieWind } from './utils/windAudio';
 
 function getInitialTheme(): 'dark' | 'light' {
   if (typeof document !== 'undefined') {
@@ -27,7 +25,6 @@ export function App() {
   const [activePage, setActivePage] = useState<PageId>('home');
   const [detailId, setDetailId] = useState<string | undefined>(undefined);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [windAmbient, setWindAmbient] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -36,36 +33,11 @@ export function App() {
     window.setTimeout(() => setToast(null), 2400);
   };
 
-  const triggerWindGust = useCallback(() => {
-    window.dispatchEvent(new CustomEvent('anye:wind-gust'));
-    prairieWind.playGustOnce();
-  }, []);
-
-  const handleToggleWindAmbient = () => {
-    if (windAmbient) {
-      prairieWind.stop();
-      setWindAmbient(false);
-      triggerToast('已安静收起旷野风声');
-    } else {
-      const ok = prairieWind.start();
-      if (ok) {
-        setWindAmbient(true);
-        triggerToast('旷野微风已开启 · 可随时关闭');
-      }
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      prairieWind.stop();
-    };
-  }, []);
-
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // Keyboard Easter eggs: 'G' toggles 12-column grid, 'W' blows a wilderness wind gust
+  // Designer Easter egg: 'G' toggles 12-column architectural grid overlay
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -73,13 +45,11 @@ export function App() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'g' || e.key === 'G') {
         setShowGrid((prev) => !prev);
-      } else if (e.key === 'w' || e.key === 'W') {
-        triggerWindGust();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [triggerWindGust]);
+  }, []);
 
   const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -100,7 +70,7 @@ export function App() {
     } catch {
       // ignore
     }
-    triggerToast(`已跟随系统外观（当前：${next === 'dark' ? '墨黑深色' : '暖白浅色'}）`);
+    triggerToast(`已跟随系统外观（当前：${next === 'dark' ? '静夜旷野' : '晨光草原'}）`);
   };
 
   const handleNavigate = (page: PageId, nextDetailId?: string) => {
@@ -130,19 +100,14 @@ export function App() {
       <Navigation
         activePage={activePage}
         drawerOpen={drawerOpen}
-        windAmbient={windAmbient}
         onNavigate={(p) => handleNavigate(p)}
         onToggleDrawer={setDrawerOpen}
-        onToggleWindAmbient={handleToggleWindAmbient}
       />
-
-      {/* Wilderness Wind Gust Easter Egg Overlay (Press W) */}
-      <WildernessWind />
 
       {/* Signature Top Reading Progress Hairline tipped with Mini Orbling */}
       {!drawerOpen && <ReadingProgressOrb />}
 
-      {/* Pull-Cord Lamp Switch (Hidden while fullscreen menu drawer is open) */}
+      {/* Pull-Cord Lamp Switch: Shifts the wilderness between Dusk (安) and Dawn (野) */}
       {!drawerOpen && (
         <PullCordLamp
           theme={theme}
@@ -168,7 +133,7 @@ export function App() {
       )}
 
       <main className="flex-1" key={`${activePage}-${detailId || ''}`}>
-        {activePage === 'home' && <HomePage onNavigate={handleNavigate} onTriggerWind={triggerWindGust} />}
+        {activePage === 'home' && <HomePage theme={theme} onNavigate={handleNavigate} />}
         {activePage === 'works' && <WorksPage key={detailId || 'works'} initialFocusId={detailId} />}
         {activePage === 'articles' && <ArticlesPage key={detailId || 'articles'} initialArticleId={detailId} />}
         {activePage === 'notes' && <NotesPage />}
@@ -184,7 +149,6 @@ export function App() {
           activePage={activePage}
           onNavigate={handleNavigate}
           onToggleTheme={handleToggleTheme}
-          onTriggerWind={triggerWindGust}
         />
       )}
 

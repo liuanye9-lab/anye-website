@@ -218,68 +218,6 @@
   animation: sparkleDrift 700ms var(--ease-poised) forwards;
 }
 
-/* Transient Wilderness Wind Gust Easter Egg (only runs on user trigger, stops cleanly) */
-@keyframes windRibbonSweep {
-  0% {
-    opacity: 0;
-    transform: translateX(-35vw) scaleX(0.75);
-  }
-  25% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(115vw) scaleX(1.2);
-  }
-}
-.animate-wind-ribbon {
-  animation: windRibbonSweep 2s var(--ease-poised) forwards;
-}
-
-@keyframes windMoteDrift {
-  0% {
-    opacity: 0;
-    transform: translate3d(-4vw, 0, 0) scale(0.6);
-  }
-  20% {
-    opacity: 0.85;
-    transform: translate3d(22vw, calc(var(--wy, -16px) * 0.5), 0) scale(1);
-  }
-  65% {
-    opacity: 0.7;
-    transform: translate3d(64vw, var(--wy, -16px), 0) scale(1.04);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(108vw, calc(var(--wy, -16px) * 1.35), 0) scale(0.5);
-  }
-}
-.animate-wind-mote {
-  animation-name: windMoteDrift;
-  animation-timing-function: var(--ease-poised);
-  animation-fill-mode: forwards;
-}
-
-@keyframes stickerWindSway {
-  0% { transform: rotate(0deg) translateX(0px); }
-  30% { transform: rotate(6deg) translateX(6px); }
-  65% { transform: rotate(-3deg) translateX(-2px); }
-  100% { transform: rotate(0deg) translateX(0px); }
-}
-.animate-sticker-sway {
-  animation: stickerWindSway 1.5s var(--ease-poised);
-}
-
-/* Tiny silhouette sprint pulse during wind gust */
-@keyframes silhouetteRunGust {
-  0% { transform: translateX(0px); }
-  45% { transform: translateX(22px); }
-  100% { transform: translateX(32px); }
-}
-.animate-runner-gust {
-  animation: silhouetteRunGust 2.2s var(--ease-poised);
-}
-
 /* Adaptive monochrome brand logos */
 .logo-mono {
   transition: filter 220ms var(--ease-poised);
@@ -300,11 +238,7 @@
   .animate-drawer-row,
   .animate-orbling-squish,
   .animate-sparkle,
-  .animate-lamp-ripple,
-  .animate-wind-ribbon,
-  .animate-wind-mote,
-  .animate-sticker-sway,
-  .animate-runner-gust {
+  .animate-lamp-ripple {
     animation: none !important;
   }
   .lamp-cord-button,

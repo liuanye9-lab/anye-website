@@ -62,19 +62,6 @@ export const Footer: React.FC<Props> = ({ showGrid, onToggleGrid, onNavigate }) 
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </button>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border inline-flex items-center gap-2 transition-colors hover:border-[var(--accent-primary)]"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <span className="font-mono-meta">llms.txt</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
@@ -132,16 +119,6 @@ export const Footer: React.FC<Props> = ({ showGrid, onToggleGrid, onNavigate }) 
             <ul className="flex flex-col gap-2 font-mono-meta" style={{ color: 'var(--text-secondary)' }}>
               <li>KingHwaOldSong · Source Serif 4</li>
               <li>PingFang · MiSans VF · DM Sans</li>
-              <li>
-                <a
-                  href="/llms.txt"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center hover:text-[var(--accent-primary)] transition-colors"
-                >
-                  llms.txt · Agent Access
-                </a>
-              </li>
               <li>
                 <button
                   type="button"

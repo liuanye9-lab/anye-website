@@ -5,7 +5,6 @@ import { OrblingMini } from './OrblingElements';
 
 interface Props {
   onNavigate: (page: PageId, detailId?: string) => void;
-  onTriggerWind: () => void;
 }
 
 type PhilosophyTab = 'an' | 'ye';
@@ -84,7 +83,7 @@ const POSITIONING_AXIS: {
   },
 ];
 
-export const AnYeManifesto: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
+export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
   const [tab, setTab] = useState<PhilosophyTab>('ye');
   const [activeAxis, setActiveAxis] = useState(0);
   const current = PHILOSOPHY_COPY[tab];
@@ -110,10 +109,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate, onTriggerWind }) =>
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => {
-                    setTab(key);
-                    if (key === 'ye') onTriggerWind();
-                  }}
+                  onClick={() => setTab(key)}
                   className="min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full text-xs font-medium transition-colors duration-200 cursor-pointer inline-flex items-center gap-2"
                   style={{
                     backgroundColor: isActive ? 'var(--accent-primary)' : 'transparent',
@@ -147,7 +143,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate, onTriggerWind }) =>
           </div>
 
           <p className="text-xs font-mono-meta leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            切换「安 / 野」读两种心境；切向「野」时会拂过一阵旷野的风。
+            切换「安 / 野」，读懂同一枚人生硬币的两面。
           </p>
         </div>
 

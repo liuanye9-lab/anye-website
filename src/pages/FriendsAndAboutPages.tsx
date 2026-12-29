@@ -370,15 +370,7 @@ export const AboutPage: React.FC = () => {
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
           >
             <span>公开联系渠道上线前由本人核实配置</span>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-primary)]"
-            >
-              <span>Agent Access · llms.txt</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            <span>心有所安 · 志在旷野</span>
           </div>
         </section>
       </ScrollReveal>

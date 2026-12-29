@@ -4,18 +4,15 @@ import { PersonalStickerItem } from '../content/personalItems';
 interface Props {
   item: PersonalStickerItem;
   active: boolean;
-  windSway?: boolean;
   onSelect: () => void;
 }
 
 /* BC-17 & BC-18 compliant sticker:
    - Stationary outer button hit-box (never escapes cursor on hover)
-   - Inner visual container receives smooth hover lift/rotation & wind sway
-   - Zero infinite idle floating loops (paired with parent damped pointer parallax) */
+   - Inner visual container receives smooth hover lift/rotation */
 export const PersonalSticker: React.FC<Props> = ({
   item,
   active,
-  windSway = false,
   onSelect,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
@@ -29,9 +26,7 @@ export const PersonalSticker: React.FC<Props> = ({
       aria-pressed={active}
     >
       <span
-        className={`anye-press-inner block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108 group-hover:-translate-y-1 ${
-          windSway ? 'animate-sticker-sway' : ''
-        }`}
+        className="anye-press-inner block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108 group-hover:-translate-y-1"
         style={{
           transform: active ? 'rotate(0deg) scale(1.06)' : `rotate(${item.rotation})`,
         }}

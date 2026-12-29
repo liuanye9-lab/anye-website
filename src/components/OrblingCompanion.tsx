@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Compass, Moon, Sparkles, Sun, Wind, X } from 'lucide-react';
+import { Compass, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { ARTICLES, NOTES, PageId, WORKS } from '../content/siteData';
 
 interface Props {
@@ -7,10 +7,9 @@ interface Props {
   activePage: PageId;
   onNavigate: (page: PageId, detailId?: string) => void;
   onToggleTheme: () => void;
-  onTriggerWind: () => void;
 }
 
-type PetMood = 'awake' | 'happy' | 'sleepy' | 'dragging' | 'breeze';
+type PetMood = 'awake' | 'happy' | 'sleepy' | 'dragging';
 
 interface SparkleParticle {
   id: number;
@@ -18,17 +17,10 @@ interface SparkleParticle {
   left: number;
 }
 
-const WIND_PROVERBS = [
-  '起风了！人生不是轨道，是无边无际、可以迎风奔跑的旷野。',
-  '名字寄托着安居乐业，但我更想留住内心的锚，去旷野里野蛮生长。',
-  '安是根，野是翼；自主地生活，自由地创造。',
-  '迎着风往前跑吧，真正的答案不在书桌里，在真实世界的旷野里。',
-];
-
 const PAGE_GREETINGS: Record<PageId, string> = {
-  home: '欢迎来到安野空间，按 W 可以吹一阵旷野的风，也可以点我抽一条碎碎念。',
+  home: '心有所安，志在旷野。欢迎来到安野空间，点我可以随机拾一条碎碎念。',
   works: `这里记录了 ${WORKS.length} 项真实探索与实践，包括已上线的 form.LAY28.top 设计素材库。`,
-  articles: '长文阅读模式：我会安静漂在角落，绝不打扰你的思考。',
+  articles: '长文阅读模式：我会安静待在角落，不打扰你的思考。',
   notes: '碎碎念是我最喜欢收集的灵感碎片，点我可以随机拾遗。',
   uses: '这里收着陪伴安野日常创造的真实物件、iPhone 历代贴纸墙和主力 AI 工具。',
   friends: '在 Bonjour 上认识更立体的安野，或者交换彼此的独立站。',
@@ -40,7 +32,6 @@ export const OrblingCompanion: React.FC<Props> = ({
   activePage,
   onNavigate,
   onToggleTheme,
-  onTriggerWind,
 }) => {
   const [mood, setMood] = useState<PetMood>('awake');
   const [bubble, setBubble] = useState<{ tag: string; text: string } | null>(null);
@@ -169,28 +160,13 @@ export const OrblingCompanion: React.FC<Props> = ({
       triggerSquish();
       spawnSparkles();
       if (theme === 'light') {
-        showBubble('野 · 晨光旷野', '天亮了，走出书房，去无边无际的旷野吹吹风！', 4000);
+        showBubble('野 · 晨光破晓', '晨光照亮整片草原，走出书房，奔向无边旷野。', 4000);
       } else {
-        showBubble('安 · 静夜灯下', '回到深墨工作室，稳住内在锚点，继续以终为始地创造。', 4000);
+        showBubble('安 · 静夜守望', '暮色沉下来了，回灯下稳住内在锚点，以终为始。', 4000);
       }
       window.setTimeout(() => setMood('awake'), 1600);
     }
   }, [theme]);
-
-  // React joyfully to wilderness wind gust ('W' easter egg)
-  useEffect(() => {
-    const onWind = () => {
-      setHidden(false);
-      setMood('breeze');
-      triggerSquish();
-      spawnSparkles();
-      const quote = WIND_PROVERBS[Math.floor(Math.random() * WIND_PROVERBS.length)];
-      showBubble('风起旷野 · WIND', quote, 4600);
-      window.setTimeout(() => setMood('awake'), 2200);
-    };
-    window.addEventListener('anye:wind-gust', onWind);
-    return () => window.removeEventListener('anye:wind-gust', onWind);
-  }, []);
 
   // Subtle contextual whisper on page transitions (only if bubble wasn't just manually opened)
   useEffect(() => {
@@ -292,15 +268,13 @@ export const OrblingCompanion: React.FC<Props> = ({
   const moodLabel =
     mood === 'dragging'
       ? '移动锚点中…'
-      : mood === 'breeze'
-        ? '迎风奔跑中 ~'
-        : mood === 'sleepy'
-          ? '安静打盹中 zZ'
-          : mood === 'happy'
-            ? '灵感发光中 ✨'
-            : theme === 'dark'
-              ? '安 · 夜航陪伴'
-              : '野 · 晨光陪伴';
+      : mood === 'sleepy'
+        ? '安静打盹中 zZ'
+        : mood === 'happy'
+          ? '灵感发光中 ✨'
+          : theme === 'dark'
+            ? '安 · 夜航陪伴'
+            : '野 · 晨光陪伴';
 
   return (
     <div
@@ -361,17 +335,6 @@ export const OrblingCompanion: React.FC<Props> = ({
           >
             <Compass className="w-3 h-3" />
             <span>漫游</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              onTriggerWind();
-            }}
-            className="px-2.5 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--accent-primary)]"
-          >
-            <Wind className="w-3 h-3" />
-            <span>吹风</span>
           </button>
           <button
             type="button"
@@ -468,7 +431,7 @@ export const OrblingCompanion: React.FC<Props> = ({
               className="absolute inset-2 rounded-full blur-xl transition-opacity duration-300"
               style={{
                 backgroundColor:
-                  mood === 'happy' || mood === 'breeze'
+                  mood === 'happy'
                     ? 'rgba(177, 207, 159, 0.42)'
                     : theme === 'dark'
                       ? 'rgba(177, 207, 159, 0.22)'
@@ -484,9 +447,7 @@ export const OrblingCompanion: React.FC<Props> = ({
                   transform:
                     mood === 'dragging'
                       ? 'scale(1.06)'
-                      : mood === 'breeze'
-                        ? 'perspective(260px) rotateZ(12deg) translateX(6px) scale(1.06)'
-                        : `perspective(260px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                      : `perspective(260px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                 }}
               >
                 <img

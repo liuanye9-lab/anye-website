@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Wind, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { NAV_ITEMS, PageId } from '../content/siteData';
 import { AnyeLockup } from './BrandMarks';
 import { OrblingMini } from './OrblingElements';
@@ -7,19 +7,15 @@ import { OrblingMini } from './OrblingElements';
 interface Props {
   activePage: PageId;
   drawerOpen: boolean;
-  windAmbient: boolean;
   onNavigate: (page: PageId) => void;
   onToggleDrawer: (open: boolean) => void;
-  onToggleWindAmbient: () => void;
 }
 
 export const Navigation: React.FC<Props> = ({
   activePage,
   drawerOpen,
-  windAmbient,
   onNavigate,
   onToggleDrawer,
-  onToggleWindAmbient,
 }) => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -74,29 +70,6 @@ export const Navigation: React.FC<Props> = ({
             </nav>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onToggleWindAmbient}
-                title={windAmbient ? '关闭旷野风声' : '听听旷野的风（环境白噪音）'}
-                aria-label={windAmbient ? '关闭旷野风声' : '开启旷野风声'}
-                aria-pressed={windAmbient}
-                className="relative min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] px-3 rounded-full inline-flex items-center justify-center gap-2 text-xs font-mono-meta border transition-colors cursor-pointer hover:border-[var(--accent-primary)]"
-                style={{
-                  backgroundColor: windAmbient ? 'var(--bg-accent-subtle)' : 'transparent',
-                  borderColor: windAmbient ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                  color: windAmbient ? 'var(--accent-primary)' : 'var(--text-muted)',
-                }}
-              >
-                <Wind className="w-4 h-4" strokeWidth={1.6} />
-                <span className="hidden sm:inline">{windAmbient ? '听风中' : '听风'}</span>
-                {windAmbient && (
-                  <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--accent-primary)' }}
-                  />
-                )}
-              </button>
-
               {/* Minimal two-line drawer button */}
               <button
                 type="button"
@@ -183,7 +156,7 @@ export const Navigation: React.FC<Props> = ({
               style={{ color: 'var(--text-muted)' }}
             >
               <span>自主地生活，自由地创造 · LIVE WITH AGENCY</span>
-              <span>ESC 关闭 · W 吹风 · G 网格</span>
+              <span>ESC 关闭 · G 网格</span>
             </div>
           </div>
         </div>

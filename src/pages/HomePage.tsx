@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, Wind, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, X } from 'lucide-react';
 import {
   ARTICLES,
   DOING_NOW,
@@ -13,21 +13,18 @@ import { AnyeSignature } from '../components/BrandMarks';
 import { WorkMotif } from '../components/WorkMotif';
 import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
-import { WildernessHorizonPortal } from '../components/WildernessHorizonPortal';
 import { AnYeManifesto } from '../components/AnYeManifesto';
 
 interface Props {
+  theme: 'dark' | 'light';
   onNavigate: (page: PageId, detailId?: string) => void;
-  onTriggerWind: () => void;
 }
 
-export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
+export const HomePage: React.FC<Props> = ({ theme, onNavigate }) => {
   const [selectedSticker, setSelectedSticker] = useState<PersonalStickerItem | null>(null);
-  const [windSway, setWindSway] = useState(false);
 
-  // Zero-Idle damped pointer parallax for flanking 3D stickers
-  const leftRailRef = useRef<HTMLDivElement | null>(null);
-  const rightRailRef = useRef<HTMLDivElement | null>(null);
+  // Zero-Idle cinematic scroll depth parallax on the full-bleed wilderness photograph
+  const heroBgRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -35,55 +32,57 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    let curX = 0;
-    let curY = 0;
-    let tgtX = 0;
-    let tgtY = 0;
+    let currentP = 0;
+    let targetP = 0;
     let rafId: number | null = null;
 
+    const apply = (p: number) => {
+      if (!heroBgRef.current) return;
+      const translateY = p * 56;
+      const scale = 1.02 + p * 0.08;
+      heroBgRef.current.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+    };
+
     const tick = () => {
-      const dx = tgtX - curX;
-      const dy = tgtY - curY;
-      if ((Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) || document.hidden) {
-        curX = tgtX;
-        curY = tgtY;
-        if (leftRailRef.current) leftRailRef.current.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-        if (rightRailRef.current) rightRailRef.current.style.transform = `translate3d(${-curX}px, ${-curY}px, 0)`;
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0008 || document.hidden) {
+        currentP = targetP;
+        apply(currentP);
         rafId = null;
         return;
       }
-      curX += dx * 0.1;
-      curY += dy * 0.1;
-      if (leftRailRef.current) leftRailRef.current.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-      if (rightRailRef.current) rightRailRef.current.style.transform = `translate3d(${-curX}px, ${-curY}px, 0)`;
+      currentP += diff * 0.12;
+      apply(currentP);
       rafId = window.requestAnimationFrame(tick);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (window.innerWidth < 1024 || window.scrollY > window.innerHeight) return;
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      tgtX = nx * 10;
-      tgtY = ny * 6;
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      targetP = Math.min(1, Math.max(0, window.scrollY / vh));
       if (rafId === null && !document.hidden) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    const onVis = () => {
+      if (document.hidden && rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const initP = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight || 900)));
+    currentP = initP;
+    targetP = initP;
+    apply(initP);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVis);
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVis);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, []);
-
-  useEffect(() => {
-    const onGust = () => {
-      setWindSway(true);
-      window.setTimeout(() => setWindSway(false), 1600);
-    };
-    window.addEventListener('anye:wind-gust', onGust);
-    return () => window.removeEventListener('anye:wind-gust', onGust);
   }, []);
 
   const flagshipWork = WORKS[0]; // Personal OS
@@ -91,8 +90,12 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
   const featuredArticles = ARTICLES.slice(0, 3);
   const recentNotes = NOTES.slice(0, 4);
 
-  const leftStickers = PERSONAL_STICKERS.filter((s) => s.side === 'left');
-  const rightStickers = PERSONAL_STICKERS.filter((s) => s.side === 'right');
+  const isDark = theme === 'dark';
+
+  const scrollToStudio = () => {
+    const el = document.getElementById('anye-studio-entry');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const summonPet = () => {
     window.dispatchEvent(new CustomEvent('orbling:summon'));
@@ -100,269 +103,308 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
 
   return (
     <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
-      {/* 00 HERO — Scheme 2 Dual-Font Editorial Opening + Full-Bleed Wilderness Stage */}
-      <section className="flex flex-col justify-between gap-6 pt-6 sm:pt-8">
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-            {/* Left Peripheral 3D Stickers */}
-            <div
-              ref={leftRailRef}
-              className="hidden lg:flex lg:col-span-2 flex-col items-center justify-between gap-4"
+      {/* ========================================================================
+          00 IMMERSIVE FULL-VIEWPORT HERO —「心有所安，志在旷野」
+          Full-bleed dusk (安) <-> dawn (野) highland grassland cinema canvas.
+          Typography sits in the calm upper sky; ridge & distant runners stay 100% open.
+          ======================================================================== */}
+      <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
+        {/* Parallax Photographic World Layer (crossfades smoothly when lamp cord is pulled) */}
+        <div
+          ref={heroBgRef}
+          aria-hidden="true"
+          className="absolute inset-0 will-change-transform pointer-events-none select-none"
+        >
+          <img
+            src="/images/wilderness-twilight.jpg"
+            alt=""
+            draggable={false}
+            className={`absolute inset-0 w-full h-full object-cover object-[66%_58%] sm:object-[50%_58%] transition-opacity duration-700 ease-out ${
+              isDark ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <img
+            src="/images/wilderness-morning.jpg"
+            alt=""
+            draggable={false}
+            className={`absolute inset-0 w-full h-full object-cover object-[66%_58%] sm:object-[50%_58%] transition-opacity duration-700 ease-out ${
+              isDark ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+        </div>
+
+        {/* Restrained Optical Legibility Scrim — ensures APCA >= 75 in upper sky & seamless bottom dissolve */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: isDark
+              ? 'linear-gradient(180deg, rgba(16,18,16,0.52) 0%, rgba(16,18,16,0.22) 44%, rgba(16,18,16,0.06) 68%, rgba(16,18,16,0.88) 92%, var(--bg-canvas) 100%)'
+              : 'linear-gradient(180deg, rgba(246,244,239,0.58) 0%, rgba(246,244,239,0.28) 44%, rgba(246,244,239,0.04) 68%, rgba(246,244,239,0.86) 92%, var(--bg-canvas) 100%)',
+          }}
+        />
+
+        {/* Upper Sky Poised Centerpiece — The Anchor (安) overlooking the open Wilderness (野) */}
+        <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-8 flex flex-col items-center text-center gap-5 animate-settle">
+          <AnyeSignature
+            height={68}
+            className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
+          />
+
+          <div className="flex flex-col items-center gap-2">
+            <h1
+              className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
+              style={{ color: isDark ? '#F6F5F0' : '#161816' }}
             >
-              {leftStickers.map((item, idx) => (
-                <div
-                  key={item.id}
-                  className={idx === 1 ? '-translate-x-4' : idx === 2 ? 'translate-x-2' : 'translate-x-0'}
-                >
-                  <PersonalSticker
-                    item={item}
-                    active={selectedSticker?.id === item.id}
-                    windSway={windSway}
-                    onSelect={() =>
-                      setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Center Editorial Identity — KingHwaOldSong + Source Serif 4 × PingFang / MiSans VF */}
-            <div className="lg:col-span-8 flex flex-col items-center text-center gap-6">
-              <div className="flex flex-col items-center gap-3">
-                <AnyeSignature height={64} className="text-[var(--text-primary)]" />
-                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                  <span className="font-display-zh text-base sm:text-lg" style={{ color: 'var(--accent-primary)' }}>
-                    自主地生活，自由地创造
-                  </span>
-                  <span className="hidden sm:inline text-xs" style={{ color: 'var(--text-muted)' }}>
-                    ·
-                  </span>
-                  <span
-                    className="font-display-en italic text-lg tracking-wide"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    Live with agency. Create with freedom.
-                  </span>
-                </div>
-              </div>
-
-              {/* Dual-Font Signature Mix: Crisp PingFang/MiSans body × Poetic KingHwaOldSong highlights */}
-              <div
-                className="max-w-2xl flex flex-col gap-2 text-lg sm:text-[22px] leading-[1.65] font-normal"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                <p>
-                  你好，我是{' '}
-                  <span className="font-accent-em text-[1.14em]">安野 Anye</span>
-                  ，也是 Lay。
-                </p>
-                <p className="text-pretty-zh" style={{ textWrap: 'balance' }}>
-                  从 <span className="font-accent-em text-[1.14em]">设计</span> 出发，走向{' '}
-                  <span className="font-accent-em text-[1.14em] whitespace-nowrap">
-                    AI、商业与组织
-                  </span>
-                  ，
-                  <br className="hidden sm:inline" />
-                  把思考变成真实可验证的产品。
-                </p>
-              </div>
-
-              {/* Clean 4-Item Quick Entry Bar */}
-              <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('works', 'personal-os')}
-                  className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <span className="anye-press-inner inline-flex items-center gap-2">
-                    <Compass className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                    <span className="font-medium">Personal OS</span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('works', 'xiao-ye')}
-                  className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <span className="anye-press-inner inline-flex items-center gap-2">
-                    <OrblingMini size={16} />
-                    <span className="font-medium">小叶 · Xiao Ye</span>
-                  </span>
-                </button>
-
-                <a
-                  href="https://form.lay28.top"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <span className="anye-press-inner inline-flex items-center gap-2">
-                    <Layers className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                    <span className="font-medium">form.LAY28.top</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-                  </span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('works', 'ai-coding-skills')}
-                  className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <span className="anye-press-inner inline-flex items-center gap-2">
-                    <Cpu className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                    <span className="font-medium">AI Coding × Skills</span>
-                  </span>
-                </button>
-              </div>
-
-              {/* Selected Sticker Story Card */}
-              {selectedSticker && (
-                <div
-                  className="max-w-md w-full p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle shadow-lg"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--accent-primary)',
-                  }}
-                >
-                  <img
-                    src={selectedSticker.imagePath}
-                    alt={selectedSticker.name}
-                    className="w-12 h-12 object-contain shrink-0"
-                  />
-                  <div className="flex flex-col gap-1 flex-1">
-                    <div className="flex items-center gap-2 text-xs font-mono-meta">
-                      <span style={{ color: 'var(--accent-primary)' }}>{selectedSticker.badge}</span>
-                      <span className="text-[var(--text-primary)] font-sans font-medium">
-                        {selectedSticker.name} · {selectedSticker.en}
-                      </span>
-                    </div>
-                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {selectedSticker.story}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSticker(null)}
-                    className="min-w-[32px] min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer self-start"
-                    style={{ color: 'var(--text-muted)' }}
-                    aria-label="关闭物品说明"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-
-              {/* Ergonomic Compact Index Strip */}
-              <div
-                className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <button
-                  type="button"
-                  onClick={() => onNavigate('works')}
-                  className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-                >
-                  {WORKS.length} 项真实实践
-                </button>
-                <span className="hidden sm:inline" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('articles')}
-                  className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-                >
-                  {ARTICLES.length} 篇原创思考
-                </button>
-                <span className="hidden sm:inline" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('uses')}
-                  className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-                >
-                  <Smartphone className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-                  <span>iPhone 6 → 17</span>
-                </button>
-                <span className="hidden sm:inline" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={summonPet}
-                  className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-                >
-                  <OrblingMini size={16} />
-                  <span>光核小灵</span>
-                </button>
-              </div>
-
-              {/* Mobile Personal Item Sticker Ribbon */}
-              <div className="lg:hidden w-full overflow-x-auto pb-2">
-                <div className="inline-flex items-center gap-3 px-2">
-                  {PERSONAL_STICKERS.map((item) => (
-                    <PersonalSticker
-                      key={item.id}
-                      item={item}
-                      active={selectedSticker?.id === item.id}
-                      windSway={windSway}
-                      onSelect={() =>
-                        setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Peripheral 3D Stickers */}
-            <div
-              ref={rightRailRef}
-              className="hidden lg:flex lg:col-span-2 flex-col items-center justify-between gap-4"
+              心有所安，志在旷野。
+            </h1>
+            <p
+              className="font-display-en italic text-lg sm:text-xl tracking-wide"
+              style={{ color: isDark ? '#DCE5D7' : '#354032' }}
             >
-              {rightStickers.map((item, idx) => (
-                <div
-                  key={item.id}
-                  className={idx === 1 ? 'translate-x-4' : idx === 2 ? '-translate-x-2' : 'translate-x-0'}
-                >
-                  <PersonalSticker
-                    item={item}
-                    active={selectedSticker?.id === item.id}
-                    windSway={windSway}
-                    onSelect={() =>
-                      setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
-                    }
-                  />
-                </div>
-              ))}
-            </div>
+              Live with agency. Create with freedom.
+            </p>
+          </div>
+
+          <p
+            className="max-w-xl text-base sm:text-lg leading-[1.8]"
+            style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
+          >
+            你好，我是{' '}
+            <span
+              className="font-display-zh text-[1.12em] inline-block"
+              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+            >
+              安野 Anye
+            </span>
+            （Lay）。从{' '}
+            <span
+              className="font-display-zh text-[1.12em] inline-block"
+              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+            >
+              设计
+            </span>{' '}
+            出发，
+            <br className="hidden sm:inline" />
+            走向{' '}
+            <span
+              className="font-display-zh text-[1.12em] inline-block"
+              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+            >
+              AI、商业与组织
+            </span>
+            ，把思考变成真实可验证的产品。
+          </p>
+        </div>
+
+        {/* Open Horizon Breathing Space (leaves the ridge, grassland & tiny running silhouettes unobstructed!) */}
+        <div className="relative z-10 flex-1 min-h-[180px] sm:min-h-[240px]" aria-hidden="true" />
+
+        {/* Quiet Bottom Horizon Anchor Cue */}
+        <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-20 sm:pb-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs font-mono-meta">
+          <span
+            className="hidden sm:inline justify-self-start"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            {isDark ? '暮夜守望 · ANCHOR' : '晨光草原 · WILDERNESS'}
+          </span>
+
+          <button
+            type="button"
+            onClick={scrollToStudio}
+            className="group justify-self-center min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <span>步入安野空间</span>
+            <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
+          </button>
+
+          <span
+            className="hidden sm:inline justify-self-end"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            拉右上角灯绳 · 切换暮夜与晨光
+          </span>
+        </div>
+      </section>
+
+      {/* ========================================================================
+          STUDIO ENTRY — Quick Actions & Tactile 3D Personal Objects Shelf
+          Cleanly separated below the immersive horizon so neither crowds the other.
+          ======================================================================== */}
+      <section id="anye-studio-entry" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
+        {/* Clean 4-Item Quick Entry Bar + Compact Index */}
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+            <button
+              type="button"
+              onClick={() => onNavigate('works', 'personal-os')}
+              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <span className="anye-press-inner inline-flex items-center gap-2">
+                <Compass className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                <span className="font-medium">Personal OS</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('works', 'xiao-ye')}
+              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <span className="anye-press-inner inline-flex items-center gap-2">
+                <OrblingMini size={16} />
+                <span className="font-medium">小叶 · Xiao Ye</span>
+              </span>
+            </button>
+
+            <a
+              href="https://form.lay28.top"
+              target="_blank"
+              rel="noreferrer"
+              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <span className="anye-press-inner inline-flex items-center gap-2">
+                <Layers className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                <span className="font-medium">form.LAY28.top</span>
+                <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+              </span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('works', 'ai-coding-skills')}
+              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <span className="anye-press-inner inline-flex items-center gap-2">
+                <Cpu className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                <span className="font-medium">AI Coding × Skills</span>
+              </span>
+            </button>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <button
+              type="button"
+              onClick={() => onNavigate('works')}
+              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+            >
+              {WORKS.length} 项真实实践
+            </button>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('articles')}
+              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+            >
+              {ARTICLES.length} 篇原创思考
+            </button>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('uses')}
+              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+            >
+              <Smartphone className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+              <span>iPhone 6 → 17</span>
+            </button>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={summonPet}
+              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+            >
+              <OrblingMini size={16} />
+              <span>光核小灵</span>
+            </button>
           </div>
         </div>
 
-        {/* FULL-BLEED CINEMATIC HORIZON STAGE — Scroll-Driven '破界入旷野' */}
-        <WildernessHorizonPortal onTriggerWind={onTriggerWind} />
+        {/* 6 Tactile Personal 3D Objects Shelf */}
+        <div className="anye-surface-plate rounded-[24px] p-6 sm:p-8 flex flex-col gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta">
+            <span className="text-[var(--text-primary)]">随身物件 · 构成日常的六个切面</span>
+            <span style={{ color: 'var(--text-muted)' }}>轻点任意物件查看背后故事</span>
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 items-center justify-items-center">
+            {PERSONAL_STICKERS.map((item) => (
+              <PersonalSticker
+                key={item.id}
+                item={item}
+                active={selectedSticker?.id === item.id}
+                onSelect={() =>
+                  setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
+                }
+              />
+            ))}
+          </div>
+
+          {selectedSticker && (
+            <div
+              className="p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--accent-primary)',
+              }}
+            >
+              <img
+                src={selectedSticker.imagePath}
+                alt={selectedSticker.name}
+                className="w-12 h-12 object-contain shrink-0"
+              />
+              <div className="flex flex-col gap-1 flex-1">
+                <div className="flex items-center gap-2 text-xs font-mono-meta">
+                  <span style={{ color: 'var(--accent-primary)' }}>{selectedSticker.badge}</span>
+                  <span className="text-[var(--text-primary)] font-sans font-medium">
+                    {selectedSticker.name} · {selectedSticker.en}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {selectedSticker.story}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedSticker(null)}
+                className="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer self-start"
+                style={{ color: 'var(--text-muted)' }}
+                aria-label="关闭物品说明"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* 00 何为安野 · 双态世界观与以终为始路径 */}
-      <AnYeManifesto onNavigate={onNavigate} onTriggerWind={onTriggerWind} />
+      <AnYeManifesto onNavigate={onNavigate} />
 
-      {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento (breaks generic 3-equal-card template!) */}
+      {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
@@ -378,7 +420,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {/* Flagship Focus (Left 7 Columns) */}
           <button
             type="button"
             onClick={() => onNavigate(DOING_NOW[0].targetPage, 'personal-os')}
@@ -423,7 +464,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
             </span>
           </button>
 
-          {/* Companion Pair (Right 5 Columns Stacked) */}
           <div className="md:col-span-5 flex flex-col gap-6">
             {DOING_NOW.slice(1).map((item) => (
               <button
@@ -478,7 +518,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
           <span style={{ color: 'var(--text-muted)' }}>4 / {WORKS.length}</span>
         </div>
 
-        {/* Flagship 7:5 Feature Showcase */}
         <article className="anye-surface-plate rounded-[24px] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border" style={{ borderColor: 'var(--border-subtle)' }}>
           <button
             type="button"
@@ -529,7 +568,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
           </div>
         </article>
 
-        {/* Secondary 3-Column Curated Works Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {secondaryWorks.map((work) => (
             <article key={work.id} className="group flex flex-col gap-4">
@@ -707,7 +745,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 5-col Vision Statement */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug font-medium text-[var(--text-primary)]">
               {VALUE_EXCHANGE.visionHeadline}
@@ -738,7 +775,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
             </button>
           </div>
 
-          {/* Right 7-col Stacked Tonal Surface Plates */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div className="anye-surface-plate p-6 sm:p-8 rounded-[24px] flex flex-col gap-4">
               <div className="flex items-center justify-between">
@@ -783,7 +819,7 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
         </div>
       </section>
 
-      {/* Closing Epigraph */}
+      {/* Closing Epigraph — Pure, Poised, Zero Gimmicks */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <OrblingDivider label="ANYE SPACE" />
         <div className="text-center flex flex-col items-center gap-3">
@@ -793,21 +829,6 @@ export const HomePage: React.FC<Props> = ({ onNavigate, onTriggerWind }) => {
           <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
             这里记录我的探索，而不是一个已经完成的答案。
           </p>
-          <button
-            type="button"
-            onClick={onTriggerWind}
-            className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border text-xs font-mono-meta cursor-pointer"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            <span className="anye-press-inner inline-flex items-center gap-2">
-              <Wind className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-              <span>吹一阵旷野的风 · W</span>
-            </span>
-          </button>
         </div>
       </section>
     </div>
