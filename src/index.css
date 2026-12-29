@@ -39,6 +39,35 @@
   }
 }
 
+/* ==========================================================================
+   View Transitions API — Continuous Cross-Page & Lamp Radial Dawn/Twilight Sweep
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Circular sunrise / twilight sweep originating from the hanging lamp bulb */
+:root.vt-lamp-sweep::view-transition-old(root),
+:root.vt-lamp-sweep::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.vt-lamp-sweep::view-transition-new(root) {
+  animation: lampSweepReveal 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lampSweepReveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 94%) var(--vt-y, 88px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 94%) var(--vt-y, 88px));
+  }
+}
+
 /* Gallery Overhead Soft Luminance + Pure Micro-Grain */
 [data-theme="dark"] .anye-canvas-texture {
   background-image:
@@ -98,7 +127,7 @@
   }
 }
 
-/* M3 Tonal Surface Containers + Apple Top Specular Rim (Surfaces over heavy borders) */
+/* M3 Tonal Surface Containers + Apple Top Specular Rim */
 .anye-surface-plate {
   background-color: var(--bg-surface);
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow-surface);
@@ -135,6 +164,37 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     0 14px 34px -14px rgba(22, 24, 22, 0.13);
+}
+
+/* Apple Studio Tactile Specular Spotlight (pure CSS radial catch, hover-only, zero idle CPU) */
+.anye-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.anye-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-emphasized);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(181, 212, 163, 0.10),
+    transparent 65%
+  );
+}
+[data-theme="light"] .anye-spotlight::after {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(55, 75, 48, 0.06),
+    transparent 65%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .anye-spotlight:hover::after {
+    opacity: 1;
+  }
 }
 
 /* M3 State Layer interactive pill/row hover */
@@ -183,11 +243,11 @@
   animation: lampRipple 480ms var(--ease-poised) forwards;
 }
 
-/* M3 Shared-Axis / Apple Fluid Entrance (never from scale(0)) */
+/* M3 Shared-Axis / Apple Fluid Entrance (never from scale(0), one-shot on mount) */
 @keyframes fadeRise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -195,10 +255,16 @@
   }
 }
 .animate-settle {
-  animation: fadeRise 300ms var(--ease-emphasized) both;
+  animation: fadeRise 340ms var(--ease-emphasized) both;
 }
 
-/* Apple HIG Modal Sheet Entrance (0.97 -> 1.0, never scale(0)) */
+/* Choreographed Mount Stagger (one-shot, BC-16 & BC-18 compliant) */
+.anye-stagger {
+  animation: fadeRise 360ms var(--ease-emphasized) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+/* Apple HIG Modal Sheet Entrance (0.975 -> 1.0, never scale(0)) */
 @keyframes sheetIn {
   from {
     opacity: 0;
@@ -280,7 +346,13 @@
   html {
     scroll-behavior: auto;
   }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  :root.vt-lamp-sweep::view-transition-new(root) {
+    animation: none !important;
+  }
   .animate-settle,
+  .anye-stagger,
   .animate-sheet-in,
   .animate-backdrop-in,
   .animate-drawer-row,

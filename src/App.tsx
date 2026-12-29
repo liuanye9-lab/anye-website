@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { NAV_ITEMS, PageId, WORKS } from './content/siteData';
 import { Navigation } from './components/Navigation';
 import { PullCordLamp } from './components/PullCordLamp';
@@ -12,6 +13,10 @@ import { ArticlesPage } from './pages/ArticlesPage';
 import { NotesPage } from './pages/NotesPage';
 import { UsesPage } from './pages/UsesPage';
 import { AboutPage, FriendsPage } from './pages/FriendsAndAboutPages';
+
+type DocumentWithVT = Document & {
+  startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+};
 
 const VALID_PAGES = new Set<PageId>(NAV_ITEMS.map((n) => n.id));
 
@@ -82,9 +87,40 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleToggleTheme = () => {
+  const applyTheme = useCallback(
+    (next: 'dark' | 'light', origin?: { x: number; y: number }) => {
+      const doc = document as DocumentWithVT;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // On Home, let the live 60fps WebGL2 horizon shader perform its continuous sunrise/twilight sweep.
+      // On subpages, fire a radial dawn/twilight View Transition sweep radiating from the lamp bulb!
+      if (!reduced && activePage !== 'home' && typeof doc.startViewTransition === 'function') {
+        const root = document.documentElement;
+        if (origin) {
+          root.style.setProperty('--vt-x', `${origin.x}px`);
+          root.style.setProperty('--vt-y', `${origin.y}px`);
+        }
+        root.classList.add('vt-lamp-sweep');
+        const vt = doc.startViewTransition(() => {
+          flushSync(() => {
+            root.setAttribute('data-theme', next);
+            setTheme(next);
+          });
+        });
+        vt.finished.finally(() => {
+          root.classList.remove('vt-lamp-sweep');
+        });
+        return;
+      }
+
+      setTheme(next);
+    },
+    [activePage]
+  );
+
+  const handleToggleTheme = (origin?: { x: number; y: number }) => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
+    applyTheme(next, origin);
     try {
       localStorage.setItem('anye-theme', next);
     } catch {
@@ -95,7 +131,7 @@ export function App() {
   const handleFollowSystem = () => {
     const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
     const next = prefersLight ? 'light' : 'dark';
-    setTheme(next);
+    applyTheme(next);
     try {
       localStorage.setItem('anye-theme', 'system');
     } catch {
@@ -117,23 +153,35 @@ export function App() {
   };
 
   const handleNavigate = (page: PageId, nextDetail?: string) => {
-    // If navigating directly to a specific work from anywhere, open the Case Study Sheet smoothly
-    if (page === 'works' && nextDetail && WORKS.some((w) => w.id === nextDetail)) {
-      setActivePage('works');
+    const performUpdate = () => {
+      if (page === 'works' && nextDetail && WORKS.some((w) => w.id === nextDetail)) {
+        setActivePage('works');
+        setDetailId(nextDetail);
+        setActiveCaseId(nextDetail);
+        setDrawerOpen(false);
+        syncHash('works', nextDetail);
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+
+      setActivePage(page);
       setDetailId(nextDetail);
-      setActiveCaseId(nextDetail);
+      setActiveCaseId(null);
       setDrawerOpen(false);
-      syncHash('works', nextDetail);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncHash(page, nextDetail);
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    };
+
+    const doc = document as DocumentWithVT;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && page !== activePage && typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(() => {
+        flushSync(performUpdate);
+      });
       return;
     }
 
-    setActivePage(page);
-    setDetailId(nextDetail);
-    setActiveCaseId(null);
-    setDrawerOpen(false);
-    syncHash(page, nextDetail);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    performUpdate();
   };
 
   const handleOpenCase = useCallback((workId: string) => {
@@ -196,7 +244,7 @@ export function App() {
         onFollowSystem={handleFollowSystem}
       />
 
-      {/* Main Page View with M3 Shared-Axis Settle */}
+      {/* Main Page View with Continuous Atmosphere & Fluid Transition */}
       <main key={activePage} className="flex-1 relative z-10 animate-settle">
         {activePage === 'home' && (
           <HomePage
@@ -207,14 +255,20 @@ export function App() {
         )}
         {activePage === 'works' && (
           <WorksPage
+            theme={theme}
             onOpenCase={handleOpenCase}
           />
         )}
-        {activePage === 'articles' && <ArticlesPage initialArticleId={detailId} />}
-        {activePage === 'notes' && <NotesPage />}
-        {activePage === 'uses' && <UsesPage />}
-        {activePage === 'friends' && <FriendsPage />}
-        {activePage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+        {activePage === 'articles' && (
+          <ArticlesPage
+            theme={theme}
+            initialArticleId={detailId}
+          />
+        )}
+        {activePage === 'notes' && <NotesPage theme={theme} />}
+        {activePage === 'uses' && <UsesPage theme={theme} />}
+        {activePage === 'friends' && <FriendsPage theme={theme} onToast={triggerToast} />}
+        {activePage === 'about' && <AboutPage theme={theme} onNavigate={handleNavigate} />}
       </main>
 
       <Footer
@@ -234,7 +288,7 @@ export function App() {
       <OrblingCompanion
         theme={theme}
         activePage={activePage}
-        onToggleTheme={handleToggleTheme}
+        onToggleTheme={() => handleToggleTheme()}
         onNavigate={(p) => handleNavigate(p)}
       />
 

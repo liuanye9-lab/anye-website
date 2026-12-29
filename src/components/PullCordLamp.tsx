@@ -4,7 +4,7 @@ import { Moon, Sun } from 'lucide-react';
 interface Props {
   theme: 'dark' | 'light';
   soundEnabled: boolean;
-  onToggle: () => void;
+  onToggle: (origin?: { x: number; y: number }) => void;
   onFollowSystem: () => void;
 }
 
@@ -39,6 +39,7 @@ export const PullCordLamp: React.FC<Props> = ({
 }) => {
   const [pulling, setPulling] = useState(false);
   const [rippleKey, setRippleKey] = useState(0);
+  const bulbRef = useRef<HTMLSpanElement | null>(null);
   const holdTimer = useRef<number | null>(null);
   const longPressed = useRef(false);
 
@@ -64,13 +65,17 @@ export const PullCordLamp: React.FC<Props> = ({
   const handleClick = () => {
     clearHold();
     if (longPressed.current) return;
+    const rect = bulbRef.current?.getBoundingClientRect();
+    const origin = rect
+      ? { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height / 2) }
+      : undefined;
     setPulling(true);
     if (soundEnabled) playSoftClick();
     setRippleKey((k) => k + 1);
     window.setTimeout(() => {
-      onToggle();
+      onToggle(origin);
       setPulling(false);
-    }, 130);
+    }, 110);
   };
 
   const isDark = theme === 'dark';
@@ -105,6 +110,7 @@ export const PullCordLamp: React.FC<Props> = ({
             />
           )}
           <span
+            ref={bulbRef}
             className="relative w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-colors duration-200"
             style={{
               backgroundColor: isDark ? '#222721' : '#FAF9F6',

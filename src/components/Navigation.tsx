@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { NAV_ITEMS, PageId } from '../content/siteData';
 import { AnyeLockup } from './BrandMarks';
@@ -11,6 +11,8 @@ interface Props {
   onToggleDrawer: (open: boolean) => void;
 }
 
+const DESKTOP_NAV_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'home');
+
 export const Navigation: React.FC<Props> = ({
   activePage,
   drawerOpen,
@@ -19,6 +21,42 @@ export const Navigation: React.FC<Props> = ({
 }) => {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const firstItemRef = useRef<HTMLButtonElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const itemRefs = useRef<Map<PageId, HTMLButtonElement>>(new Map());
+  const [pillClip, setPillClip] = useState<string | null>(null);
+  const [hasMeasured, setHasMeasured] = useState(false);
+
+  const measurePill = useCallback(() => {
+    const nav = navRef.current;
+    const activeBtn = itemRefs.current.get(activePage);
+    if (!nav || !activeBtn) {
+      setPillClip(null);
+      return;
+    }
+    const cw = nav.clientWidth;
+    const ch = nav.clientHeight;
+    if (cw <= 0 || ch <= 0) return;
+
+    const top = activeBtn.offsetTop;
+    const left = activeBtn.offsetLeft;
+    const right = Math.max(0, cw - (left + activeBtn.offsetWidth));
+    const bottom = Math.max(0, ch - (top + activeBtn.offsetHeight));
+    setPillClip(`inset(${top}px ${right}px ${bottom}px ${left}px round 9999px)`);
+  }, [activePage]);
+
+  useLayoutEffect(() => {
+    measurePill();
+    const raf = window.requestAnimationFrame(() => setHasMeasured(true));
+    return () => window.cancelAnimationFrame(raf);
+  }, [measurePill]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const ro = new ResizeObserver(measurePill);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [measurePill]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -60,17 +98,37 @@ export const Navigation: React.FC<Props> = ({
           <AnyeLockup onClick={() => handleSelect('home')} size="sm" />
 
           <div className="flex items-center gap-3 sm:gap-5">
-            {/* Desktop Apple HIG × M3 Pill State-Layer Navigation */}
-            <nav className="hidden md:flex items-center gap-1 text-[13px]" aria-label="主导航">
-              {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => {
+            {/* Desktop Apple Liquid Glass × M3 Expressive Sliding Active Pill Nav */}
+            <nav
+              ref={navRef}
+              className="relative hidden md:flex items-center gap-1 text-[13px]"
+              aria-label="主导航"
+            >
+              {pillClip && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    clipPath: pillClip,
+                    backgroundColor: 'var(--bg-accent-subtle)',
+                    transition: hasMeasured ? 'clip-path 340ms var(--ease-spring)' : 'none',
+                  }}
+                />
+              )}
+
+              {DESKTOP_NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.id;
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      if (el) itemRefs.current.set(item.id, el);
+                      else itemRefs.current.delete(item.id);
+                    }}
                     type="button"
                     onClick={() => handleSelect(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className="anye-state-layer relative min-h-[34px] px-3.5 py-1.5 rounded-full whitespace-nowrap cursor-pointer"
+                    className="anye-state-layer relative z-10 min-h-[36px] px-4 py-1 rounded-full whitespace-nowrap cursor-pointer"
                     style={{
                       backgroundColor: isActive ? 'var(--bg-accent-subtle)' : 'transparent',
                       color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',

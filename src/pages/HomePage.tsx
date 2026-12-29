@@ -15,6 +15,7 @@ import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
 import { WildernessLivingCanvas } from '../components/WildernessLivingCanvas';
+import { SpotlightCard } from '../components/SpotlightCard';
 
 interface Props {
   theme: 'dark' | 'light';
@@ -438,7 +439,10 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           <span style={{ color: 'var(--text-muted)' }}>4 / {WORKS.length}</span>
         </div>
 
-        <article className="anye-surface-plate rounded-[24px] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border" style={{ borderColor: 'var(--border-subtle)' }}>
+        <SpotlightCard
+          className="anye-surface-plate rounded-[24px] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <button
             type="button"
             onClick={() => onOpenCase(flagshipWork.id)}
@@ -499,11 +503,11 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               </button>
             </div>
           </div>
-        </article>
+        </SpotlightCard>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {secondaryWorks.map((work) => (
-            <article
+            <SpotlightCard
               key={work.id}
               className="anye-card group rounded-[24px] p-4 border flex flex-col justify-between gap-4"
               style={{
@@ -570,7 +574,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
 
