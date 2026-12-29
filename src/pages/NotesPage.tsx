@@ -39,9 +39,9 @@ export const NotesPage: React.FC<Props> = ({ theme }) => {
         vantage="notes"
         index="03"
         enLabel="NOTES · 碎碎念"
-        coordinate="行路风声 · DRIFTING FRAGMENTS"
+        coordinate="随手记 · NOTES"
         title="一些还在生长的想法。"
-        subtitle="不必等到绝对完整才开口。记录日常里突然冒出来的切面、阶段性判断和仍在悬停中的好问题。"
+        subtitle="不一定完整，也不一定对。就是平时突然想到的事、阶段性的判断，或者还没想明白的问题。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">
@@ -53,7 +53,7 @@ export const NotesPage: React.FC<Props> = ({ theme }) => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono-meta">
               <OrblingMini size={18} />
-              <span style={{ color: 'var(--accent-primary)' }}>此刻偶遇 · {randomNote.topic}</span>
+              <span style={{ color: 'var(--accent-primary)' }}>随机翻到 · {randomNote.topic}</span>
               <span style={{ color: 'var(--text-muted)' }}>· {randomNote.date}</span>
             </div>
 

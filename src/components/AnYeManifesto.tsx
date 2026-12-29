@@ -22,23 +22,23 @@ const PHILOSOPHY_COPY: Record<
 > = {
   an: {
     char: '安',
-    en: 'ANCHOR · 内在有根',
-    subtitle: '名字里寄托着「安居乐业」的期许，但我留下的是定力与秩序',
+    en: 'ANCHOR · 心里有数',
+    subtitle: '本名里带着「安居乐业」的祝愿，但我留下的是定力和主见',
     paragraphs: [
-      '名字原本承载着一种温和的祝愿——稳妥、安稳、按部就班。但我很早就清楚，自己不是一个只求保守本分的人。',
-      '我把「安」字里最珍贵的部分留作底盘：随遇而安的定力、清晰的自我秩序、独立判断的锚点，以及以终为始看待选择的清醒。',
+      '家人起名字时，大概都希望平平安安、安居乐业。但我很早就知道，自己不是那种喜欢安稳本分、按部就班的性格。',
+      '我把「安」里最好的那部分留了下来：遇事不慌的定力、清楚自己想要什么，以及以终为始去看选择的清醒。',
     ],
-    motto: '定力不是退缩，而是为了走得更远。',
+    motto: '定力不是保守，而是为了走得更远。',
   },
   ye: {
     char: '野',
-    en: 'WILDERNESS · 向外无界',
-    subtitle: '一想到「野」，眼前便是无边无际的旷野草原，风在吹，人在奔跑',
+    en: 'WILDERNESS · 出去闯闯',
+    subtitle: '一想到「野」，我脑海里就是无边无际的草原，风在吹，人在跑',
     paragraphs: [
-      '我不愿被单一的标签或既有轨道框住。心里始终有股想创业、想做成自己所信之事、闯出一片天地的干劲与野心。',
-      '「野」不是失序，而是在国际化视野里打破认知边界，去无边旷野里迎风奔跑、野蛮生长，把判断放进真实世界验证。',
+      '我有很多想法和干劲，也有自己的野心——想创业，想做自己真正认准的事，靠自己闯出一点天地。',
+      '不想被专业、标签或者既有的观念框死。我希望带着更开阔的视野，去更大的世界里自由生长，把想做的事真正做出来。',
     ],
-    motto: '人生不是轨道，是风吹过草浪的旷野。',
+    motto: '人生不是既定轨道，是风吹过草浪的旷野。',
   },
 };
 
@@ -53,18 +53,18 @@ const POSITIONING_AXIS: {
 }[] = [
   {
     step: '01',
-    label: '设计起点',
+    label: '从设计起步',
     en: 'DESIGN',
-    detail: '从审美、结构与人的体验出发，敏锐感知什么是真正克制而好用的东西。',
+    detail: '从视觉、结构和体验出发，先弄明白什么东西是好看、顺手、克制的。',
     target: 'works',
     detailId: 'form-lay28',
-    cta: '看设计素材库',
+    cta: '看看设计素材库',
   },
   {
     step: '02',
     label: 'AI × Agent',
     en: 'LEVERAGE',
-    detail: '把 Personal OS、小叶 Agent 与 Skills 变成放大个体创造力的工程杠杆。',
+    detail: '把 Personal OS、个人 Agent 和 Skills 做成顺手工具，放大自己的精力。',
     target: 'works',
     detailId: 'personal-os',
     cta: '看 Personal OS',
@@ -73,18 +73,18 @@ const POSITIONING_AXIS: {
     step: '03',
     label: '商业与组织',
     en: 'REALITY',
-    detail: '走进真实企业与业务规则，研究 AI 时代人与智能体的新型生产关系。',
+    detail: '跑进真实企业和业务现场，看清 AI 怎么落地、生意怎么跑通。',
     target: 'works',
     detailId: 'enterprise-ai',
-    cta: '看企业 AI 实战',
+    cta: '看企业 AI 实践',
   },
   {
     step: '04',
-    label: '旷野自由',
+    label: '自由创造',
     en: 'AGENCY',
-    detail: '以终为始——拥有独立判断、持续创造价值与自主选择生活的自由。',
+    detail: '以终为始，有独立判断，能持续做东西，也能按自己的方式生活。',
     target: 'about',
-    cta: '读关于安野',
+    cta: '读关于我',
   },
 ];
 
@@ -102,7 +102,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
         <div className="flex items-center gap-3">
           <span style={{ color: 'var(--accent-primary)' }}>00</span>
           <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
-            何为安野 · 内核与坐标
+            关于「安野」这两个字
           </h2>
         </div>
         <span style={{ color: 'var(--text-muted)' }}>ANCHOR × WILDERNESS</span>
@@ -139,13 +139,13 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
                 {active.en}
               </span>
               <span className="font-display-zh text-lg text-[var(--text-primary)]">
-                安是根，野是翼。
+                随遇而安，野蛮生长。
               </span>
             </div>
           </div>
 
           <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            在中国语境里「安」与「野」看似矛盾；换到更开阔的世界坐标系里，它们是一枚硬币的两面。
+            大家总觉得「安」和「野」是矛盾的，但放在更大的视野里，心里有底，反而更敢往外闯。
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
       {/* 4-Step Positioning Axis */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between text-xs font-mono-meta">
-          <span style={{ color: 'var(--text-muted)' }}>以终为始 · 个人定位坐标</span>
+          <span style={{ color: 'var(--text-muted)' }}>一路走来的四件事</span>
           <span style={{ color: 'var(--accent-primary)' }}>DESIGN → AI → BUSINESS → AGENCY</span>
         </div>
 

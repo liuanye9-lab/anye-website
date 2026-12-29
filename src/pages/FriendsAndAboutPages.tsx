@@ -52,9 +52,9 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
         theme={theme}
         vantage="friends"
         index="05"
-        enLabel="FRIENDS & CONNECT · 友链与真实连接"
-        coordinate="旷野同行 · FELLOW TRAVELERS"
-        title="去认识认真创造的人。"
+        enLabel="FRIENDS · 友链与联系"
+        coordinate="欢迎交流 · CONNECT"
+        title="认识认真做事的人。"
         subtitle={FRIENDS_DATA.intro}
       />
 
@@ -341,7 +341,7 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
             style={{ borderColor: 'var(--border-subtle)' }}
           >
             <p className="text-sm sm:text-base leading-[1.85]" style={{ color: 'var(--text-primary)' }}>
-              真实友链位持续虚位以待——我特别期待认识关注以下方向的独立站与创作者：
+              友链位一直留着，特别欢迎在做下面这些方向的朋友来认识：
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
               {FRIENDS_DATA.lookingFor.map((item) => (
@@ -392,9 +392,9 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
           >
             <div className="flex items-center gap-3">
               <span style={{ color: 'var(--accent-primary)' }}>03</span>
-              <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">审美与思想坐标（长期研读参考）</h2>
+              <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">平时常翻看的一些参考</h2>
             </div>
-            <span style={{ color: 'var(--text-muted)' }}>CANON REFERENCES</span>
+            <span style={{ color: 'var(--text-muted)' }}>REFERENCES</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -464,11 +464,11 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
         theme={theme}
         vantage="about"
         index="06"
-        enLabel="ABOUT · 关于安野"
-        coordinate="安与野的原点 · ORIGIN & HORIZON"
+        enLabel="ABOUT · 关于我"
+        coordinate="安野 · ANYE"
         title="你好，我是安野。"
         titleExtra={<AnyeSignature height={40} className="text-[var(--text-primary)] opacity-90" />}
-        subtitle="从设计出发，走向 AI、商业与组织。守住内在的「安」，奔赴无边的「野」。"
+        subtitle="从设计出发，现在在做 AI、产品和商业相关的新尝试。"
       />
 
       <div className="max-w-4xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-16">
@@ -525,8 +525,8 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
             className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">我的成长轨迹</h2>
-            <span style={{ color: 'var(--text-muted)' }}>JOURNEY · 点击节点聚焦</span>
+            <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">这几年的经历</h2>
+            <span style={{ color: 'var(--text-muted)' }}>TIMELINE</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -565,8 +565,8 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
             className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">我相信什么</h2>
-            <span style={{ color: 'var(--text-muted)' }}>05 BELIEFS</span>
+            <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">我比较看重的事</h2>
+            <span style={{ color: 'var(--text-muted)' }}>05 THINGS</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-6 gap-4">
@@ -623,7 +623,7 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
                 className="anye-state-layer min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 text-xs font-medium cursor-pointer"
                 style={{ color: 'var(--accent-primary)' }}
               >
-                <span>查看我的随身器物与在用清单</span>
+                <span>看看我平时在用的东西</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}

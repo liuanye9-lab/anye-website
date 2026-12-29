@@ -18,13 +18,13 @@ interface SparkleParticle {
 }
 
 const PAGE_GREETINGS: Record<PageId, string> = {
-  home: '心有所安，志在旷野。欢迎来到安野空间，点我可以随机拾一条碎碎念。',
-  works: `这里记录了 ${WORKS.length} 项真实探索与实践，包括已上线的 form.LAY28.top 设计素材库。`,
-  articles: '长文阅读模式：我会安静待在角落，不打扰你的思考。',
-  notes: '碎碎念是我最喜欢收集的灵感碎片，点我可以随机拾遗。',
-  uses: '这里收着陪伴安野日常创造的真实物件、iPhone 历代贴纸墙和主力 AI 工具。',
-  friends: '在 Bonjour 上认识更立体的安野，或者交换彼此的独立站。',
-  about: '心有所安，志在旷野。欢迎带着一个真实问题来交流。',
+  home: '欢迎来逛逛，点我可以随机翻一条碎碎念。',
+  works: `这里放着 ${WORKS.length} 个在做的项目和经历，还有已经上线的 form.LAY28.top。`,
+  articles: '看文章的时候我就安静待在角落，不打扰你。',
+  notes: '点我可以随机抽一条平时记下的碎碎念。',
+  uses: '这边是平时在用的工具、随身物件和历代 iPhone。',
+  friends: '可以直接点开 Bonjour 名片，或者加微信 Lay--28 聊。',
+  about: '关于安野的一些介绍，欢迎随时来聊。',
 };
 
 export const OrblingCompanion: React.FC<Props> = ({
@@ -136,7 +136,7 @@ export const OrblingCompanion: React.FC<Props> = ({
         if (wasMoved) {
           setMood('awake');
           triggerSquish();
-          showBubble('光核小灵 · 落锚', '新坐标很舒服，我就先停在这里陪你。', 2800);
+          showBubble('光核小灵', '这里挺舒服的，我就先待这儿啦。', 2800);
         }
       }
     };
@@ -160,9 +160,9 @@ export const OrblingCompanion: React.FC<Props> = ({
       triggerSquish();
       spawnSparkles();
       if (theme === 'light') {
-        showBubble('野 · 晨光破晓', '晨光照亮整片草原，走出书房，奔向无边旷野。', 4000);
+        showBubble('天亮啦', '切到浅色晨光了，看着敞亮不少。', 3600);
       } else {
-        showBubble('安 · 静夜守望', '暮色沉下来了，回灯下稳住内在锚点，以终为始。', 4000);
+        showBubble('夜色模式', '切回深色了，晚上看屏幕舒服点。', 3600);
       }
       window.setTimeout(() => setMood('awake'), 1600);
     }
@@ -185,7 +185,7 @@ export const OrblingCompanion: React.FC<Props> = ({
       setMood('happy');
       triggerSquish();
       spawnSparkles();
-      showBubble('光核小灵 · Orbling', '嗨！我是安野空间的守护光灵——可以拖动我、戳我抽碎碎念，或者一起拉灯切换夜航/暖白模式。', 5500);
+      showBubble('光核小灵', '嗨！可以拖着我到处放、点我翻碎碎念，或者拉右上角的灯绳切换深浅模式。', 5000);
       window.setTimeout(() => setMood('awake'), 1600);
     };
     window.addEventListener('orbling:summon', onSummon);
@@ -240,9 +240,9 @@ export const OrblingCompanion: React.FC<Props> = ({
     spawnSparkles();
     if (nextCount === 5) {
       showBubble(
-        '解锁彩蛋 · 旷野同行者',
-        '你已经和光核小灵击掌 5 次！愿你我都能心有所安、志在旷野，永远保有出发的自由。',
-        7500
+        '击掌 5 次',
+        '被你戳了 5 下！谢谢你认真逛这个小站，祝你今天也开心。',
+        6500
       );
       window.setTimeout(() => setMood('awake'), 1800);
       return;
@@ -267,14 +267,14 @@ export const OrblingCompanion: React.FC<Props> = ({
 
   const moodLabel =
     mood === 'dragging'
-      ? '移动锚点中…'
+      ? '移动中…'
       : mood === 'sleepy'
-        ? '安静打盹中 zZ'
+        ? '打盹中 zZ'
         : mood === 'happy'
-          ? '灵感发光中 ✨'
+          ? '开心 ✨'
           : theme === 'dark'
-            ? '安 · 夜航陪伴'
-            : '野 · 晨光陪伴';
+            ? '深色陪伴'
+            : '浅色陪伴';
 
   return (
     <div

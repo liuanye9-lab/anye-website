@@ -26,8 +26,8 @@ export const WorksPage: React.FC<Props> = ({ theme, onOpenCase }) => {
     { id: 'all', label: '全部', count: WORKS.length },
     { id: 'research', label: '研究与原型', count: WORKS.filter((w) => w.kind === 'research').length },
     { id: 'experiment', label: '工具与站点', count: WORKS.filter((w) => w.kind === 'experiment').length },
-    { id: 'client', label: '商业客户实战', count: WORKS.filter((w) => w.kind === 'client').length },
-    { id: 'experience', label: '一线组织样本', count: WORKS.filter((w) => w.kind === 'experience').length },
+    { id: 'client', label: '真实客户项目', count: WORKS.filter((w) => w.kind === 'client').length },
+    { id: 'experience', label: '实践经历', count: WORKS.filter((w) => w.kind === 'experience').length },
   ];
 
   return (
@@ -36,10 +36,10 @@ export const WorksPage: React.FC<Props> = ({ theme, onOpenCase }) => {
         theme={theme}
         vantage="works"
         index="01"
-        enLabel="WORKS · 作品与实战档案"
-        coordinate="实证山脊 · RIDGE OF MAKING"
-        title="把判断做成真实的东西。"
-        subtitle="收录我的系统架构原型、独立站点、商业客户交付与一线组织观察。每一件都按「核心命题 · 破局判断 · 系统拆解 · 诚实边界」完整归档——轻点任意作品展开深度案例页。"
+        enLabel="WORKS · 作品"
+        coordinate="持续更新 · MAKING"
+        title="把想法变成真实的东西。"
+        subtitle="这里收着我做过的产品原型、独立站点、小工具和真实项目经历。有的已经上线，有的还在试，都会如实写清楚做到哪一步、还有什么没解决。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">
@@ -139,7 +139,7 @@ export const WorksPage: React.FC<Props> = ({ theme, onOpenCase }) => {
                         color: 'var(--text-on-accent)',
                       }}
                     >
-                      <span>展开完整案例拆解</span>
+                      <span>查看完整介绍</span>
                       <ArrowRight className="w-4 h-4" />
                     </span>
                   </button>
@@ -241,7 +241,7 @@ export const WorksPage: React.FC<Props> = ({ theme, onOpenCase }) => {
                   className="anye-state-layer min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 text-xs font-medium cursor-pointer"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  <span>阅读深度拆解</span>
+                  <span>查看详情</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
 

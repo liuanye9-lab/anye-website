@@ -114,7 +114,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             >
               AI、商业与组织
             </span>
-            ，把思考变成真实可验证的产品。
+            ，喜欢把脑子里的想法真正做出来。
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="hidden sm:inline justify-self-start"
             style={{ color: 'var(--text-muted)' }}
           >
-            {isDark ? '暮夜守望 · ANCHOR' : '晨光草原 · WILDERNESS'}
+            {isDark ? '暮夜 · 安' : '晨光 · 野'}
           </span>
 
           <button
@@ -136,7 +136,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="group justify-self-center min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
             style={{ color: 'var(--text-primary)' }}
           >
-            <span>步入安野空间</span>
+            <span>往下逛逛</span>
             <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
 
@@ -144,7 +144,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="hidden sm:inline justify-self-end"
             style={{ color: 'var(--text-muted)' }}
           >
-            轻拂草浪 · 拉灯绳切晨暮
+            划过草地 · 拉灯绳切深浅
           </span>
         </div>
       </section>
@@ -267,8 +267,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         {/* 6 Tactile Personal 3D Objects Shelf */}
         <div className="anye-surface-plate rounded-[24px] p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta">
-            <span className="text-[var(--text-primary)]">随身物件 · 构成日常的六个切面</span>
-            <span style={{ color: 'var(--text-muted)' }}>轻点任意物件查看背后故事</span>
+            <span className="text-[var(--text-primary)]">平时离不开的六样物件</span>
+            <span style={{ color: 'var(--text-muted)' }}>点一下看看</span>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 items-center justify-items-center">
@@ -381,7 +381,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
             >
               <span>Human OS · Agent OS · Harness</span>
-              <span style={{ color: 'var(--accent-primary)' }}>打开深度拆解 →</span>
+              <span style={{ color: 'var(--accent-primary)' }}>查看详情 →</span>
             </span>
           </button>
 
@@ -498,7 +498,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                 className="anye-state-layer min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-full inline-flex items-center gap-2 text-xs font-medium cursor-pointer"
                 style={{ color: 'var(--accent-primary)' }}
               >
-                <span>阅读深度拆解</span>
+                <span>查看项目详情</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -570,7 +570,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   className="anye-state-layer min-h-[44px] sm:min-h-[32px] min-w-[44px] px-3 py-1 rounded-full inline-flex items-center justify-center gap-1 cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  <span>拆解</span>
+                  <span>详情</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

@@ -24,29 +24,29 @@ const IPHONE_ERAS: Record<
     label: '金属手感',
     years: '2014 – 2016',
     models: 'iPhone 6 · 6s · 7 · 8',
-    note: '圆润铝合金机身与按压式 Home 键的黄金年代——第一次直观感受到「克制的工业设计」如何让冰冷科技变得有温度。',
+    note: '圆润铝合金机身和 Home 键的时代。那时候第一次真切觉得，克制的工业设计真的挺耐看。',
   },
   edge: {
-    label: '全面屏纪元',
+    label: '全面屏时代',
     years: '2017 – 2020',
     models: 'iPhone X · 11 · 12 · 13',
-    note: '实体键消失、流体手势成为本能——Apple Fluid Interfaces 关于「可打断、物理连续性」的交互直觉，正是从这一代刻进审美里的。',
+    note: '去掉实体键之后，手势滑动变得非常顺手。我现在做网页对顺滑、可打断动效的执念，很大一部分就是那时候养出来的。',
   },
   titanium: {
-    label: '钛金属与 AI',
+    label: '钛金属与现在',
     years: '2021 – 2025',
     models: 'iPhone 14 · 15 · 16 · 17',
-    note: '从灵动岛到原色钛金属与随身影像/AI 入口——十余年一路用下来，见证的不只是参数迭代，而是一套审美标准如何穿越周期。',
+    note: '从灵动岛到原色钛金属，一路从 6 用到 17，算是一直跟着见证手机形态这些年的变化。',
   },
 };
 
 const OBJECT_POLARITY: Record<string, { pole: string; dim: string }> = {
-  piano: { pole: '安 · ANCHOR', dim: '音乐与内在秩序' },
-  sketchpad: { pole: '安 · ANCHOR', dim: '结构与审美直觉' },
-  macbook: { pole: '安 × 野', dim: '随身创造工作站' },
-  sneaker: { pole: '野 · WILD', dim: '脚步与体能边界' },
-  roadbike: { pole: '野 · WILD', dim: '迎风驰骋与远方' },
-  djimic: { pole: '野 · WILD', dim: '真实表达与记录' },
+  piano: { pole: '安 · 静下来', dim: '音乐与节奏' },
+  sketchpad: { pole: '安 · 理清楚', dim: '画画与设计' },
+  macbook: { pole: '日常主力', dim: '写代码与折腾 AI' },
+  sneaker: { pole: '野 · 动起来', dim: '健身与体力' },
+  roadbike: { pole: '野 · 出去跑', dim: '公路骑行' },
+  djimic: { pole: '日常记录', dim: '语音与表达' },
 };
 
 export const UsesPage: React.FC<Props> = ({ theme }) => {
@@ -64,10 +64,10 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
         theme={theme}
         vantage="uses"
         index="04"
-        enLabel="USES · 在用与陪伴物件"
-        coordinate="行囊与器物 · FIELD KIT & TOOLS"
-        title="工具、物件与工作秩序。"
-        subtitle="留下来高频使用的，从来不是参数最花哨的那个，而是能无声融入日常、保护注意力、陪我把想法变成现实的工具与器物。"
+        enLabel="USES · 在用"
+        coordinate="日常工具 · TOOLS"
+        title="我平时在用的工具和物件。"
+        subtitle="会一直更新的清单。真正留下来的通常不是功能最多的，而是顺手、省心、平时每天真的都在用的东西。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-16">
@@ -80,10 +80,10 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
             <div className="flex items-center gap-3">
               <span style={{ color: 'var(--accent-primary)' }}>00</span>
               <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
-                随身器物与数码历程
+                随身物件与数码
               </h2>
             </div>
-            <span style={{ color: 'var(--text-muted)' }}>点击任意物件展开故事</span>
+            <span style={{ color: 'var(--text-muted)' }}>点一下看看</span>
           </div>
 
           {/* Interactive 6-Object Field Desk */}
@@ -172,7 +172,7 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
                   iPhone 6 → iPhone 17 · 历代手机贴纸墙
                 </h3>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  十余年一路亲手用过来的历代机身，完整见证移动工业设计与人机交互的每一次拐点。
+                  从 iPhone 6 一路用到 17，算是一直陪着我的数码老伙计们。
                 </p>
               </div>
 
@@ -290,7 +290,7 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
             <div className="flex items-center gap-3">
               <span style={{ color: 'var(--accent-primary)' }}>03</span>
               <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
-                我的工作原则
+                平时做事的习惯
               </h2>
             </div>
             <span style={{ color: 'var(--text-muted)' }}>0{WORK_PRINCIPLES.length} PRINCIPLES</span>

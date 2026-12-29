@@ -103,8 +103,8 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
           <div className="flex items-center gap-4">
             <OrblingMini size={28} />
             <div className="flex flex-col gap-1 text-xs">
-              <div className="text-[var(--text-primary)] font-medium">读完这篇思考</div>
-              <div style={{ color: 'var(--text-muted)' }}>欢迎带着你观察到的反例或新视角来交流</div>
+              <div className="text-[var(--text-primary)] font-medium">谢谢读到这里</div>
+              <div style={{ color: 'var(--text-muted)' }}>如果你有不同的看法或真实反例，很欢迎来聊</div>
             </div>
           </div>
           <AnyeSignature height={24} className="text-[var(--text-secondary)]" />
@@ -164,10 +164,10 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
         theme={theme}
         vantage="articles"
         index="02"
-        enLabel="ARTICLES · 原创思考"
-        coordinate="静思高地 · HIGHLAND THOUGHTS"
+        enLabel="ARTICLES · 文章"
+        coordinate="持续写作 · WRITING"
         title="把问题想深一点。"
-        subtitle="记录关于 AI、商业、组织、认知与生活的长文写作。不急着给标准答案，只把推演脉络和随时可被新证据推翻的判断坦诚展开。"
+        subtitle="平时关于 AI、商业、组织和生活的一些长文思考。不是为了给标准答案，只是把当时怎么想的记下来，也随时欢迎新证据来推翻它。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">
@@ -238,14 +238,14 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   <span className="font-display-zh text-base leading-relaxed text-[var(--text-primary)]">
-                    「守住那 10% 的判断支点，让 Agent 替你展开剩下 90% 的创造空间。」
+                    「先把最核心的那一小块认知吃透，剩下的大量执行，才敢放心交给 Agent。」
                   </span>
                   <span
                     className="inline-flex items-center gap-2 text-xs font-medium"
                     style={{ color: 'var(--accent-primary)' }}
                   >
                     <BookOpen className="w-4 h-4" />
-                    <span>沉浸阅读全文</span>
+                    <span>阅读全文</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
                 </span>

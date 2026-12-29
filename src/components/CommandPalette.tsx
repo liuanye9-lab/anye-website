@@ -31,30 +31,30 @@ interface SearchEntry {
 const QUICK_QA: { id: string; q: string; a: string; ctaLabel: string; page: PageId; detailId?: string }[] = [
   {
     id: 'who',
-    q: '15 秒认识安野是谁？',
-    a: '安野（Anye / Lay），从设计出发，走向 AI、商业与组织。正在构建 Personal OS、个人 Agent 小叶与设计素材库 form.LAY28.top，把思考变成可验证的真实产品。',
-    ctaLabel: '读「关于安野」',
+    q: '安野是谁？',
+    a: '安野（Anye / Lay），学设计出身，现在主要折腾 AI、产品、商业和组织。正在做 Personal OS、个人 Agent 小叶和设计素材库 form.LAY28.top。',
+    ctaLabel: '看看关于我',
     page: 'about',
   },
   {
     id: 'anye',
-    q: '「安」与「野」怎么理解？',
-    a: '安是内在有根（独立判断、自我秩序、以终为始），野是向外无界（打破单一标签、国际化视野、去无边旷野奔跑创造）。安是根，野是翼。',
-    ctaLabel: '回首页看坐标',
+    q: '为什么叫「安野」？',
+    a: '本名原本带着“安居乐业”的意思，但我并不是保守本分的性格，有很多想创业、想折腾的干劲。留下「安」里的定力和主见，再加上「野」里的冲劲和自由，就是安野。',
+    ctaLabel: '回首页看看',
     page: 'home',
   },
   {
     id: 'now',
-    q: '目前主线在做什么？',
-    a: '三条主线：① Personal OS 人-Agent 协作底座原型迭代；② 研究 AI 时代的商业化与组织生产关系；③ 持续经营安野空间与设计素材库 form.LAY28.top。',
-    ctaLabel: '看 Personal OS 拆解',
+    q: '最近在忙什么？',
+    a: '主要三件事：① 打磨 Personal OS 和个人 Agent；② 观察研究 AI 时代的商业和团队协作；③ 持续更新安野空间和设计素材库 form.LAY28.top。',
+    ctaLabel: '看 Personal OS',
     page: 'works',
     detailId: 'personal-os',
   },
   {
     id: 'connect',
-    q: '适合聊什么 / 怎么联系？',
-    a: '欢迎带着一个真实问题来聊 AI 产品、Agent 工作流、设计体系或企业 AI 诊断；也欢迎用具体反例挑战我的观点。可直接访问 Bonjour 数字名片（Lay - 社区 Builder）或添加微信 Lay--28。',
+    q: '怎么联系？',
+    a: '聊 AI 产品、设计、企业落地，或者换友链、聊不同看法都很欢迎。可以直接点开 Bonjour 名片（Lay - 社区 Builder），或者加微信 Lay--28。',
     ctaLabel: '前往名片与联系方式',
     page: 'friends',
   },
@@ -251,7 +251,7 @@ export const CommandPalette: React.FC<Props> = ({
               setQuery(e.target.value);
               if (e.target.value.trim()) setActiveQaId(null);
             }}
-            placeholder="搜索作品、文章、碎碎念、工具，或问小灵…"
+            placeholder="搜作品、文章、碎碎念或工具…"
             aria-label="全站搜索"
             className="flex-1 bg-transparent text-base outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
@@ -275,7 +275,7 @@ export const CommandPalette: React.FC<Props> = ({
             <div className="flex items-center justify-between text-xs font-mono-meta">
               <span className="inline-flex items-center gap-2" style={{ color: 'var(--accent-primary)' }}>
                 <OrblingMini size={16} />
-                <span>ASK 小灵 · 15 秒认识安野</span>
+                <span>快速了解安野</span>
               </span>
               <button
                 type="button"
