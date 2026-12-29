@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, X } from 'lucide-react';
 import {
   ARTICLES,
@@ -14,6 +14,7 @@ import { WorkMotif } from '../components/WorkMotif';
 import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
+import { WildernessLivingCanvas } from '../components/WildernessLivingCanvas';
 
 interface Props {
   theme: 'dark' | 'light';
@@ -22,68 +23,6 @@ interface Props {
 
 export const HomePage: React.FC<Props> = ({ theme, onNavigate }) => {
   const [selectedSticker, setSelectedSticker] = useState<PersonalStickerItem | null>(null);
-
-  // Zero-Idle cinematic scroll depth parallax on the full-bleed wilderness photograph
-  const heroBgRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let currentP = 0;
-    let targetP = 0;
-    let rafId: number | null = null;
-
-    const apply = (p: number) => {
-      if (!heroBgRef.current) return;
-      const translateY = p * 56;
-      const scale = 1.02 + p * 0.08;
-      heroBgRef.current.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
-    };
-
-    const tick = () => {
-      const diff = targetP - currentP;
-      if (Math.abs(diff) < 0.0008 || document.hidden) {
-        currentP = targetP;
-        apply(currentP);
-        rafId = null;
-        return;
-      }
-      currentP += diff * 0.12;
-      apply(currentP);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const onScroll = () => {
-      const vh = window.innerHeight || 900;
-      targetP = Math.min(1, Math.max(0, window.scrollY / vh));
-      if (rafId === null && !document.hidden) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    const onVis = () => {
-      if (document.hidden && rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    };
-
-    const initP = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight || 900)));
-    currentP = initP;
-    targetP = initP;
-    apply(initP);
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('visibilitychange', onVis);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('visibilitychange', onVis);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   const flagshipWork = WORKS[0]; // Personal OS
   const secondaryWorks = WORKS.slice(1, 4); // Xiao Ye, form.LAY28.top, Enterprise AI
@@ -104,43 +43,23 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate }) => {
   return (
     <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
       {/* ========================================================================
-          00 IMMERSIVE FULL-VIEWPORT HERO —「心有所安，志在旷野」
-          Full-bleed dusk (安) <-> dawn (野) highland grassland cinema canvas.
-          Typography sits in the calm upper sky; ridge & distant runners stay 100% open.
+          00 IMMERSIVE FULL-VIEWPORT LIVING HERO —「心有所安，志在旷野」
+          Real-time WebGL2 living prairie: 2,200 instanced windblown grass blades,
+          2.5D depth parallax, drifting highland mist, cursor grass wake &
+          chromatic dusk (安) <-> dawn (野) light sweep.
           ======================================================================== */}
       <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
-        {/* Parallax Photographic World Layer (crossfades smoothly when lamp cord is pulled) */}
-        <div
-          ref={heroBgRef}
-          aria-hidden="true"
-          className="absolute inset-0 will-change-transform pointer-events-none select-none"
-        >
-          <img
-            src="/images/wilderness-twilight.jpg"
-            alt=""
-            draggable={false}
-            className={`absolute inset-0 w-full h-full object-cover object-[66%_58%] sm:object-[50%_58%] transition-opacity duration-700 ease-out ${
-              isDark ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          <img
-            src="/images/wilderness-morning.jpg"
-            alt=""
-            draggable={false}
-            className={`absolute inset-0 w-full h-full object-cover object-[66%_58%] sm:object-[50%_58%] transition-opacity duration-700 ease-out ${
-              isDark ? 'opacity-0' : 'opacity-100'
-            }`}
-          />
-        </div>
+        {/* Real-time WebGL2 Living Prairie World Layer */}
+        <WildernessLivingCanvas theme={theme} />
 
-        {/* Restrained Optical Legibility Scrim — ensures APCA >= 75 in upper sky & seamless bottom dissolve */}
+        {/* Subtle Bottom Edge Seam Dissolve (keeps foreground grass vibrant while ensuring bottom UI APCA >= 75) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
           style={{
             background: isDark
-              ? 'linear-gradient(180deg, rgba(16,18,16,0.52) 0%, rgba(16,18,16,0.22) 44%, rgba(16,18,16,0.06) 68%, rgba(16,18,16,0.88) 92%, var(--bg-canvas) 100%)'
-              : 'linear-gradient(180deg, rgba(246,244,239,0.58) 0%, rgba(246,244,239,0.28) 44%, rgba(246,244,239,0.04) 68%, rgba(246,244,239,0.86) 92%, var(--bg-canvas) 100%)',
+              ? 'linear-gradient(180deg, rgba(16,18,16,0) 0%, rgba(16,18,16,0.72) 64%, var(--bg-canvas) 100%)'
+              : 'linear-gradient(180deg, rgba(246,244,239,0) 0%, rgba(246,244,239,0.74) 64%, var(--bg-canvas) 100%)',
           }}
         />
 
@@ -223,7 +142,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate }) => {
             className="hidden sm:inline justify-self-end"
             style={{ color: 'var(--text-muted)' }}
           >
-            拉右上角灯绳 · 切换暮夜与晨光
+            轻拂草浪 · 拉灯绳切晨暮
           </span>
         </div>
       </section>
