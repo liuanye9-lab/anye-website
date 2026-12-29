@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { NAV_ITEMS, PageId } from '../content/siteData';
 import { AnyeLockup } from './BrandMarks';
 import { OrblingMini } from './OrblingElements';
@@ -9,6 +9,7 @@ interface Props {
   drawerOpen: boolean;
   onNavigate: (page: PageId) => void;
   onToggleDrawer: (open: boolean) => void;
+  onOpenCommand: () => void;
 }
 
 const DESKTOP_NAV_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'home');
@@ -18,6 +19,7 @@ export const Navigation: React.FC<Props> = ({
   drawerOpen,
   onNavigate,
   onToggleDrawer,
+  onOpenCommand,
 }) => {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const firstItemRef = useRef<HTMLButtonElement | null>(null);
@@ -140,6 +142,21 @@ export const Navigation: React.FC<Props> = ({
                 );
               })}
             </nav>
+
+            {/* Quiet ⌘K Command Palette Trigger */}
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="打开全站速搜与小灵向导 (Ctrl+K)"
+              className="anye-state-layer min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] px-3 py-1 rounded-full border inline-flex items-center justify-center gap-2 text-xs font-mono-meta cursor-pointer"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">⌘K</span>
+            </button>
 
             {/* Minimal two-line drawer button */}
             <button

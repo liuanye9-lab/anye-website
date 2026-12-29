@@ -15,7 +15,6 @@ import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
 import { WildernessLivingCanvas } from '../components/WildernessLivingCanvas';
-import { SpotlightCard } from '../components/SpotlightCard';
 
 interface Props {
   theme: 'dark' | 'light';
@@ -43,18 +42,16 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
   };
 
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
+    <div className="flex flex-col gap-24 sm:gap-32 pb-28 sm:pb-20">
       {/* ========================================================================
           00 IMMERSIVE FULL-VIEWPORT LIVING HERO —「心有所安，志在旷野」
-          Real-time WebGL2 living prairie: 2,200 instanced windblown grass blades,
-          2.5D depth parallax, drifting highland mist, cursor grass wake &
-          chromatic dusk (安) <-> dawn (野) light sweep.
+          Retains real-time WebGL2 living grassland (3,800 windblown blades,
+          valley mist, cursor grass wake & sunrise/twilight light sweep).
           ======================================================================== */}
       <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
-        {/* Real-time WebGL2 Living Prairie World Layer */}
         <WildernessLivingCanvas theme={theme} />
 
-        {/* Subtle Bottom Edge Seam Dissolve (keeps foreground grass vibrant while ensuring bottom UI APCA >= 75) */}
+        {/* Seamless Bottom Dissolve into Raw Canvas */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
@@ -65,7 +62,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           }}
         />
 
-        {/* Upper Sky Poised Centerpiece — The Anchor (安) overlooking the open Wilderness (野) */}
+        {/* Upper Sky Poised Centerpiece */}
         <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-8 flex flex-col items-center text-center gap-5 animate-settle">
           <AnyeSignature
             height={68}
@@ -118,10 +115,10 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </p>
         </div>
 
-        {/* Open Horizon Breathing Space (leaves the ridge, grassland & tiny running silhouettes unobstructed!) */}
+        {/* Open Horizon Breathing Space */}
         <div className="relative z-10 flex-1 min-h-[180px] sm:min-h-[240px]" aria-hidden="true" />
 
-        {/* Quiet Bottom Horizon Anchor Cue */}
+        {/* Quiet Bottom Horizon Cue */}
         <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-20 sm:pb-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs font-mono-meta">
           <span
             className="hidden sm:inline justify-self-start"
@@ -150,19 +147,18 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
       </section>
 
       {/* ========================================================================
-          STUDIO ENTRY — Quick Actions & Tactile 3D Personal Objects Shelf
-          Cleanly separated below the immersive horizon so neither crowds the other.
+          UNBOXED STUDIO ENTRY — Open Floating 3D Personal Objects & Quick Anchors
+          Zero heavy card borders: objects float directly on calm architectural space.
           ======================================================================== */}
-      <section id="anye-studio-entry" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
-        {/* Clean 4-Item Quick Entry Bar + Compact Index */}
-        <div className="flex flex-col items-center gap-4">
+      <section id="anye-studio-entry" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-12">
+        {/* Crisp Quick Entry Bar */}
+        <div className="flex flex-col items-center gap-5">
           <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
             <button
               type="button"
               onClick={() => onOpenCase('personal-os')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              className="anye-state-layer anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
@@ -176,9 +172,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             <button
               type="button"
               onClick={() => onOpenCase('xiao-ye')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              className="anye-state-layer anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
@@ -193,9 +188,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               href="https://form.lay28.top"
               target="_blank"
               rel="noreferrer"
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
+              className="anye-state-layer anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
@@ -210,9 +204,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             <button
               type="button"
               onClick={() => onOpenCase('ai-coding-skills')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
+              className="anye-state-layer anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
@@ -259,13 +252,16 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
             >
               <OrblingMini size={16} />
-              <span>光核小灵</span>
+              <span>召唤光核小灵</span>
             </button>
           </div>
         </div>
 
-        {/* 6 Tactile Personal 3D Objects Shelf */}
-        <div className="anye-surface-plate rounded-[24px] p-6 sm:p-8 flex flex-col gap-6">
+        {/* Open Gallery Objects Shelf — Floating Directly on Canvas Between Architectural Hairlines */}
+        <div
+          className="border-y py-8 sm:py-10 flex flex-col gap-6"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta">
             <span className="text-[var(--text-primary)]">随身物件 · 构成日常的六个切面</span>
             <span style={{ color: 'var(--text-muted)' }}>轻点任意物件查看背后故事</span>
@@ -286,11 +282,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
           {selectedSticker && (
             <div
-              className="p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--accent-primary)',
-              }}
+              className="pt-6 border-t text-left flex items-center justify-between gap-4 animate-settle"
+              style={{ borderColor: 'var(--border-subtle)' }}
             >
               <img
                 src={selectedSticker.imagePath}
@@ -298,20 +291,20 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                 className="w-12 h-12 object-contain shrink-0"
               />
               <div className="flex flex-col gap-1 flex-1">
-                <div className="flex items-center gap-2 text-xs font-mono-meta">
+                <div className="flex items-center gap-3 text-xs font-mono-meta">
                   <span style={{ color: 'var(--accent-primary)' }}>{selectedSticker.badge}</span>
                   <span className="text-[var(--text-primary)] font-sans font-medium">
                     {selectedSticker.name} · {selectedSticker.en}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {selectedSticker.story}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSticker(null)}
-                className="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer self-start"
+                className="anye-state-layer min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-full inline-flex items-center justify-center cursor-pointer self-start"
                 style={{ color: 'var(--text-muted)' }}
                 aria-label="关闭物品说明"
               >
@@ -322,127 +315,72 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 00 何为安野 · 双态世界观与以终为始路径 */}
+      {/* 00 何为安野 · Unboxed Architectural Manifesto */}
       <AnYeManifesto onNavigate={onNavigate} />
 
-      {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      {/* 01 我正在做什么 — Swiss / Apple Architectural Broadsheet Ledger (Zero Box Frames) */}
+      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-2">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-strong)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>01</span>
+            <span style={{ color: 'var(--accent-primary)' }}>01</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               我正在做什么
             </h2>
           </div>
-          <span style={{ color: 'var(--text-muted)' }}>NOW · BENTO</span>
+          <span style={{ color: 'var(--text-muted)' }}>NOW · CURRENT FOCUS</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <button
-            type="button"
-            onClick={() => onOpenCase('personal-os')}
-            className="anye-card anye-press group md:col-span-7 p-6 sm:p-8 rounded-[24px] border text-left cursor-pointer flex flex-col justify-between gap-6"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-subtle)',
-            }}
-          >
-            <span className="anye-press-inner flex flex-col gap-4">
-              <span className="flex items-center justify-between text-xs font-mono-meta">
-                <span style={{ color: 'var(--text-muted)' }}>{DOING_NOW[0].index} · 核心主线</span>
-                <span
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full"
-                  style={{
-                    backgroundColor: 'var(--bg-accent-subtle)',
-                    color: 'var(--accent-primary)',
-                  }}
-                >
-                  <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--accent-primary)' }}
-                  />
-                  {DOING_NOW[0].status}
-                </span>
-              </span>
-              <span className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2">
-                <span>{DOING_NOW[0].title}</span>
-                <ArrowUpRight className="w-5 h-5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-              <span className="text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-                {DOING_NOW[0].summary}
-              </span>
-            </span>
-
-            <span
-              className="pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta"
-              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+        <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+          {DOING_NOW.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() =>
+                item.targetPage === 'works' && item.detailId
+                  ? onOpenCase(item.detailId)
+                  : onNavigate(item.targetPage, item.detailId)
+              }
+              className="anye-state-layer group w-full py-7 sm:py-8 px-3 -mx-3 rounded-[16px] text-left cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline"
+              style={{ borderColor: 'var(--border-subtle)' }}
             >
-              <span>Human OS · Agent OS · Harness</span>
-              <span style={{ color: 'var(--accent-primary)' }}>打开深度拆解 →</span>
-            </span>
-          </button>
+              <span className="md:col-span-2 flex items-center md:flex-col md:items-start gap-3 text-xs font-mono-meta">
+                <span style={{ color: 'var(--accent-primary)' }}>{item.index}</span>
+                <span style={{ color: 'var(--text-muted)' }}>{item.status}</span>
+              </span>
 
-          <div className="md:col-span-5 flex flex-col gap-6">
-            {DOING_NOW.slice(1).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.targetPage, item.detailId)}
-                className="anye-card anye-press group flex-1 p-6 rounded-[24px] border text-left cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <span className="anye-press-inner flex flex-col gap-3">
-                  <span className="flex items-center justify-between text-xs font-mono-meta">
-                    <span style={{ color: 'var(--text-muted)' }}>{item.index}</span>
-                    <span
-                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full"
-                      style={{
-                        backgroundColor: 'var(--bg-accent-subtle)',
-                        color: 'var(--accent-primary)',
-                      }}
-                    >
-                      {item.status}
-                    </span>
-                  </span>
-                  <span className="font-display-zh text-xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2">
-                    <span>{item.title}</span>
-                    <ArrowUpRight className="w-4 h-4 opacity-50 transition-opacity group-hover:opacity-100" />
-                  </span>
-                  <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-                    {item.summary}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
+              <span className="md:col-span-4 font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors inline-flex items-center gap-2">
+                <span>{item.title}</span>
+                <ArrowUpRight className="w-5 h-5 opacity-45 transition-transform duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+
+              <span className="md:col-span-6 text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                {item.summary}
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* 02 精选作品 — Flagship Editorial Split + 3-Item Curated Gallery */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      {/* 02 精选作品 — Borderless Museum Sculpture Plates on Open Canvas */}
+      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-12">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-strong)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>02</span>
+            <span style={{ color: 'var(--accent-primary)' }}>02</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               精选作品与实践
             </h2>
           </div>
-          <span style={{ color: 'var(--text-muted)' }}>4 / {WORKS.length}</span>
+          <span style={{ color: 'var(--text-muted)' }}>04 / 0{WORKS.length}</span>
         </div>
 
-        <SpotlightCard
-          className="anye-surface-plate rounded-[24px] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
+        {/* Lead Unboxed Sculpture Feature */}
+        <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <button
             type="button"
             onClick={() => onOpenCase(flagshipWork.id)}
@@ -454,44 +392,32 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </div>
           </button>
 
-          <div className="lg:col-span-5 flex flex-col gap-4 px-2">
+          <div className="lg:col-span-5 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2 text-xs font-mono-meta">
-              <span style={{ color: 'var(--text-muted)' }}>{flagshipWork.index} · {flagshipWork.role}</span>
-              <span
-                className="px-3 py-1 rounded-full"
-                style={{
-                  backgroundColor: 'var(--bg-accent-subtle)',
-                  color: 'var(--accent-primary)',
-                }}
-              >
-                {flagshipWork.status}
-              </span>
+              <span style={{ color: 'var(--accent-primary)' }}>{flagshipWork.index} · {flagshipWork.role}</span>
+              <span style={{ color: 'var(--text-muted)' }}>{flagshipWork.status}</span>
             </div>
             <button
               type="button"
               onClick={() => onOpenCase(flagshipWork.id)}
               className="min-h-[44px] sm:min-h-[36px] text-left cursor-pointer group inline-flex items-center"
             >
-              <h3 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+              <h3 className="font-display-zh text-3xl sm:text-4xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                 {flagshipWork.title}
               </h3>
             </button>
-            <p className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
               {flagshipWork.oneLiner}
             </p>
             {flagshipWork.highlight && (
-              <p className="text-xs font-display-zh" style={{ color: 'var(--accent-primary)' }}>
+              <p className="text-sm font-display-zh" style={{ color: 'var(--accent-primary)' }}>
                 「{flagshipWork.highlight}」
               </p>
             )}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap gap-2 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
-                {flagshipWork.tags.map((t) => (
-                  <span key={t} className="px-3 py-1 rounded-full border" style={{ borderColor: 'var(--border-subtle)' }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
+                {flagshipWork.tags.join(' · ')}
+              </span>
               <button
                 type="button"
                 onClick={() => onOpenCase(flagshipWork.id)}
@@ -503,18 +429,12 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               </button>
             </div>
           </div>
-        </SpotlightCard>
+        </article>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Borderless Secondary Plates */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
           {secondaryWorks.map((work) => (
-            <SpotlightCard
-              key={work.id}
-              className="anye-card group rounded-[24px] p-4 border flex flex-col justify-between gap-4"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
+            <article key={work.id} className="group flex flex-col justify-between gap-5">
               <div className="flex flex-col gap-4">
                 <button
                   type="button"
@@ -526,14 +446,14 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                     <WorkMotif motif={work.visualMotif} title={work.title} />
                   </div>
                 </button>
-                <div className="flex flex-col gap-2 px-1">
+                <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => onOpenCase(work.id)}
-                      className="min-h-[44px] sm:min-h-[32px] text-left font-display-zh text-lg font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2 cursor-pointer"
+                      className="min-h-[44px] sm:min-h-[36px] text-left font-display-zh text-xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors flex items-center gap-2 cursor-pointer"
                     >
-                      {work.id === 'xiao-ye' && <OrblingMini size={16} />}
+                      {work.id === 'xiao-ye' && <OrblingMini size={18} />}
                       <span>{work.title}</span>
                     </button>
                     {work.url ? (
@@ -541,28 +461,25 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                         href={work.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="min-w-[44px] min-h-[44px] sm:min-h-[32px] font-mono-meta text-xs shrink-0 inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full transition-opacity hover:opacity-85 whitespace-nowrap"
-                        style={{
-                          backgroundColor: 'var(--bg-accent-subtle)',
-                          color: 'var(--accent-primary)',
-                        }}
+                        className="anye-state-layer min-w-[44px] min-h-[44px] sm:min-h-[32px] font-mono-meta text-xs shrink-0 inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full whitespace-nowrap"
+                        style={{ color: 'var(--accent-primary)' }}
                       >
                         <span>访问</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (
-                      <span className="font-mono-meta text-xs shrink-0" style={{ color: 'var(--accent-primary)' }}>
+                      <span className="font-mono-meta text-xs shrink-0" style={{ color: 'var(--text-muted)' }}>
                         {work.index}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm leading-[1.75] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="text-sm leading-[1.8] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
                     {work.oneLiner}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-3 px-1 border-t flex items-center justify-between text-xs font-mono-meta" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="pt-3 border-t flex items-center justify-between text-xs font-mono-meta" style={{ borderColor: 'var(--border-subtle)' }}>
                 <span style={{ color: 'var(--text-muted)' }}>{work.role}</span>
                 <button
                   type="button"
@@ -574,18 +491,18 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-            </SpotlightCard>
+            </article>
           ))}
         </div>
 
-        <div>
+        <div className="pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
           <button
             type="button"
             onClick={() => onNavigate('works')}
-            className="group min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
+            className="group min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
             style={{ color: 'var(--text-secondary)' }}
           >
-            <span>查看全部作品与实验</span>
+            <span>查看全部作品与实验档案</span>
             <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
               ({WORKS.length})
             </span>
@@ -594,14 +511,14 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 03 最近的思考 & 碎碎念 */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      {/* 03 最近的思考 & 碎碎念 — Pure Editorial Hairline Columns (Zero Gray Boxes) */}
+      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-strong)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>03</span>
+            <span style={{ color: 'var(--accent-primary)' }}>03</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               最近的思考与碎碎念
             </h2>
@@ -610,36 +527,40 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            {featuredArticles.map((art) => (
-              <button
-                key={art.id}
-                type="button"
-                onClick={() => onNavigate('articles', art.id)}
-                className="group text-left cursor-pointer flex flex-col gap-2"
-              >
-                <span className="flex flex-wrap items-center gap-3 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
-                  <span>{art.index}</span>
-                  <span>·</span>
-                  <span style={{ color: 'var(--accent-primary)' }}>{art.category}</span>
-                  <span>·</span>
-                  <span>{art.date}</span>
-                  <span>·</span>
-                  <span>{art.readTime}</span>
-                </span>
-                <span className="font-display-zh text-xl sm:text-2xl font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                  {art.title}
-                </span>
-                <span className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
-                  {art.excerpt}
-                </span>
-              </button>
-            ))}
+          {/* Left 7 Cols: Essays */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+              {featuredArticles.map((art) => (
+                <button
+                  key={art.id}
+                  type="button"
+                  onClick={() => onNavigate('articles', art.id)}
+                  className="anye-state-layer group w-full text-left py-6 px-2 -mx-2 rounded-[12px] cursor-pointer flex flex-col gap-2"
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                >
+                  <span className="flex flex-wrap items-center gap-3 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
+                    <span>{art.index}</span>
+                    <span>·</span>
+                    <span style={{ color: 'var(--accent-primary)' }}>{art.category}</span>
+                    <span>·</span>
+                    <span>{art.date}</span>
+                    <span>·</span>
+                    <span>{art.readTime}</span>
+                  </span>
+                  <span className="font-display-zh text-2xl font-normal text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                    {art.title}
+                  </span>
+                  <span className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+                    {art.excerpt}
+                  </span>
+                </button>
+              ))}
+            </div>
 
             <button
               type="button"
               onClick={() => onNavigate('articles')}
-              className="group self-start min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
+              className="group self-start mt-4 min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
               style={{ color: 'var(--text-secondary)' }}
             >
               <span>阅读全部文章</span>
@@ -647,22 +568,23 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </button>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          {/* Right 5 Cols: Unboxed Field Notes Separated by Architectural Vertical Rule */}
+          <div
+            className="lg:col-span-5 lg:pl-10 lg:border-l flex flex-col gap-4"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
             <div className="flex items-center justify-between text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
               <span>RECENT NOTES · 还在生长的想法</span>
               <OrblingMini size={16} />
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {recentNotes.map((note) => (
                 <button
                   key={note.id}
                   type="button"
                   onClick={() => onNavigate('notes')}
-                  className="anye-card text-left p-4 rounded-2xl cursor-pointer border flex flex-col gap-2"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
+                  className="anye-state-layer w-full text-left py-4 px-2 -mx-2 rounded-[12px] cursor-pointer flex flex-col gap-2"
+                  style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   <span className="flex items-center justify-between text-xs font-mono-meta">
                     <span style={{ color: 'var(--text-muted)' }}>{note.date}</span>
@@ -687,15 +609,15 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 04 愿景与价值交换 — Editorial 5:7 Asymmetric Split */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      {/* 04 愿景与价值交换 — Open Architectural 5:7 Broadsheet (Zero Box Frames) */}
+      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
         <div
           id="value-exchange"
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-strong)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>04</span>
+            <span style={{ color: 'var(--accent-primary)' }}>04</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               我的愿景与价值交换
             </h2>
@@ -703,17 +625,17 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           <span style={{ color: 'var(--text-muted)' }}>VISION &amp; EXCHANGE</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug font-medium text-[var(--text-primary)]">
+            <h3 className="font-display-zh text-3xl leading-snug font-normal text-[var(--text-primary)]">
               {VALUE_EXCHANGE.visionHeadline}
             </h3>
-            <div className="flex flex-col gap-3 text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+            <div className="flex flex-col gap-3 text-sm sm:text-[15px] leading-[1.9] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
               {VALUE_EXCHANGE.visionBody.map((line, i) => (
                 <p key={i}>{line}</p>
               ))}
             </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs leading-[1.8]" style={{ color: 'var(--text-muted)' }}>
               {VALUE_EXCHANGE.note}
             </p>
             <button
@@ -734,15 +656,15 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </button>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="anye-surface-plate p-6 sm:p-8 rounded-[24px] flex flex-col gap-4">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-10">
+            <div className="pt-5 border-t flex flex-col gap-4" style={{ borderColor: 'var(--border-strong)' }}>
               <div className="flex items-center justify-between">
-                <h4 className="font-display-zh text-lg font-medium text-[var(--text-primary)]">我可以提供</h4>
+                <h4 className="font-display-zh text-xl font-normal text-[var(--text-primary)]">我可以提供</h4>
                 <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
                   OFFER
                 </span>
               </div>
-              <ul className="flex flex-col gap-3 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+              <ul className="flex flex-col gap-4 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
                 {VALUE_EXCHANGE.offer.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <span
@@ -755,14 +677,14 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               </ul>
             </div>
 
-            <div className="anye-surface-plate p-6 sm:p-8 rounded-[24px] flex flex-col gap-4">
+            <div className="pt-5 border-t flex flex-col gap-4" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center justify-between">
-                <h4 className="font-display-zh text-lg font-medium text-[var(--text-primary)]">我愿意寻找与购买</h4>
+                <h4 className="font-display-zh text-xl font-normal text-[var(--text-primary)]">我愿意寻找与购买</h4>
                 <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
                   SEEK
                 </span>
               </div>
-              <ul className="flex flex-col gap-3 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+              <ul className="flex flex-col gap-4 text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
                 {VALUE_EXCHANGE.seek.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <span
@@ -778,7 +700,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* Closing Epigraph — Pure, Poised, Zero Gimmicks */}
+      {/* Closing Epigraph */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <OrblingDivider label="ANYE SPACE" />
         <div className="text-center flex flex-col items-center gap-3">

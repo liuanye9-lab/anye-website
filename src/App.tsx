@@ -6,6 +6,7 @@ import { PullCordLamp } from './components/PullCordLamp';
 import { OrblingCompanion } from './components/OrblingCompanion';
 import { ReadingProgressOrb } from './components/OrblingElements';
 import { WorkCaseSheet } from './components/WorkCaseSheet';
+import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { WorksPage } from './pages/WorksPage';
@@ -48,6 +49,7 @@ export function App() {
     initialRoute.page === 'works' && initialRoute.detailId ? initialRoute.detailId : null
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -68,14 +70,20 @@ export function App() {
       setDetailId(next.detailId);
       setActiveCaseId(next.page === 'works' && next.detailId ? next.detailId : null);
       setDrawerOpen(false);
+      setCommandOpen(false);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Designer Easter egg: 'G' toggles 12-column architectural grid overlay
+  // Keyboard shortcuts: Cmd/Ctrl+K opens Command Hub; 'G' toggles 12-column architectural grid
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+        return;
+      }
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -231,6 +239,7 @@ export function App() {
         drawerOpen={drawerOpen}
         onNavigate={(p) => handleNavigate(p)}
         onToggleDrawer={setDrawerOpen}
+        onOpenCommand={() => setCommandOpen(true)}
       />
 
       {/* Reading Progress Hairline */}
@@ -284,12 +293,24 @@ export function App() {
         onSelectWork={handleOpenCase}
       />
 
-      {/* Interactive IP Desktop Pet: 光核小灵 · Orbling */}
+      {/* Global ⌘K Orbling Command Palette & 15-Second Anye Guide */}
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onNavigate={handleNavigate}
+        onOpenCase={handleOpenCase}
+        onToggleTheme={() => handleToggleTheme()}
+      />
+
+      {/* Interactive Multi-Form IP Desktop Pet: 光核小灵 · Orbling */}
       <OrblingCompanion
         theme={theme}
         activePage={activePage}
+        hasActiveCase={Boolean(activeCaseWork)}
         onToggleTheme={() => handleToggleTheme()}
-        onNavigate={(p) => handleNavigate(p)}
+        onNavigate={(p, id) => handleNavigate(p, id)}
+        onOpenCommand={() => setCommandOpen(true)}
+        onToggleGrid={() => setShowGrid((prev) => !prev)}
       />
 
       {/* Subtle Toast Notification */}
