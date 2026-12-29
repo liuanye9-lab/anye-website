@@ -24,26 +24,26 @@ const IPHONE_ERAS: Record<
     label: '金属手感',
     years: '2014 – 2016',
     models: 'iPhone 6 · 6s · 7 · 8',
-    note: '圆润铝合金机身和 Home 键的时代。那时候第一次真切觉得，克制的工业设计真的挺耐看。',
+    note: '圆润铝合金机身与 Home 键的年代。那时候第一次直观感受到，克制的工业设计有多耐看。',
   },
   edge: {
     label: '全面屏时代',
     years: '2017 – 2020',
     models: 'iPhone X · 11 · 12 · 13',
-    note: '去掉实体键之后，手势滑动变得非常顺手。我现在做网页对顺滑、可打断动效的执念，很大一部分就是那时候养出来的。',
+    note: '实体键消失后，手势交互变得顺滑自然。我现在做界面对流畅反馈和连续手感的在意，很大一部分是从这几代养成的。',
   },
   titanium: {
     label: '钛金属与现在',
     years: '2021 – 2025',
     models: 'iPhone 14 · 15 · 16 · 17',
-    note: '从灵动岛到原色钛金属，一路从 6 用到 17，算是一直跟着见证手机形态这些年的变化。',
+    note: '从灵动岛到原色钛金属，一路从 6 用到 17，算是一直陪着我见证了这些年手机形态的变化。',
   },
 };
 
 const OBJECT_POLARITY: Record<string, { pole: string; dim: string }> = {
   piano: { pole: '安 · 静下来', dim: '音乐与节奏' },
   sketchpad: { pole: '安 · 理清楚', dim: '画画与设计' },
-  macbook: { pole: '日常主力', dim: '写代码与折腾 AI' },
+  macbook: { pole: '日常主力', dim: '设计与代码工作台' },
   sneaker: { pole: '野 · 动起来', dim: '健身与体力' },
   roadbike: { pole: '野 · 出去跑', dim: '公路骑行' },
   djimic: { pole: '日常记录', dim: '语音与表达' },
@@ -67,7 +67,7 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
         enLabel="USES · 在用"
         coordinate="日常工具 · TOOLS"
         title="我平时在用的工具和物件。"
-        subtitle="会一直更新的清单。真正留下来的通常不是功能最多的，而是顺手、省心、平时每天真的都在用的东西。"
+        subtitle="这是一份会持续更新的清单。真正留下来的工具，通常不是功能最多的，而是顺手、省心、能融入日常并帮我把事情做扎实的东西。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-16">

@@ -41,11 +41,11 @@ export const BONJOUR_CARD = {
   title: 'Lay - 社区 Builder | Bonjour! 数字名片',
   headline: '在 Bonjour 上看看我的最新动态',
   description:
-    '这里放着我平时更新的个人名片——最近在做的项目、参与的社区和感兴趣的话题都在上面，可以直接加我好友、换张名片。',
+    '这里放着我实时更新的个人名片，记录着最近在做的项目、参与的社区和关注的话题，欢迎直接加好友、交换名片。',
   url: 'https://bonjour.bio/s57w0q',
   cta: '访问 Bonjour 名片',
   logoSrc: '/images/logos/bonjour-icon.png',
-  highlights: ['Lay · 社区 Builder', '近况名片', '直接加好友'],
+  highlights: ['Lay · 社区 Builder', '个人近况名片', '直接加好友'],
 };
 
 export const WECHAT_CONTACT = {
@@ -53,7 +53,7 @@ export const WECHAT_CONTACT = {
   name: '微信 · WeChat',
   wechatId: 'Lay--28',
   tagline: '直接交流 · 备注来意',
-  description: '聊 AI 产品、聊设计、换友链，或者单纯有个具体问题想交流，都可以直接加微信。',
+  description: '聊 AI 产品、聊设计、交换独立站友链，或带着一个具体问题交流，都可以直接加微信。',
   logoSrc: '/images/logos/wechat.svg',
 };
 
@@ -64,7 +64,7 @@ export const VERIFIED_PORTALS: VerifiedLink[] = [
     name: '微信 · WeChat',
     handle: 'Lay--28',
     tagline: '直接交流 · 欢迎备注来意',
-    description: '聊 AI 产品、聊设计、换友链，或者带着一个具体问题来聊，点一下就能复制微信号。',
+    description: '聊 AI 产品、聊设计、交换独立站友链，或带着一个具体问题交流，点一下就能复制微信号。',
     url: null,
     copyValue: 'Lay--28',
     ctaLabel: '复制微信号 Lay--28',
@@ -75,7 +75,7 @@ export const VERIFIED_PORTALS: VerifiedLink[] = [
     name: 'GitHub',
     handle: '@liuanye9-lab',
     tagline: '开源代码与个人项目',
-    description: '放着这个网站的源码、AI Coding Skills 和平时折腾的小实验。',
+    description: '存放这个网站的源码、AI Coding Skills 和平时写的一些小实验。',
     url: 'https://github.com/liuanye9-lab',
     ctaLabel: '访问 GitHub 主页',
     logoSrc: '/images/logos/github.svg',
@@ -89,7 +89,7 @@ export const REAL_FRIENDS: FriendSite[] = [
     id: 'form-lay28',
     name: 'form.LAY28.top',
     url: 'https://form.lay28.top',
-    tagline: '我自己搭的设计素材库，平时找参考也常打开翻翻',
+    tagline: '我自己搭建和维护的线上设计素材库，随时欢迎去翻翻',
   },
 ];
 

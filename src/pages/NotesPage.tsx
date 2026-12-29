@@ -41,7 +41,7 @@ export const NotesPage: React.FC<Props> = ({ theme }) => {
         enLabel="NOTES · 碎碎念"
         coordinate="随手记 · NOTES"
         title="一些还在生长的想法。"
-        subtitle="不一定完整，也不一定对。就是平时突然想到的事、阶段性的判断，或者还没想明白的问题。"
+        subtitle="不一定完整，也不一定对。记录日常里突然冒出来的想法、阶段性的理解和暂时还没有答案的问题。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">

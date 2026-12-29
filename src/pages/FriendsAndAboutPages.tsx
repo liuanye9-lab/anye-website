@@ -54,7 +54,7 @@ export const FriendsPage: React.FC<FriendsProps> = ({ theme, onToast }) => {
         index="05"
         enLabel="FRIENDS · 友链与联系"
         coordinate="欢迎交流 · CONNECT"
-        title="认识认真做事的人。"
+        title="去认识认真做事的人。"
         subtitle={FRIENDS_DATA.intro}
       />
 
@@ -468,7 +468,7 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
         coordinate="安野 · ANYE"
         title="你好，我是安野。"
         titleExtra={<AnyeSignature height={40} className="text-[var(--text-primary)] opacity-90" />}
-        subtitle="从设计出发，现在在做 AI、产品和商业相关的新尝试。"
+        subtitle="从设计出发，关注 AI、商业与组织，也在不断尝试把想法变成真实有用的事。"
       />
 
       <div className="max-w-4xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-16">

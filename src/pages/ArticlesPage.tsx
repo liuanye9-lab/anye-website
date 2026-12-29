@@ -104,7 +104,7 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
             <OrblingMini size={28} />
             <div className="flex flex-col gap-1 text-xs">
               <div className="text-[var(--text-primary)] font-medium">谢谢读到这里</div>
-              <div style={{ color: 'var(--text-muted)' }}>如果你有不同的看法或真实反例，很欢迎来聊</div>
+              <div style={{ color: 'var(--text-muted)' }}>如果你有不同的看法或真实反例，很欢迎来交流</div>
             </div>
           </div>
           <AnyeSignature height={24} className="text-[var(--text-secondary)]" />
@@ -167,7 +167,7 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
         enLabel="ARTICLES · 文章"
         coordinate="持续写作 · WRITING"
         title="把问题想深一点。"
-        subtitle="平时关于 AI、商业、组织和生活的一些长文思考。不是为了给标准答案，只是把当时怎么想的记下来，也随时欢迎新证据来推翻它。"
+        subtitle="关于 AI、商业、组织、认知与生活的长文思考。不是为了给标准答案，而是记录我当时如何理解一个问题，以及哪些新证据可能会让我修正原来的判断。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">

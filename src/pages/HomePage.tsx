@@ -88,33 +88,40 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </div>
 
           <p
-            className="max-w-xl text-base sm:text-lg leading-[1.8]"
+            className="max-w-3xl text-base sm:text-lg leading-[1.8]"
             style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
           >
-            你好，我是{' '}
+            你好，我是
             <span
-              className="font-display-zh text-[1.12em] inline-block"
+              className="font-display-zh text-[1.12em] inline-block mx-1"
               style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
             >
               安野 Anye
             </span>
-            （Lay）。从{' '}
+            （Lay），也是
             <span
-              className="font-display-zh text-[1.12em] inline-block"
+              className="font-display-zh text-[1.12em] inline-block ml-1"
+              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+            >
+              社区 Builder
+            </span>
+            。
+            <br className="hidden sm:inline" />
+            从
+            <span
+              className="font-display-zh text-[1.12em] inline-block mx-0.5"
               style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
             >
               设计
-            </span>{' '}
-            出发，
-            <br className="hidden sm:inline" />
-            走向{' '}
+            </span>
+            出发，关注
             <span
-              className="font-display-zh text-[1.12em] inline-block"
+              className="font-display-zh text-[1.12em] inline-block mx-1"
               style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
             >
               AI、商业与组织
             </span>
-            ，喜欢把脑子里的想法真正做出来。
+            ，记录我做过的事、写下的思考与正在探索的方向。
           </p>
         </div>
 
@@ -136,7 +143,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="group justify-self-center min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
             style={{ color: 'var(--text-primary)' }}
           >
-            <span>往下逛逛</span>
+            <span>向下浏览</span>
             <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
 
@@ -144,7 +151,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="hidden sm:inline justify-self-end"
             style={{ color: 'var(--text-muted)' }}
           >
-            划过草地 · 拉灯绳切深浅
+            划过草地 · 拉灯绳切换深浅
           </span>
         </div>
       </section>
@@ -267,8 +274,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         {/* 6 Tactile Personal 3D Objects Shelf */}
         <div className="anye-surface-plate rounded-[24px] p-6 sm:p-8 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta">
-            <span className="text-[var(--text-primary)]">平时离不开的六样物件</span>
-            <span style={{ color: 'var(--text-muted)' }}>点一下看看</span>
+            <span className="text-[var(--text-primary)]">日常陪伴的六样物件</span>
+            <span style={{ color: 'var(--text-muted)' }}>点击查看</span>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 items-center justify-items-center">

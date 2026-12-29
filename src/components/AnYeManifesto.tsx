@@ -22,23 +22,23 @@ const PHILOSOPHY_COPY: Record<
 > = {
   an: {
     char: '安',
-    en: 'ANCHOR · 心里有数',
-    subtitle: '本名里带着「安居乐业」的祝愿，但我留下的是定力和主见',
+    en: 'ANCHOR · 心里有定力',
+    subtitle: '本名带着「安居乐业」的祝愿，但我留下的是定力与主见',
     paragraphs: [
-      '家人起名字时，大概都希望平平安安、安居乐业。但我很早就知道，自己不是那种喜欢安稳本分、按部就班的性格。',
-      '我把「安」里最好的那部分留了下来：遇事不慌的定力、清楚自己想要什么，以及以终为始去看选择的清醒。',
+      '家人起名字时，往往都希望平平安安、安稳本分。但我很早就明白，自己不是安于现状的性格。',
+      '我把「安」里最珍贵的部分留了下来：遇事不慌的定力、知道自己想要什么，以及以终为始看待选择的清醒。',
     ],
-    motto: '定力不是保守，而是为了走得更远。',
+    motto: '定力不是退守，而是为了走得更远。',
   },
   ye: {
     char: '野',
-    en: 'WILDERNESS · 出去闯闯',
-    subtitle: '一想到「野」，我脑海里就是无边无际的草原，风在吹，人在跑',
+    en: 'WILDERNESS · 向外去闯',
+    subtitle: '一想到「野」，脑海里就是无边无际的草原，风在吹，人在跑',
     paragraphs: [
-      '我有很多想法和干劲，也有自己的野心——想创业，想做自己真正认准的事，靠自己闯出一点天地。',
-      '不想被专业、标签或者既有的观念框死。我希望带着更开阔的视野，去更大的世界里自由生长，把想做的事真正做出来。',
+      '我心里有很多想法和干劲，也有自己的野心——想创业，想做自己真正认准的事，闯出属于自己的一片天地。',
+      '不想被专业、标签或既有的观念画地为牢，希望能用更开阔的国际视野看世界，在旷野里自由生长。',
     ],
-    motto: '人生不是既定轨道，是风吹过草浪的旷野。',
+    motto: '人生不是既定轨道，而是开阔的旷野。',
   },
 };
 
@@ -53,18 +53,18 @@ const POSITIONING_AXIS: {
 }[] = [
   {
     step: '01',
-    label: '从设计起步',
+    label: '设计',
     en: 'DESIGN',
-    detail: '从视觉、结构和体验出发，先弄明白什么东西是好看、顺手、克制的。',
+    detail: '从视觉、结构与体验起步，练出对好东西的直觉和判断。',
     target: 'works',
     detailId: 'form-lay28',
     cta: '看看设计素材库',
   },
   {
     step: '02',
-    label: 'AI × Agent',
+    label: 'AI 与 Agent',
     en: 'LEVERAGE',
-    detail: '把 Personal OS、个人 Agent 和 Skills 做成顺手工具，放大自己的精力。',
+    detail: '把 Personal OS、个人 Agent 和 Skills 变成帮自己省下注意力的工具。',
     target: 'works',
     detailId: 'personal-os',
     cta: '看 Personal OS',
@@ -73,16 +73,16 @@ const POSITIONING_AXIS: {
     step: '03',
     label: '商业与组织',
     en: 'REALITY',
-    detail: '跑进真实企业和业务现场，看清 AI 怎么落地、生意怎么跑通。',
+    detail: '走进真实企业和一线业务，观察 AI 如何落地、生意如何跑通。',
     target: 'works',
     detailId: 'enterprise-ai',
     cta: '看企业 AI 实践',
   },
   {
     step: '04',
-    label: '自由创造',
+    label: '自由与选择',
     en: 'AGENCY',
-    detail: '以终为始，有独立判断，能持续做东西，也能按自己的方式生活。',
+    detail: '以终为始，持续积累独立判断、创造能力，以及按自己方式生活的底气。',
     target: 'about',
     cta: '读关于我',
   },
@@ -102,7 +102,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
         <div className="flex items-center gap-3">
           <span style={{ color: 'var(--accent-primary)' }}>00</span>
           <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
-            关于「安野」这两个字
+            关于「安野」
           </h2>
         </div>
         <span style={{ color: 'var(--text-muted)' }}>ANCHOR × WILDERNESS</span>
@@ -145,7 +145,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            大家总觉得「安」和「野」是矛盾的，但放在更大的视野里，心里有底，反而更敢往外闯。
+            很多人觉得「安」和「野」是矛盾的，但在我眼里，心里定得住，反而更敢往外闯。
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
       {/* 4-Step Positioning Axis */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between text-xs font-mono-meta">
-          <span style={{ color: 'var(--text-muted)' }}>一路走来的四件事</span>
+          <span style={{ color: 'var(--text-muted)' }}>一路走来的四个关键词</span>
           <span style={{ color: 'var(--accent-primary)' }}>DESIGN → AI → BUSINESS → AGENCY</span>
         </div>
 

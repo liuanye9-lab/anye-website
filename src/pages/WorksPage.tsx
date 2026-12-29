@@ -39,7 +39,7 @@ export const WorksPage: React.FC<Props> = ({ theme, onOpenCase }) => {
         enLabel="WORKS · 作品"
         coordinate="持续更新 · MAKING"
         title="把想法变成真实的东西。"
-        subtitle="这里收着我做过的产品原型、独立站点、小工具和真实项目经历。有的已经上线，有的还在试，都会如实写清楚做到哪一步、还有什么没解决。"
+        subtitle="这里收录我做过的产品原型、独立站点、工作流实验和真实项目经历。有的已经上线，有的仍在摸索，我会如实写清它们的当前状态、思考过程和还没解决的问题。"
       />
 
       <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-10">

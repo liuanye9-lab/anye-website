@@ -136,7 +136,7 @@ export const OrblingCompanion: React.FC<Props> = ({
         if (wasMoved) {
           setMood('awake');
           triggerSquish();
-          showBubble('光核小灵', '这里挺舒服的，我就先待这儿啦。', 2800);
+          showBubble('光核小灵', '这里挺舒服，我先待在这儿。', 2800);
         }
       }
     };
@@ -160,9 +160,9 @@ export const OrblingCompanion: React.FC<Props> = ({
       triggerSquish();
       spawnSparkles();
       if (theme === 'light') {
-        showBubble('天亮啦', '切到浅色晨光了，看着敞亮不少。', 3600);
+        showBubble('天亮了', '切到浅色晨光了，画面敞亮不少。', 3600);
       } else {
-        showBubble('夜色模式', '切回深色了，晚上看屏幕舒服点。', 3600);
+        showBubble('夜色模式', '切回深色了，晚上看屏幕更舒服。', 3600);
       }
       window.setTimeout(() => setMood('awake'), 1600);
     }

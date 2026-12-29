@@ -200,7 +200,7 @@ export const WorkCaseSheet: React.FC<Props> = ({ work, onClose, onSelectWork }) 
             >
               <div className="flex items-center justify-between text-xs font-mono-meta">
                 <span style={{ color: 'var(--text-muted)' }}>02 · IDEA</span>
-                <span style={{ color: 'var(--accent-primary)' }}>我的想法</span>
+                <span style={{ color: 'var(--accent-primary)' }}>我的判断</span>
               </div>
               <p className="text-sm sm:text-[15px] leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
                 {work.judgment}
@@ -211,7 +211,7 @@ export const WorkCaseSheet: React.FC<Props> = ({ work, onClose, onSelectWork }) 
           {/* Chapter 03: Structured 3-Pillar Architecture Breakdown */}
           <section className="flex flex-col gap-4">
             <div className="flex items-center justify-between text-xs font-mono-meta">
-              <span className="text-[var(--text-primary)] font-sans text-sm font-medium">具体怎么做</span>
+              <span className="text-[var(--text-primary)] font-sans text-sm font-medium">具体做法</span>
               <span style={{ color: 'var(--text-muted)' }}>03 · HOW IT WORKS</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -247,7 +247,7 @@ export const WorkCaseSheet: React.FC<Props> = ({ work, onClose, onSelectWork }) 
             )}
             <div className="flex flex-col gap-1.5 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               <span className="font-mono-meta text-xs" style={{ color: 'var(--accent-primary)' }}>
-                04 · STATUS · 做到哪一步了
+                04 · STATUS · 当前进展
               </span>
               <p className="text-sm leading-[1.85] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
                 {work.reality}

@@ -39,10 +39,10 @@ export const Footer: React.FC<Props> = ({ showGrid, onToggleGrid, onNavigate }) 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-3 max-w-xl">
             <h2 className="font-display-zh text-2xl sm:text-[28px] font-medium text-[var(--text-primary)] leading-snug">
-              如果你也在琢磨类似的事，欢迎直接来聊。
+              如果你也在琢磨类似的问题，欢迎直接来聊。
             </h2>
             <p className="text-sm leading-relaxed text-pretty-zh" style={{ color: 'var(--text-muted)' }}>
-              不管是 AI 产品、设计、企业落地，还是想换友链、聊点不同看法，都很欢迎。
+              无论是 AI 产品、设计、企业落地，还是想交换友链、聊点不同的看法，都很欢迎。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs">
