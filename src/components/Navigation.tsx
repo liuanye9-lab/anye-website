@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { NAV_ITEMS, PageId } from '../content/siteData';
 import { AnyeLockup } from './BrandMarks';
@@ -17,12 +17,32 @@ export const Navigation: React.FC<Props> = ({
   onNavigate,
   onToggleDrawer,
 }) => {
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const firstItemRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
+    if (!drawerOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    window.requestAnimationFrame(() => {
+      firstItemRef.current?.focus();
+    });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && drawerOpen) onToggleDrawer(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onToggleDrawer(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      triggerRef.current?.focus();
+    };
   }, [drawerOpen, onToggleDrawer]);
 
   const handleSelect = (id: PageId) => {
@@ -34,16 +54,14 @@ export const Navigation: React.FC<Props> = ({
     <>
       <header
         className="sticky top-0 z-50 h-14 border-b anye-glass-chrome transition-colors"
-        style={{
-          borderColor: 'var(--border-subtle)',
-        }}
+        style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div className="max-w-5xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-4">
           <AnyeLockup onClick={() => handleSelect('home')} size="sm" />
 
-          <div className="flex items-center gap-4 sm:gap-6">
-            {/* Desktop single-row links */}
-            <nav className="hidden md:flex items-center gap-4 text-[13px]" aria-label="主导航">
+          <div className="flex items-center gap-3 sm:gap-5">
+            {/* Desktop Apple HIG × M3 Pill State-Layer Navigation */}
+            <nav className="hidden md:flex items-center gap-1 text-[13px]" aria-label="主导航">
               {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => {
                 const isActive = activePage === item.id;
                 return (
@@ -51,49 +69,44 @@ export const Navigation: React.FC<Props> = ({
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item.id)}
-                    className="relative min-h-[32px] px-2 py-1 transition-colors cursor-pointer hover:text-[var(--text-primary)]"
+                    aria-current={isActive ? 'page' : undefined}
+                    className="anye-state-layer relative min-h-[34px] px-3.5 py-1.5 rounded-full whitespace-nowrap cursor-pointer"
                     style={{
-                      color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
+                      backgroundColor: isActive ? 'var(--bg-accent-subtle)' : 'transparent',
+                      color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
                       fontWeight: isActive ? 500 : 400,
                     }}
                   >
                     {item.label}
-                    {isActive && (
-                      <span
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                        style={{ backgroundColor: 'var(--accent-primary)' }}
-                      />
-                    )}
                   </button>
                 );
               })}
             </nav>
 
-            <div className="flex items-center gap-2">
-              {/* Minimal two-line drawer button */}
-              <button
-                type="button"
-                onClick={() => onToggleDrawer(!drawerOpen)}
-                aria-expanded={drawerOpen}
-                aria-label={drawerOpen ? '关闭目录导航' : '打开编号目录导航'}
-                className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg inline-flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer hover:bg-[var(--bg-surface)]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {drawerOpen ? (
-                  <X className="w-4 h-4" strokeWidth={1.6} />
-                ) : (
-                  <>
-                    <span className="w-4 h-[1.5px] rounded-full bg-current block" />
-                    <span className="w-4 h-[1.5px] rounded-full bg-current block" />
-                  </>
-                )}
-              </button>
-            </div>
+            {/* Minimal two-line drawer button */}
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => onToggleDrawer(!drawerOpen)}
+              aria-expanded={drawerOpen}
+              aria-label={drawerOpen ? '关闭目录导航' : '打开编号目录导航'}
+              className="anye-state-layer min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-[12px] inline-flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {drawerOpen ? (
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <>
+                  <span className="w-4 h-[1.5px] rounded-full bg-current block" />
+                  <span className="w-4 h-[1.5px] rounded-full bg-current block" />
+                </>
+              )}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Full-Screen Numbered Directory Drawer (00 首页 ~ 06 关于, with Wild-Green Active Dot) */}
+      {/* Full-Screen Numbered Directory Drawer (00 首页 ~ 06 关于) */}
       {drawerOpen && (
         <div
           role="dialog"
@@ -102,20 +115,21 @@ export const Navigation: React.FC<Props> = ({
           className="fixed inset-0 top-14 z-40 anye-canvas-texture overflow-y-auto animate-settle"
           style={{ backgroundColor: 'var(--bg-canvas)' }}
         >
-          <div className="max-w-3xl mx-auto px-6 sm:px-10 py-8 sm:py-12">
+          <div className="max-w-3xl mx-auto px-5 sm:px-10 py-8 sm:py-12">
             <div className="border-t" style={{ borderColor: 'var(--border-strong)' }}>
               {NAV_ITEMS.map((item, idx) => {
                 const isActive = activePage === item.id;
                 return (
                   <button
                     key={item.id}
+                    ref={idx === 0 ? firstItemRef : undefined}
                     type="button"
                     onClick={() => handleSelect(item.id)}
                     style={{
                       borderColor: 'var(--border-subtle)',
-                      animationDelay: `${idx * 35}ms`,
+                      animationDelay: `${idx * 30}ms`,
                     }}
-                    className="animate-drawer-row group w-full py-5 sm:py-6 border-b flex items-center justify-between text-left transition-colors cursor-pointer"
+                    className="animate-drawer-row anye-state-layer group w-full py-5 sm:py-6 px-3 rounded-[12px] border-b flex items-center justify-between text-left cursor-pointer"
                   >
                     <div className="flex items-baseline gap-6 sm:gap-8">
                       <span
@@ -155,8 +169,8 @@ export const Navigation: React.FC<Props> = ({
               className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-meta"
               style={{ color: 'var(--text-muted)' }}
             >
-              <span>自主地生活，自由地创造 · LIVE WITH AGENCY</span>
-              <span>ESC 关闭 · G 网格</span>
+              <span>心有所安，志在旷野 · LIVE WITH AGENCY</span>
+              <span>ESC 关闭 · G 栅格线</span>
             </div>
           </div>
         </div>

@@ -9,6 +9,7 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -18,8 +19,8 @@
     color: var(--text-primary);
     overflow-x: hidden;
     transition:
-      background-color var(--duration-theme) var(--ease-poised),
-      color var(--duration-theme) var(--ease-poised);
+      background-color var(--duration-theme) var(--ease-emphasized),
+      color var(--duration-theme) var(--ease-emphasized);
   }
 
   [data-theme="dark"] body {
@@ -34,15 +35,15 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 }
 
-/* Gallery Overhead Soft Luminance + Pure Micro-Grain (Clean, luminous, zero distracting shapes) */
+/* Gallery Overhead Soft Luminance + Pure Micro-Grain */
 [data-theme="dark"] .anye-canvas-texture {
   background-image:
-    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(181, 212, 163, 0.065), transparent 68%),
-    radial-gradient(rgba(244, 243, 238, 0.026) 1px, transparent 0);
+    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(181, 212, 163, 0.055), transparent 68%),
+    radial-gradient(rgba(244, 243, 238, 0.024) 1px, transparent 0);
   background-size: 100% 680px, 32px 32px;
   background-repeat: no-repeat, repeat;
 }
@@ -50,12 +51,12 @@
 [data-theme="light"] .anye-canvas-texture {
   background-image:
     radial-gradient(ellipse 75% 36% at 50% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
-    radial-gradient(rgba(22, 24, 22, 0.02) 1px, transparent 0);
+    radial-gradient(rgba(22, 24, 22, 0.018) 1px, transparent 0);
   background-size: 100% 640px, 32px 32px;
   background-repeat: no-repeat, repeat;
 }
 
-/* Scheme 2 Typography Roles: KingHwaOldSong + Source Serif 4 (Display/Key) × PingFang / MiSans VF (Body) */
+/* Scheme 2 Typography Roles: KingHwaOldSong + Source Serif 4 (Editorial) × PingFang / MiSans VF (Body) */
 .font-display-zh {
   font-family: var(--font-display-zh);
   letter-spacing: 0.015em;
@@ -84,11 +85,11 @@
   text-wrap: pretty;
 }
 
-/* Apple Liquid Glass strictly for floating chrome (navbar / floating dock) */
+/* Apple Liquid Glass strictly for floating chrome (navbar / sticky sheet header / floating dock) */
 .anye-glass-chrome {
   background-color: var(--surface-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
 @media (prefers-reduced-transparency: reduce) {
   .anye-glass-chrome {
@@ -97,40 +98,62 @@
   }
 }
 
-/* Surfaces over Borders (Core 01 & 02): tonal surface elevation + top specular rim + subtle key shadow */
+/* M3 Tonal Surface Containers + Apple Top Specular Rim (Surfaces over heavy borders) */
 .anye-surface-plate {
   background-color: var(--bg-surface);
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow-surface);
 }
+.anye-surface-low {
+  background-color: var(--surface-low);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
+.anye-surface-elevated {
+  background-color: var(--bg-elevated);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
 
-/* Stationary Hit-Box Card (BC-17 compliant: outer trigger never shifts on hover!) */
+/* Stationary Hit-Box Interactive Card (BC-17 compliant + M3 State Layer Elevation) */
 .anye-card {
   position: relative;
   transition:
-    border-color 220ms var(--ease-poised),
-    background-color 220ms var(--ease-poised),
-    box-shadow 240ms var(--ease-poised);
+    border-color 220ms var(--ease-emphasized),
+    background-color 220ms var(--ease-emphasized),
+    box-shadow 260ms var(--ease-emphasized);
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow-surface);
 }
 .anye-card:hover {
-  border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-subtle));
+  border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-subtle));
 }
 [data-theme="dark"] .anye-card:hover {
-  background-color: color-mix(in srgb, var(--bg-elevated) 78%, var(--bg-surface));
+  background-color: var(--bg-elevated);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 16px 36px -14px rgba(0, 0, 0, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 18px 40px -16px rgba(0, 0, 0, 0.66);
 }
 [data-theme="light"] .anye-card:hover {
   background-color: #FFFFFF;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 12px 30px -12px rgba(22, 24, 22, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 34px -14px rgba(22, 24, 22, 0.13);
 }
 
-/* Instant tactile press micro-feedback on inner visual layer (100ms, Core 05) */
+/* M3 State Layer interactive pill/row hover */
+.anye-state-layer {
+  transition:
+    background-color var(--duration-fast) var(--ease-emphasized),
+    color var(--duration-fast) var(--ease-emphasized),
+    border-color var(--duration-fast) var(--ease-emphasized);
+}
+.anye-state-layer:hover {
+  background-color: var(--state-hover);
+}
+.anye-state-layer:active {
+  background-color: var(--state-pressed);
+}
+
+/* Apple Instant Tactile Press on Inner Layer (100ms, outer hit-box stays stationary) */
 .anye-press:active > .anye-press-inner {
-  transform: scale(0.975);
+  transform: scale(0.976);
 }
 .anye-press-inner {
   transition: transform var(--duration-press) var(--ease-poised);
@@ -143,7 +166,7 @@
 }
 .lamp-cord-button.is-pulling {
   transform: translateY(14px);
-  transition: transform 110ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 110ms var(--ease-emphasized);
 }
 
 @keyframes lampRipple {
@@ -160,7 +183,7 @@
   animation: lampRipple 480ms var(--ease-poised) forwards;
 }
 
-/* Clean entrance (never from scale(0), Core 05 §2.2) */
+/* M3 Shared-Axis / Apple Fluid Entrance (never from scale(0)) */
 @keyframes fadeRise {
   from {
     opacity: 0;
@@ -172,7 +195,30 @@
   }
 }
 .animate-settle {
-  animation: fadeRise 320ms var(--ease-poised) both;
+  animation: fadeRise 300ms var(--ease-emphasized) both;
+}
+
+/* Apple HIG Modal Sheet Entrance (0.97 -> 1.0, never scale(0)) */
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-sheet-in {
+  animation: sheetIn 340ms var(--ease-emphasized) both;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-backdrop-in {
+  animation: backdropIn 220ms var(--ease-emphasized) both;
 }
 
 @keyframes drawerRowIn {
@@ -186,7 +232,7 @@
   }
 }
 .animate-drawer-row {
-  animation: drawerRowIn 260ms var(--ease-poised) both;
+  animation: drawerRowIn 260ms var(--ease-emphasized) both;
 }
 
 /* One-shot interaction animations only (Zero-Idle when stationary, BC-18 compliant!) */
@@ -220,7 +266,7 @@
 
 /* Adaptive monochrome brand logos */
 .logo-mono {
-  transition: filter 220ms var(--ease-poised);
+  transition: filter 220ms var(--ease-emphasized);
 }
 [data-theme="dark"] .logo-mono {
   filter: brightness(0) invert(0.95);
@@ -229,12 +275,14 @@
   filter: brightness(0) opacity(0.88);
 }
 
-/* Dignified prefers-reduced-motion: remove large travel, keep crisp 150ms opacity clarity */
+/* Dignified prefers-reduced-motion fallback */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-settle,
+  .animate-sheet-in,
+  .animate-backdrop-in,
   .animate-drawer-row,
   .animate-orbling-squish,
   .animate-sparkle,

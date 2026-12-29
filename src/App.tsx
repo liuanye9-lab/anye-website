@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { PageId } from './content/siteData';
+import React, { useCallback, useEffect, useState } from 'react';
+import { NAV_ITEMS, PageId, WORKS } from './content/siteData';
 import { Navigation } from './components/Navigation';
 import { PullCordLamp } from './components/PullCordLamp';
 import { OrblingCompanion } from './components/OrblingCompanion';
 import { ReadingProgressOrb } from './components/OrblingElements';
+import { WorkCaseSheet } from './components/WorkCaseSheet';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { WorksPage } from './pages/WorksPage';
@@ -11,6 +12,19 @@ import { ArticlesPage } from './pages/ArticlesPage';
 import { NotesPage } from './pages/NotesPage';
 import { UsesPage } from './pages/UsesPage';
 import { AboutPage, FriendsPage } from './pages/FriendsAndAboutPages';
+
+const VALID_PAGES = new Set<PageId>(NAV_ITEMS.map((n) => n.id));
+
+function parseHashRoute(): { page: PageId; detailId?: string } {
+  if (typeof window === 'undefined') return { page: 'home' };
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!raw) return { page: 'home' };
+  const [seg, id] = raw.split('/');
+  if (VALID_PAGES.has(seg as PageId)) {
+    return { page: seg as PageId, detailId: id || undefined };
+  }
+  return { page: 'home' };
+}
 
 function getInitialTheme(): 'dark' | 'light' {
   if (typeof document !== 'undefined') {
@@ -21,21 +35,38 @@ function getInitialTheme(): 'dark' | 'light' {
 }
 
 export function App() {
+  const initialRoute = parseHashRoute();
   const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
-  const [activePage, setActivePage] = useState<PageId>('home');
-  const [detailId, setDetailId] = useState<string | undefined>(undefined);
+  const [activePage, setActivePage] = useState<PageId>(initialRoute.page);
+  const [detailId, setDetailId] = useState<string | undefined>(initialRoute.detailId);
+  const [activeCaseId, setActiveCaseId] = useState<string | null>(
+    initialRoute.page === 'works' && initialRoute.detailId ? initialRoute.detailId : null
+  );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  const triggerToast = (msg: string) => {
+  const triggerToast = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => setToast(null), 2400);
-  };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Native Browser Back/Forward hash navigation support
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parseHashRoute();
+      setActivePage(next.page);
+      setDetailId(next.detailId);
+      setActiveCaseId(next.page === 'works' && next.detailId ? next.detailId : null);
+      setDrawerOpen(false);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Designer Easter egg: 'G' toggles 12-column architectural grid overlay
   useEffect(() => {
@@ -70,33 +101,83 @@ export function App() {
     } catch {
       // ignore
     }
-    triggerToast(`已跟随系统外观（当前：${next === 'dark' ? '静夜旷野' : '晨光草原'}）`);
+    triggerToast(`已跟随系统外观（${next === 'dark' ? '暮夜深色' : '晨光暖白'}）`);
   };
 
-  const handleNavigate = (page: PageId, nextDetailId?: string) => {
+  const syncHash = (page: PageId, nextDetail?: string) => {
+    const targetHash =
+      page === 'home' && !nextDetail
+        ? ''
+        : nextDetail
+        ? `#${page}/${nextDetail}`
+        : `#${page}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash || window.location.pathname + window.location.search);
+    }
+  };
+
+  const handleNavigate = (page: PageId, nextDetail?: string) => {
+    // If navigating directly to a specific work from anywhere, open the Case Study Sheet smoothly
+    if (page === 'works' && nextDetail && WORKS.some((w) => w.id === nextDetail)) {
+      setActivePage('works');
+      setDetailId(nextDetail);
+      setActiveCaseId(nextDetail);
+      setDrawerOpen(false);
+      syncHash('works', nextDetail);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setActivePage(page);
-    setDetailId(nextDetailId);
+    setDetailId(nextDetail);
+    setActiveCaseId(null);
+    setDrawerOpen(false);
+    syncHash(page, nextDetail);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCase = useCallback((workId: string) => {
+    setActiveCaseId(workId);
+    const targetHash = `#works/${workId}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+  }, []);
+
+  const handleCloseCase = useCallback(() => {
+    setActiveCaseId(null);
+    const fallbackHash = activePage === 'home' ? '' : `#${activePage}`;
+    if (window.location.hash !== fallbackHash) {
+      window.history.replaceState(null, '', fallbackHash || window.location.pathname + window.location.search);
+    }
+  }, [activePage]);
+
+  const activeCaseWork = activeCaseId ? WORKS.find((w) => w.id === activeCaseId) ?? null : null;
+
   return (
-    <div className="min-h-screen anye-canvas-texture flex flex-col relative">
-      {/* Optional Architectural 12-Column Grid Overlay (Press G) */}
+    <div className="min-h-screen flex flex-col anye-canvas-texture relative">
+      {/* Designer 12-Column Grid Easter Egg ('G' key) */}
       {showGrid && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-30 max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-4 sm:grid-cols-12 gap-4 opacity-25"
+          className="fixed inset-0 z-50 pointer-events-none max-w-5xl mx-auto px-4 sm:px-8 grid grid-cols-4 sm:grid-cols-12 gap-4"
         >
           {Array.from({ length: 12 }).map((_, i) => (
             <div
               key={i}
               className="h-full border-x"
-              style={{ borderColor: 'var(--accent-primary)' }}
+              style={{
+                borderColor: 'var(--accent-primary)',
+                opacity: 0.14,
+                backgroundColor: 'var(--accent-primary)',
+                backgroundClip: 'padding-box',
+              }}
             />
           ))}
         </div>
       )}
 
+      {/* Top Navigation & Fullscreen Directory Drawer */}
       <Navigation
         activePage={activePage}
         drawerOpen={drawerOpen}
@@ -104,24 +185,64 @@ export function App() {
         onToggleDrawer={setDrawerOpen}
       />
 
-      {/* Signature Top Reading Progress Hairline tipped with Mini Orbling */}
-      {!drawerOpen && <ReadingProgressOrb />}
+      {/* Reading Progress Hairline */}
+      <ReadingProgressOrb />
 
-      {/* Pull-Cord Lamp Switch: Shifts the wilderness between Dusk (安) and Dawn (野) */}
-      {!drawerOpen && (
-        <PullCordLamp
-          theme={theme}
-          soundEnabled={true}
-          onToggle={handleToggleTheme}
-          onFollowSystem={handleFollowSystem}
-        />
-      )}
+      {/* Hanging Pull-Cord Lamp Switch (Dusk <-> Dawn) */}
+      <PullCordLamp
+        theme={theme}
+        soundEnabled={true}
+        onToggle={handleToggleTheme}
+        onFollowSystem={handleFollowSystem}
+      />
 
-      {/* Subtle Toast for long-press system sync */}
+      {/* Main Page View with M3 Shared-Axis Settle */}
+      <main key={activePage} className="flex-1 relative z-10 animate-settle">
+        {activePage === 'home' && (
+          <HomePage
+            theme={theme}
+            onNavigate={handleNavigate}
+            onOpenCase={handleOpenCase}
+          />
+        )}
+        {activePage === 'works' && (
+          <WorksPage
+            onOpenCase={handleOpenCase}
+          />
+        )}
+        {activePage === 'articles' && <ArticlesPage initialArticleId={detailId} />}
+        {activePage === 'notes' && <NotesPage />}
+        {activePage === 'uses' && <UsesPage />}
+        {activePage === 'friends' && <FriendsPage />}
+        {activePage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+      </main>
+
+      <Footer
+        showGrid={showGrid}
+        onToggleGrid={() => setShowGrid((prev) => !prev)}
+        onNavigate={(p) => handleNavigate(p)}
+      />
+
+      {/* Global Editorial Case Study Modal Sheet (Apple HIG × M3 Expressive) */}
+      <WorkCaseSheet
+        work={activeCaseWork}
+        onClose={handleCloseCase}
+        onSelectWork={handleOpenCase}
+      />
+
+      {/* Interactive IP Desktop Pet: 光核小灵 · Orbling */}
+      <OrblingCompanion
+        theme={theme}
+        activePage={activePage}
+        onToggleTheme={handleToggleTheme}
+        onNavigate={(p) => handleNavigate(p)}
+      />
+
+      {/* Subtle Toast Notification */}
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-mono-meta border shadow-lg animate-settle"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-mono-meta border shadow-lg animate-settle"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-strong)',
@@ -131,32 +252,6 @@ export function App() {
           {toast}
         </div>
       )}
-
-      <main className="flex-1" key={`${activePage}-${detailId || ''}`}>
-        {activePage === 'home' && <HomePage theme={theme} onNavigate={handleNavigate} />}
-        {activePage === 'works' && <WorksPage key={detailId || 'works'} initialFocusId={detailId} />}
-        {activePage === 'articles' && <ArticlesPage key={detailId || 'articles'} initialArticleId={detailId} />}
-        {activePage === 'notes' && <NotesPage />}
-        {activePage === 'uses' && <UsesPage />}
-        {activePage === 'friends' && <FriendsPage />}
-        {activePage === 'about' && <AboutPage />}
-      </main>
-
-      {/* Interactive Collectible Desktop Pet: 光核小灵 · Orbling */}
-      {!drawerOpen && (
-        <OrblingCompanion
-          theme={theme}
-          activePage={activePage}
-          onNavigate={handleNavigate}
-          onToggleTheme={handleToggleTheme}
-        />
-      )}
-
-      <Footer
-        showGrid={showGrid}
-        onToggleGrid={() => setShowGrid((g) => !g)}
-        onNavigate={(p) => handleNavigate(p)}
-      />
     </div>
   );
 }

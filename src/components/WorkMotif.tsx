@@ -66,10 +66,9 @@ export const WorkMotif: React.FC<{ motif: WorkItem['visualMotif']; title?: strin
 
   return (
     <div
-      className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border transition-colors"
+      className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden"
       style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-subtle)',
+        backgroundColor: 'var(--bg-elevated)',
       }}
     >
       {!imgFailed ? (

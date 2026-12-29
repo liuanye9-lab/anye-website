@@ -36,7 +36,7 @@ export const OrblingDivider: React.FC<{ label?: string }> = ({ label }) => (
   </div>
 );
 
-/* 3. Top Reading Progress Hairline tipped with a gliding mini Orbling */
+/* 3. Top Reading Progress Hairline — Pure GPU Compositor scaleX() (Zero layout recalc) */
 export const ReadingProgressOrb: React.FC = () => {
   const [progress, setProgress] = useState(0);
 
@@ -64,26 +64,21 @@ export const ReadingProgressOrb: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-14 left-0 right-0 z-50 h-[2px] pointer-events-none"
+      className="fixed top-14 left-0 right-0 z-50 h-[2px] pointer-events-none overflow-hidden"
       style={{ backgroundColor: 'transparent' }}
     >
       <div
-        className="relative h-full transition-[width] duration-150 ease-out"
+        className="w-full h-full origin-left will-change-transform"
         style={{
-          width: `${progress * 100}%`,
+          transform: `scaleX(${progress})`,
           backgroundColor: 'var(--accent-primary)',
         }}
-      >
-        <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2">
-          <OrblingMini size={16} />
-        </span>
-      </div>
+      />
     </div>
   );
 };
 
-/* 4. Non-Flashing Scroll Wrapper (BC-16 compliant: NEVER hides content in opacity:0 flash-replay!)
-      Preserves clean semantic spacing without triggering scroll-flash-replay. */
+/* 4. Non-Flashing Scroll Wrapper (BC-16 compliant) */
 export const ScrollReveal: React.FC<{
   children: React.ReactNode;
   delayMs?: number;
