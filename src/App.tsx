@@ -302,15 +302,12 @@ export function App() {
         onToggleTheme={() => handleToggleTheme()}
       />
 
-      {/* Interactive Multi-Form IP Desktop Pet: 光核小灵 · Orbling */}
+      {/* Interactive IP Desktop Pet: 光核小灵 · Orbling */}
       <OrblingCompanion
         theme={theme}
         activePage={activePage}
-        hasActiveCase={Boolean(activeCaseWork)}
         onToggleTheme={() => handleToggleTheme()}
         onNavigate={(p, id) => handleNavigate(p, id)}
-        onOpenCommand={() => setCommandOpen(true)}
-        onToggleGrid={() => setShowGrid((prev) => !prev)}
       />
 
       {/* Subtle Toast Notification */}

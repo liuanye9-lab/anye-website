@@ -93,11 +93,11 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
   const active = PHILOSOPHY_COPY[tab];
 
   return (
-    <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-12">
-      {/* Architectural Hairline Section Header */}
+    <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
+      {/* Section Header */}
       <div
         className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-        style={{ borderColor: 'var(--border-strong)' }}
+        style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div className="flex items-center gap-3">
           <span style={{ color: 'var(--accent-primary)' }}>00</span>
@@ -108,9 +108,12 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
         <span style={{ color: 'var(--text-muted)' }}>ANCHOR × WILDERNESS</span>
       </div>
 
-      {/* Unboxed Architectural 12-Column Editorial Spread */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left: Giant Calligraphy Anchor + Sliding Control */}
+      {/* Main Split Card: M3 Tonal Surface Container */}
+      <div
+        className="anye-surface-plate rounded-[24px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        {/* Left: Apple HIG × M3 Expressive Sliding Segmented Control */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <SegmentedControl<PhilosophyTab>
             ariaLabel="切换安与野的精神内核"
@@ -123,36 +126,36 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
             ]}
           />
 
-          <div className="flex items-end gap-6 pt-2">
+          <div className="flex items-end gap-5">
             <span
               key={active.char}
-              className="font-display-zh text-7xl sm:text-8xl leading-none animate-settle"
+              className="font-display-zh text-6xl sm:text-7xl leading-none animate-settle"
               style={{ color: 'var(--accent-primary)' }}
             >
               {active.char}
             </span>
-            <div className="flex flex-col gap-1 pb-2">
+            <div className="flex flex-col gap-1 pb-1">
               <span className="font-mono-meta text-xs" style={{ color: 'var(--text-muted)' }}>
                 {active.en}
               </span>
-              <span className="font-display-zh text-xl text-[var(--text-primary)]">
+              <span className="font-display-zh text-lg text-[var(--text-primary)]">
                 安是根，野是翼。
               </span>
             </div>
           </div>
 
-          <p className="text-xs leading-[1.8] max-w-xs" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
             在中国语境里「安」与「野」看似矛盾；换到更开阔的世界坐标系里，它们是一枚硬币的两面。
           </p>
         </div>
 
-        {/* Right: Clean Unboxed Editorial Narrative */}
-        <div key={tab} className="lg:col-span-7 flex flex-col gap-6 animate-settle">
-          <h3 className="font-display-zh text-2xl sm:text-4xl leading-snug text-[var(--text-primary)]">
+        {/* Right: Editorial Narrative */}
+        <div key={tab} className="lg:col-span-7 flex flex-col gap-5 animate-settle">
+          <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug text-[var(--text-primary)]">
             {active.subtitle}
           </h3>
           <div
-            className="flex flex-col gap-4 text-sm sm:text-base leading-[1.95] text-pretty-zh"
+            className="flex flex-col gap-4 text-sm sm:text-[15px] leading-[1.9] text-pretty-zh"
             style={{ color: 'var(--text-secondary)' }}
           >
             {active.paragraphs.map((p, idx) => (
@@ -161,50 +164,55 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <div
-            className="pt-5 border-t flex items-center gap-3 text-base font-display-zh text-[var(--text-primary)]"
+            className="pt-4 border-t flex items-center gap-3 text-sm font-display-zh text-[var(--text-primary)]"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <OrblingMini size={18} />
+            <OrblingMini size={16} />
             <span>{active.motto}</span>
           </div>
         </div>
       </div>
 
-      {/* 4-Column Architectural Hairline Index (Zero Box Borders) */}
-      <div className="flex flex-col gap-4 pt-4">
+      {/* 4-Step Positioning Axis */}
+      <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between text-xs font-mono-meta">
           <span style={{ color: 'var(--text-muted)' }}>以终为始 · 个人定位坐标</span>
           <span style={{ color: 'var(--accent-primary)' }}>DESIGN → AI → BUSINESS → AGENCY</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {POSITIONING_AXIS.map((node) => (
             <button
               key={node.step}
               type="button"
               onClick={() => onNavigate(node.target, node.detailId)}
-              className="anye-state-layer group pt-5 pb-3 px-2 -mx-2 rounded-[12px] border-t text-left cursor-pointer flex flex-col justify-between gap-4"
-              style={{ borderColor: 'var(--border-subtle)' }}
+              className="anye-card anye-press group p-5 rounded-[20px] border text-left cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
             >
-              <span className="flex flex-col gap-2">
-                <span className="flex items-center justify-between text-xs font-mono-meta">
-                  <span style={{ color: 'var(--accent-primary)' }}>{node.step}</span>
-                  <span style={{ color: 'var(--text-muted)' }}>{node.en}</span>
+              <span className="anye-press-inner flex flex-col justify-between gap-4 h-full">
+                <span className="flex flex-col gap-3">
+                  <span className="flex items-center justify-between text-xs font-mono-meta">
+                    <span style={{ color: 'var(--accent-primary)' }}>{node.step}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>{node.en}</span>
+                  </span>
+                  <span className="font-display-zh text-lg text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                    {node.label}
+                  </span>
+                  <span className="text-xs leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+                    {node.detail}
+                  </span>
                 </span>
-                <span className="font-display-zh text-xl text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                  {node.label}
-                </span>
-                <span className="text-xs leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
-                  {node.detail}
-                </span>
-              </span>
 
-              <span
-                className="inline-flex items-center gap-2 text-xs font-mono-meta pt-2"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <span className="group-hover:text-[var(--accent-primary)] transition-colors">{node.cta}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <span
+                  className="inline-flex items-center gap-2 text-xs font-mono-meta pt-2 border-t"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                >
+                  <span className="group-hover:text-[var(--accent-primary)] transition-colors">{node.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
               </span>
             </button>
           ))}
