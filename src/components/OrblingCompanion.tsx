@@ -421,7 +421,7 @@ export const OrblingCompanion: React.FC<Props> = ({
             }}
             title="点击摸一摸抽碎碎念 · 按住可拖动到任意角落 · 右键开桌宠菜单"
             aria-label="光核小灵 Orbling 桌宠（点击互动或拖动）"
-            className={`relative w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] flex items-center justify-center ${
+            className={`relative w-[76px] h-[76px] sm:w-[88px] sm:h-[88px] flex items-center justify-center ${
               mood === 'dragging' ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >

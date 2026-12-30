@@ -33,8 +33,11 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
   const isDark = theme === 'dark';
 
+  const leftStickers = PERSONAL_STICKERS.filter((s) => s.side === 'left');
+  const rightStickers = PERSONAL_STICKERS.filter((s) => s.side === 'right');
+
   const scrollToStudio = () => {
-    const el = document.getElementById('anye-studio-entry');
+    const el = document.getElementById('anye-manifesto');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -65,68 +68,281 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           }}
         />
 
-        {/* Upper Sky Poised Centerpiece — The Anchor (安) overlooking the open Wilderness (野) */}
-        <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-8 flex flex-col items-center text-center gap-5 animate-settle">
-          <AnyeSignature
-            height={68}
-            className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
-          />
+        {/* Integrated Hero Stage: Flanking 3+3 Floating Personal Objects + Center Editorial & Inline Project Pills */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 flex-1 flex flex-col justify-between gap-6">
+          <div className="w-full flex items-start justify-between gap-4 lg:gap-8">
+            {/* Left Floating 3D Personal Stickers (Piano, Sketchboard, Sneaker) */}
+            <div
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-6"
+              aria-label="左侧随身物件"
+            >
+              {leftStickers.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className={idx === 1 ? 'self-start' : 'self-end'}
+                >
+                  <PersonalSticker
+                    item={item}
+                    active={selectedSticker?.id === item.id}
+                    onSelect={() =>
+                      setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
+                    }
+                  />
+                </div>
+              ))}
+            </div>
 
-          <div className="flex flex-col items-center gap-2">
-            <h1
-              className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
-              style={{ color: isDark ? '#F6F5F0' : '#161816' }}
+            {/* Center Editorial Core (Signature + Motto + Bio with Inline Project Pills + Quick Index) */}
+            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-5 animate-settle pt-2 sm:pt-4">
+              <AnyeSignature
+                height={62}
+                className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
+              />
+
+              <div className="flex flex-col items-center gap-2">
+                <h1
+                  className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
+                  style={{ color: isDark ? '#F6F5F0' : '#161816' }}
+                >
+                  心有所安，志在旷野。
+                </h1>
+                <p
+                  className="font-display-en italic text-lg sm:text-xl tracking-wide"
+                  style={{ color: isDark ? '#DCE5D7' : '#354032' }}
+                >
+                  Live with agency. Create with freedom.
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center gap-4">
+                <p
+                  className="max-w-3xl text-base sm:text-lg leading-[1.8]"
+                  style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
+                >
+                  你好，我是
+                  <span
+                    className="font-display-zh text-[1.12em] inline-block mx-1"
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                  >
+                    安野 Anye
+                  </span>
+                  （Lay），也是
+                  <span
+                    className="font-display-zh text-[1.12em] inline-block ml-1"
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                  >
+                    社区 Builder
+                  </span>
+                  。
+                  <br className="hidden sm:inline" />
+                  从
+                  <span
+                    className="font-display-zh text-[1.12em] inline-block mx-1"
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                  >
+                    设计
+                  </span>
+                  出发，关注
+                  <span
+                    className="font-display-zh text-[1.12em] inline-block mx-1"
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                  >
+                    AI、商业与组织
+                  </span>
+                  ，记录我做过的事、写下的思考与正在探索的方向：
+                </p>
+
+                {/* Inline Tactile Project Pills Woven Directly into the Hero */}
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase('personal-os')}
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    style={{
+                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
+                      <Compass className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                      <span className="font-medium">Personal OS</span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase('xiao-ye')}
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    style={{
+                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
+                      <OrblingMini size={16} />
+                      <span className="font-medium">小叶 · Xiao Ye</span>
+                    </span>
+                  </button>
+
+                  <a
+                    href="https://form.lay28.top"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer inline-flex items-center"
+                    style={{
+                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
+                      <Layers className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                      <span className="font-medium">form.LAY28.top</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase('ai-coding-skills')}
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    style={{
+                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
+                      <Cpu className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                      <span className="font-medium">AI Coding × Skills</span>
+                    </span>
+                  </button>
+                </div>
+
+                {/* Compact Quick-Jump Stats Bar */}
+                <div
+                  className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
+                  style={{ color: isDark ? '#CBD3C8' : '#2C332B' }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('works')}
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    {WORKS.length} 项真实实践
+                  </button>
+                  <span className="hidden sm:inline" aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('articles')}
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    {ARTICLES.length} 篇原创思考
+                  </button>
+                  <span className="hidden sm:inline" aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('uses')}
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    <Smartphone className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+                    <span>iPhone 6 → 17</span>
+                  </button>
+                  <span className="hidden sm:inline" aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={summonPet}
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    <OrblingMini size={16} />
+                    <span>光核小灵</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile / Tablet Inline 6-Object Floating Strip (shown below < lg) */}
+              <div
+                className="lg:hidden w-full max-w-md pt-2 pb-8 grid grid-cols-3 sm:grid-cols-6 gap-2 items-center justify-items-center"
+                aria-label="日常陪伴物件"
+              >
+                {PERSONAL_STICKERS.map((item) => (
+                  <PersonalSticker
+                    key={item.id}
+                    item={item}
+                    compact
+                    active={selectedSticker?.id === item.id}
+                    onSelect={() =>
+                      setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
+                    }
+                  />
+                ))}
+              </div>
+
+              {/* Floating Story Card when any Sticker is Clicked */}
+              {selectedSticker && (
+                <div
+                  className="w-full max-w-lg p-4 rounded-2xl border backdrop-blur-md text-left flex items-center justify-between gap-4 animate-settle shadow-lg"
+                  style={{
+                    backgroundColor: isDark ? 'rgba(24, 28, 24, 0.92)' : 'rgba(255, 255, 252, 0.94)',
+                    borderColor: 'var(--accent-primary)',
+                  }}
+                >
+                  <img
+                    src={selectedSticker.imagePath}
+                    alt={selectedSticker.name}
+                    className="w-12 h-12 object-contain shrink-0"
+                  />
+                  <div className="flex flex-col gap-1 flex-1">
+                    <div className="flex items-center gap-2 text-xs font-mono-meta">
+                      <span style={{ color: 'var(--accent-primary)' }}>{selectedSticker.badge}</span>
+                      <span className="text-[var(--text-primary)] font-sans font-medium">
+                        {selectedSticker.name} · {selectedSticker.en}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {selectedSticker.story}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSticker(null)}
+                    className="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer self-start"
+                    style={{ color: 'var(--text-muted)' }}
+                    aria-label="关闭物品说明"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Right Floating 3D Personal Stickers (Road Bike, DJI Mic, MacBook — clear of top-right pull-cord lamp) */}
+            <div
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-10"
+              aria-label="右侧随身物件"
             >
-              心有所安，志在旷野。
-            </h1>
-            <p
-              className="font-display-en italic text-lg sm:text-xl tracking-wide"
-              style={{ color: isDark ? '#DCE5D7' : '#354032' }}
-            >
-              Live with agency. Create with freedom.
-            </p>
+              {rightStickers.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className={idx === 1 ? 'self-end' : 'self-start'}
+                >
+                  <PersonalSticker
+                    item={item}
+                    active={selectedSticker?.id === item.id}
+                    onSelect={() =>
+                      setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
+                    }
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
-          <p
-            className="max-w-3xl text-base sm:text-lg leading-[1.8]"
-            style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
-          >
-            你好，我是
-            <span
-              className="font-display-zh text-[1.12em] inline-block mx-1"
-              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
-            >
-              安野 Anye
-            </span>
-            （Lay），也是
-            <span
-              className="font-display-zh text-[1.12em] inline-block ml-1"
-              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
-            >
-              社区 Builder
-            </span>
-            。
-            <br className="hidden sm:inline" />
-            从
-            <span
-              className="font-display-zh text-[1.12em] inline-block mx-0.5"
-              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
-            >
-              设计
-            </span>
-            出发，关注
-            <span
-              className="font-display-zh text-[1.12em] inline-block mx-1"
-              style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
-            >
-              AI、商业与组织
-            </span>
-            ，记录我做过的事、写下的思考与正在探索的方向。
-          </p>
+          {/* Open Horizon Breathing Space (leaves the ridge, grassland & tiny running silhouettes unobstructed!) */}
+          <div className="flex-1 min-h-[80px] sm:min-h-[120px]" aria-hidden="true" />
         </div>
-
-        {/* Open Horizon Breathing Space (leaves the ridge, grassland & tiny running silhouettes unobstructed!) */}
-        <div className="relative z-10 flex-1 min-h-[180px] sm:min-h-[240px]" aria-hidden="true" />
 
         {/* Quiet Bottom Horizon Anchor Cue */}
         <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-20 sm:pb-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs font-mono-meta">
@@ -153,179 +369,6 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           >
             划过草地 · 拉灯绳切换深浅
           </span>
-        </div>
-      </section>
-
-      {/* ========================================================================
-          STUDIO ENTRY — Quick Actions & Tactile 3D Personal Objects Shelf
-          Cleanly separated below the immersive horizon so neither crowds the other.
-          ======================================================================== */}
-      <section id="anye-studio-entry" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
-        {/* Clean 4-Item Quick Entry Bar + Compact Index */}
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
-            <button
-              type="button"
-              onClick={() => onOpenCase('personal-os')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
-                <Compass className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                <span className="font-medium">Personal OS</span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenCase('xiao-ye')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
-                <OrblingMini size={16} />
-                <span className="font-medium">小叶 · Xiao Ye</span>
-              </span>
-            </button>
-
-            <a
-              href="https://form.lay28.top"
-              target="_blank"
-              rel="noreferrer"
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
-                <Layers className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                <span className="font-medium">form.LAY28.top</span>
-                <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-              </span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenCase('ai-coding-skills')}
-              className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <span className="anye-press-inner inline-flex items-center gap-2 whitespace-nowrap">
-                <Cpu className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-                <span className="font-medium">AI Coding × Skills</span>
-              </span>
-            </button>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('works')}
-              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-            >
-              {WORKS.length} 项真实实践
-            </button>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('articles')}
-              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-            >
-              {ARTICLES.length} 篇原创思考
-            </button>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('uses')}
-              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-            >
-              <Smartphone className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
-              <span>iPhone 6 → 17</span>
-            </button>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={summonPet}
-              className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-            >
-              <OrblingMini size={16} />
-              <span>光核小灵</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 6 Tactile Personal 3D Objects Shelf */}
-        <div className="anye-surface-plate rounded-[24px] p-6 sm:p-8 flex flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-meta">
-            <span className="text-[var(--text-primary)]">日常陪伴的六样物件</span>
-            <span style={{ color: 'var(--text-muted)' }}>点击查看</span>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 items-center justify-items-center">
-            {PERSONAL_STICKERS.map((item) => (
-              <PersonalSticker
-                key={item.id}
-                item={item}
-                active={selectedSticker?.id === item.id}
-                onSelect={() =>
-                  setSelectedSticker((prev) => (prev?.id === item.id ? null : item))
-                }
-              />
-            ))}
-          </div>
-
-          {selectedSticker && (
-            <div
-              className="p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--accent-primary)',
-              }}
-            >
-              <img
-                src={selectedSticker.imagePath}
-                alt={selectedSticker.name}
-                className="w-12 h-12 object-contain shrink-0"
-              />
-              <div className="flex flex-col gap-1 flex-1">
-                <div className="flex items-center gap-2 text-xs font-mono-meta">
-                  <span style={{ color: 'var(--accent-primary)' }}>{selectedSticker.badge}</span>
-                  <span className="text-[var(--text-primary)] font-sans font-medium">
-                    {selectedSticker.name} · {selectedSticker.en}
-                  </span>
-                </div>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {selectedSticker.story}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSticker(null)}
-                className="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer self-start"
-                style={{ color: 'var(--text-muted)' }}
-                aria-label="关闭物品说明"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
         </div>
       </section>
 

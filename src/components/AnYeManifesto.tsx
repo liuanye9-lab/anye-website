@@ -93,7 +93,10 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
   const active = PHILOSOPHY_COPY[tab];
 
   return (
-    <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10">
+    <section
+      id="anye-manifesto"
+      className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-10"
+    >
       {/* Section Header */}
       <div
         className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
