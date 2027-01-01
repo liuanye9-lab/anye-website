@@ -100,9 +100,8 @@ export function App() {
       const doc = document as DocumentWithVT;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // On Home, let the live 60fps WebGL2 horizon shader perform its continuous sunrise/twilight sweep.
-      // On subpages, fire a radial dawn/twilight View Transition sweep radiating from the lamp bulb!
-      if (!reduced && activePage !== 'home' && typeof doc.startViewTransition === 'function') {
+      // Fire a radial dawn/twilight View Transition sweep radiating from the hanging lamp bulb across ALL pages!
+      if (!reduced && typeof doc.startViewTransition === 'function') {
         const root = document.documentElement;
         if (origin) {
           root.style.setProperty('--vt-x', `${origin.x}px`);

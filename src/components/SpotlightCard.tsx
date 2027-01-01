@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 interface Props {
   children: React.ReactNode;
@@ -7,29 +7,12 @@ interface Props {
 }
 
 /**
- * Apple Studio × M3 Expressive Tactile Spotlight Surface.
- * - Tracks pointer coordinates smoothly on hover ONLY (zero idle rAF, zero layout shift).
- * - Renders a restrained sage-ivory optical sheen across the surface like brushed glass.
+ * Quiet unified tonal surface container.
+ * Uses pure M3 tonal surface elevation and hairline borders with zero flashy flashlight hover glare.
  */
 export const SpotlightCard: React.FC<Props> = ({ children, className = '', style }) => {
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    ref.current.style.setProperty('--spot-x', `${x}px`);
-    ref.current.style.setProperty('--spot-y', `${y}px`);
-  };
-
   return (
-    <div
-      ref={ref}
-      onPointerMove={onPointerMove}
-      className={`anye-spotlight ${className}`}
-      style={style}
-    >
+    <div className={className} style={style}>
       {children}
     </div>
   );

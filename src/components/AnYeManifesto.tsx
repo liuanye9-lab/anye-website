@@ -5,6 +5,7 @@ import { OrblingMini } from './OrblingElements';
 import { SegmentedControl } from './SegmentedControl';
 
 interface Props {
+  theme: 'dark' | 'light';
   onNavigate: (page: PageId, detailId?: string) => void;
 }
 
@@ -88,9 +89,10 @@ const POSITIONING_AXIS: {
   },
 ];
 
-export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
+export const AnYeManifesto: React.FC<Props> = ({ theme, onNavigate }) => {
   const [tab, setTab] = useState<PhilosophyTab>('ye');
   const active = PHILOSOPHY_COPY[tab];
+  const isDark = theme === 'dark';
 
   return (
     <section
@@ -175,6 +177,42 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </div>
       </div>
+
+      {/* Framed Panoramic Horizon Strip (Directly from Anye's Brand Visual Board — quiet, zero clash!) */}
+      <figure
+        className="relative overflow-hidden rounded-[20px] border h-36 sm:h-48"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <img
+          src="/images/wilderness-twilight.jpg"
+          alt="暮色旷野地平线"
+          draggable={false}
+          className={`absolute inset-0 w-full h-full object-cover object-[56%_58%] transition-opacity duration-500 ${
+            isDark ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <img
+          src="/images/wilderness-morning.jpg"
+          alt="晨光旷野地平线"
+          draggable={false}
+          className={`absolute inset-0 w-full h-full object-cover object-[56%_58%] transition-opacity duration-500 ${
+            isDark ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: isDark
+              ? 'linear-gradient(180deg, rgba(16,18,16,0.08) 0%, rgba(16,18,16,0.52) 100%)'
+              : 'linear-gradient(180deg, rgba(246,244,239,0.06) 0%, rgba(22,24,22,0.42) 100%)',
+          }}
+        />
+        <figcaption className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono-meta text-[#F4F3EE]">
+          <span>心有所安，志在旷野</span>
+          <span>{isDark ? 'TWILIGHT · 暮夜' : 'MORNING · 晨光'}</span>
+        </figcaption>
+      </figure>
 
       {/* 4-Step Positioning Axis */}
       <div className="flex flex-col gap-4">

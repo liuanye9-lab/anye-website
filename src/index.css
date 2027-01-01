@@ -68,21 +68,15 @@
   }
 }
 
-/* Gallery Overhead Soft Luminance + Pure Micro-Grain */
+/* Pure Gallery Studio Canvas — Quiet Micro-Grain (Zero distracting top spotlight blobs) */
 [data-theme="dark"] .anye-canvas-texture {
-  background-image:
-    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(181, 212, 163, 0.055), transparent 68%),
-    radial-gradient(rgba(244, 243, 238, 0.024) 1px, transparent 0);
-  background-size: 100% 680px, 32px 32px;
-  background-repeat: no-repeat, repeat;
+  background-image: radial-gradient(rgba(244, 243, 238, 0.028) 1px, transparent 0);
+  background-size: 32px 32px;
 }
 
 [data-theme="light"] .anye-canvas-texture {
-  background-image:
-    radial-gradient(ellipse 75% 36% at 50% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
-    radial-gradient(rgba(22, 24, 22, 0.018) 1px, transparent 0);
-  background-size: 100% 640px, 32px 32px;
-  background-repeat: no-repeat, repeat;
+  background-image: radial-gradient(rgba(22, 24, 22, 0.028) 1px, transparent 0);
+  background-size: 32px 32px;
 }
 
 /* Scheme 2 Typography Roles: KingHwaOldSong + Source Serif 4 (Editorial) × PingFang / MiSans VF (Body) */

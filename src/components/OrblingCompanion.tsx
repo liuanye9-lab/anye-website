@@ -425,17 +425,17 @@ export const OrblingCompanion: React.FC<Props> = ({
               mood === 'dragging' ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
-            {/* Soft Ambient Glow Aura */}
+            {/* Quiet Grounded Ambient Glow (Restrained, zero neon halo) */}
             <span
               aria-hidden="true"
-              className="absolute inset-2 rounded-full blur-xl transition-opacity duration-300"
+              className="absolute inset-3 rounded-full blur-lg transition-opacity duration-300"
               style={{
                 backgroundColor:
                   mood === 'happy'
-                    ? 'rgba(177, 207, 159, 0.42)'
+                    ? 'rgba(177, 207, 159, 0.24)'
                     : theme === 'dark'
-                      ? 'rgba(177, 207, 159, 0.22)'
-                      : 'rgba(59, 78, 51, 0.14)',
+                      ? 'rgba(177, 207, 159, 0.10)'
+                      : 'rgba(59, 78, 51, 0.08)',
               }}
             />
             <div className="relative w-full h-full">

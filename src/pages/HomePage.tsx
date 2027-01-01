@@ -14,7 +14,7 @@ import { WorkMotif } from '../components/WorkMotif';
 import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
-import { WildernessLivingCanvas } from '../components/WildernessLivingCanvas';
+import { AnchorFieldBackdrop } from '../components/AnchorFieldBackdrop';
 import { SpotlightCard } from '../components/SpotlightCard';
 
 interface Props {
@@ -48,32 +48,23 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
   return (
     <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
       {/* ========================================================================
-          00 IMMERSIVE FULL-VIEWPORT LIVING HERO —「心有所安，志在旷野」
-          Real-time WebGL2 living prairie: 2,200 instanced windblown grass blades,
-          2.5D depth parallax, drifting highland mist, cursor grass wake &
-          chromatic dusk (安) <-> dawn (野) light sweep.
+          00 UNIFIED PURE STUDIO HERO —「心有所安，志在旷野」
+          Pure Deep Ink / Warm Paper canvas + Brand Visual Board Anchor-to-Field
+          flowing curves + 3+3 physical personal objects + inline project pills.
           ======================================================================== */}
-      <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
-        {/* Real-time WebGL2 Living Prairie World Layer */}
-        <WildernessLivingCanvas theme={theme} />
-
-        {/* Subtle Bottom Edge Seam Dissolve (keeps foreground grass vibrant while ensuring bottom UI APCA >= 75) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
-          style={{
-            background: isDark
-              ? 'linear-gradient(180deg, rgba(16,18,16,0) 0%, rgba(16,18,16,0.72) 64%, var(--bg-canvas) 100%)'
-              : 'linear-gradient(180deg, rgba(246,244,239,0) 0%, rgba(246,244,239,0.74) 64%, var(--bg-canvas) 100%)',
-          }}
-        />
+      <section
+        className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden border-b"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        {/* Signature Brand Anchor-to-Field Vector Backdrop (Zero-Idle, from Design.md) */}
+        <AnchorFieldBackdrop theme={theme} />
 
         {/* Integrated Hero Stage: Flanking 3+3 Floating Personal Objects + Center Editorial & Inline Project Pills */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 flex-1 flex flex-col justify-between gap-6">
-          <div className="w-full flex items-start justify-between gap-4 lg:gap-8">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-6 flex-1 flex flex-col justify-center gap-6">
+          <div className="w-full flex items-center justify-between gap-4 lg:gap-8">
             {/* Left Floating 3D Personal Stickers (Piano, Sketchboard, Sneaker) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-6"
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0"
               aria-label="左侧随身物件"
             >
               {leftStickers.map((item, idx) => (
@@ -93,43 +84,40 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </div>
 
             {/* Center Editorial Core (Signature + Motto + Bio with Inline Project Pills + Quick Index) */}
-            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-5 animate-settle pt-2 sm:pt-4">
+            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-6 animate-settle">
               <AnyeSignature
                 height={62}
-                className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
+                className="text-[var(--text-primary)]"
               />
 
               <div className="flex flex-col items-center gap-2">
-                <h1
-                  className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
-                  style={{ color: isDark ? '#F6F5F0' : '#161816' }}
-                >
+                <h1 className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight text-[var(--text-primary)]">
                   心有所安，志在旷野。
                 </h1>
                 <p
                   className="font-display-en italic text-lg sm:text-xl tracking-wide"
-                  style={{ color: isDark ? '#DCE5D7' : '#354032' }}
+                  style={{ color: 'var(--text-muted)' }}
                 >
                   Live with agency. Create with freedom.
                 </p>
               </div>
 
-              <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-5">
                 <p
-                  className="max-w-3xl text-base sm:text-lg leading-[1.8]"
-                  style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
+                  className="max-w-3xl text-base sm:text-lg leading-[1.85]"
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   你好，我是
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: 'var(--accent-primary)' }}
                   >
                     安野 Anye
                   </span>
                   （Lay），也是
                   <span
                     className="font-display-zh text-[1.12em] inline-block ml-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: 'var(--accent-primary)' }}
                   >
                     社区 Builder
                   </span>
@@ -138,28 +126,28 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   从
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: 'var(--accent-primary)' }}
                   >
                     设计
                   </span>
                   出发，关注
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: 'var(--accent-primary)' }}
                   >
                     AI、商业与组织
                   </span>
                   ，记录我做过的事、写下的思考与正在探索的方向：
                 </p>
 
-                {/* Inline Tactile Project Pills Woven Directly into the Hero */}
+                {/* Inline Tonal Project Pills (Clean, Light, Unified with Brand Palette) */}
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm">
                   <button
                     type="button"
                     onClick={() => onOpenCase('personal-os')}
-                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
                     style={{
-                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-strong)',
                       color: 'var(--text-primary)',
                     }}
@@ -173,9 +161,9 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <button
                     type="button"
                     onClick={() => onOpenCase('xiao-ye')}
-                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
                     style={{
-                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-strong)',
                       color: 'var(--text-primary)',
                     }}
@@ -190,9 +178,9 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                     href="https://form.lay28.top"
                     target="_blank"
                     rel="noreferrer"
-                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer inline-flex items-center"
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer inline-flex items-center"
                     style={{
-                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-strong)',
                       color: 'var(--text-primary)',
                     }}
@@ -207,9 +195,9 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <button
                     type="button"
                     onClick={() => onOpenCase('ai-coding-skills')}
-                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border backdrop-blur-md cursor-pointer"
+                    className="anye-card anye-press min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border cursor-pointer"
                     style={{
-                      backgroundColor: isDark ? 'rgba(24, 28, 24, 0.86)' : 'rgba(255, 255, 252, 0.88)',
+                      backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-strong)',
                       color: 'var(--text-primary)',
                     }}
@@ -221,10 +209,10 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   </button>
                 </div>
 
-                {/* Compact Quick-Jump Stats Bar */}
+                {/* Compact Quick-Jump Index Bar */}
                 <div
                   className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
-                  style={{ color: isDark ? '#CBD3C8' : '#2C332B' }}
+                  style={{ color: 'var(--text-muted)' }}
                 >
                   <button
                     type="button"
@@ -280,13 +268,14 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                 ))}
               </div>
 
-              {/* Floating Story Card when any Sticker is Clicked */}
+              {/* Clean Story Card when any Personal Object is Clicked */}
               {selectedSticker && (
                 <div
-                  className="w-full max-w-lg p-4 rounded-2xl border backdrop-blur-md text-left flex items-center justify-between gap-4 animate-settle shadow-lg"
+                  className="w-full max-w-lg p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
                   style={{
-                    backgroundColor: isDark ? 'rgba(24, 28, 24, 0.92)' : 'rgba(255, 255, 252, 0.94)',
+                    backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--accent-primary)',
+                    boxShadow: 'var(--shadow-surface)',
                   }}
                 >
                   <img
@@ -320,7 +309,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
             {/* Right Floating 3D Personal Stickers (Road Bike, DJI Mic, MacBook — clear of top-right pull-cord lamp) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-10"
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-8"
               aria-label="右侧随身物件"
             >
               {rightStickers.map((item, idx) => (
@@ -339,9 +328,6 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               ))}
             </div>
           </div>
-
-          {/* Open Horizon Breathing Space (leaves the ridge, grassland & tiny running silhouettes unobstructed!) */}
-          <div className="flex-1 min-h-[80px] sm:min-h-[120px]" aria-hidden="true" />
         </div>
 
         {/* Quiet Bottom Horizon Anchor Cue */}
@@ -350,7 +336,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="hidden sm:inline justify-self-start"
             style={{ color: 'var(--text-muted)' }}
           >
-            {isDark ? '暮夜 · 安' : '晨光 · 野'}
+            {isDark ? '深墨 · ANCHOR' : '暖纸 · WILDERNESS'}
           </span>
 
           <button
@@ -367,13 +353,13 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             className="hidden sm:inline justify-self-end"
             style={{ color: 'var(--text-muted)' }}
           >
-            划过草地 · 拉灯绳切换深浅
+            点击物件看故事 · 拉灯绳切深浅
           </span>
         </div>
       </section>
 
-      {/* 00 何为安野 · 双态世界观与以终为始路径 */}
-      <AnYeManifesto onNavigate={onNavigate} />
+      {/* 00 关于「安野」· 品牌文化与策展草原画幅 */}
+      <AnYeManifesto theme={theme} onNavigate={onNavigate} />
 
       {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
