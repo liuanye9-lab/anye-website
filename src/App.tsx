@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { flushSync } from 'react-dom';
 import { NAV_ITEMS, PageId, WORKS } from './content/siteData';
 import { Navigation } from './components/Navigation';
 import { PullCordLamp } from './components/PullCordLamp';
-import { OrblingCompanion } from './components/OrblingCompanion';
+import { WildernessLivingCanvas } from './components/WildernessLivingCanvas';
 import { ReadingProgressOrb } from './components/OrblingElements';
 import { WorkCaseSheet } from './components/WorkCaseSheet';
 import { CommandPalette } from './components/CommandPalette';
@@ -14,10 +13,6 @@ import { ArticlesPage } from './pages/ArticlesPage';
 import { NotesPage } from './pages/NotesPage';
 import { UsesPage } from './pages/UsesPage';
 import { AboutPage, FriendsPage } from './pages/FriendsAndAboutPages';
-
-type DocumentWithVT = Document & {
-  startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-};
 
 const VALID_PAGES = new Set<PageId>(NAV_ITEMS.map((n) => n.id));
 
@@ -95,39 +90,16 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const applyTheme = useCallback(
-    (next: 'dark' | 'light', origin?: { x: number; y: number }) => {
-      const doc = document as DocumentWithVT;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const applyTheme = useCallback((next: 'dark' | 'light') => {
+    // Let the persistent root WebGL2 prairie world perform its continuous 60fps
+    // chromatic dusk <-> sunrise light sweep smoothly across every page!
+    document.documentElement.setAttribute('data-theme', next);
+    setTheme(next);
+  }, []);
 
-      // Fire a radial dawn/twilight View Transition sweep radiating from the hanging lamp bulb across ALL pages!
-      if (!reduced && typeof doc.startViewTransition === 'function') {
-        const root = document.documentElement;
-        if (origin) {
-          root.style.setProperty('--vt-x', `${origin.x}px`);
-          root.style.setProperty('--vt-y', `${origin.y}px`);
-        }
-        root.classList.add('vt-lamp-sweep');
-        const vt = doc.startViewTransition(() => {
-          flushSync(() => {
-            root.setAttribute('data-theme', next);
-            setTheme(next);
-          });
-        });
-        vt.finished.finally(() => {
-          root.classList.remove('vt-lamp-sweep');
-        });
-        return;
-      }
-
-      setTheme(next);
-    },
-    [activePage]
-  );
-
-  const handleToggleTheme = (origin?: { x: number; y: number }) => {
+  const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next, origin);
+    applyTheme(next);
     try {
       localStorage.setItem('anye-theme', next);
     } catch {
@@ -160,35 +132,23 @@ export function App() {
   };
 
   const handleNavigate = (page: PageId, nextDetail?: string) => {
-    const performUpdate = () => {
-      if (page === 'works' && nextDetail && WORKS.some((w) => w.id === nextDetail)) {
-        setActivePage('works');
-        setDetailId(nextDetail);
-        setActiveCaseId(nextDetail);
-        setDrawerOpen(false);
-        syncHash('works', nextDetail);
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-        return;
-      }
-
-      setActivePage(page);
+    if (page === 'works' && nextDetail && WORKS.some((w) => w.id === nextDetail)) {
+      setActivePage('works');
       setDetailId(nextDetail);
-      setActiveCaseId(null);
+      setActiveCaseId(nextDetail);
       setDrawerOpen(false);
-      syncHash(page, nextDetail);
+      syncHash('works', nextDetail);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    };
-
-    const doc = document as DocumentWithVT;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced && page !== activePage && typeof doc.startViewTransition === 'function') {
-      doc.startViewTransition(() => {
-        flushSync(performUpdate);
-      });
       return;
     }
 
-    performUpdate();
+    // Keep the persistent WebGL2 prairie panning at unbroken 60fps across page transitions
+    setActivePage(page);
+    setDetailId(nextDetail);
+    setActiveCaseId(null);
+    setDrawerOpen(false);
+    syncHash(page, nextDetail);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleOpenCase = useCallback((workId: string) => {
@@ -210,7 +170,10 @@ export function App() {
   const activeCaseWork = activeCaseId ? WORKS.find((w) => w.id === activeCaseId) ?? null : null;
 
   return (
-    <div className="min-h-screen flex flex-col anye-canvas-texture relative">
+    <div className="min-h-screen flex flex-col relative">
+      {/* Persistent Continuous Running Prairie World Layer (lives unbroken behind all sections & pages) */}
+      <WildernessLivingCanvas theme={theme} activePage={activePage} />
+
       {/* Designer 12-Column Grid Easter Egg ('G' key) */}
       {showGrid && (
         <div
@@ -282,6 +245,7 @@ export function App() {
       </main>
 
       <Footer
+        activePage={activePage}
         showGrid={showGrid}
         onToggleGrid={() => setShowGrid((prev) => !prev)}
         onNavigate={(p) => handleNavigate(p)}
@@ -294,21 +258,13 @@ export function App() {
         onSelectWork={handleOpenCase}
       />
 
-      {/* Global ⌘K Orbling Command Palette & 15-Second Anye Guide */}
+      {/* Global ⌘K Command Palette & Quick Anye Guide */}
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         onNavigate={handleNavigate}
         onOpenCase={handleOpenCase}
         onToggleTheme={() => handleToggleTheme()}
-      />
-
-      {/* Interactive IP Desktop Pet: 光核小灵 · Orbling */}
-      <OrblingCompanion
-        theme={theme}
-        activePage={activePage}
-        onToggleTheme={() => handleToggleTheme()}
-        onNavigate={(p, id) => handleNavigate(p, id)}
       />
 
       {/* Subtle Toast Notification */}

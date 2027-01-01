@@ -121,23 +121,36 @@
   }
 }
 
-/* M3 Tonal Surface Containers + Apple Top Specular Rim */
+/* Unified Frosted Architectural Glass Surfaces over the Persistent Living Prairie */
 .anye-surface-plate {
   background-color: var(--bg-surface);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow-surface);
 }
 .anye-surface-low {
   background-color: var(--surface-low);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   box-shadow: inset 0 1px 0 var(--rim-highlight);
 }
 .anye-surface-elevated {
   background-color: var(--bg-elevated);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow: inset 0 1px 0 var(--rim-highlight);
+}
+.anye-glass-pill {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
 /* Stationary Hit-Box Interactive Card (BC-17 compliant + M3 State Layer Elevation) */
 .anye-card {
   position: relative;
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
   transition:
     border-color 220ms var(--ease-emphasized),
     background-color 220ms var(--ease-emphasized),
@@ -154,7 +167,7 @@
     0 18px 40px -16px rgba(0, 0, 0, 0.66);
 }
 [data-theme="light"] .anye-card:hover {
-  background-color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.95);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     0 14px 34px -14px rgba(22, 24, 22, 0.13);

@@ -36,13 +36,13 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
     const nextArt = currentIdx < ARTICLES.length - 1 ? ARTICLES[currentIdx + 1] : null;
 
     return (
-      <article className="max-w-2xl mx-auto px-4 sm:px-8 py-12 sm:py-16 flex flex-col gap-10 animate-settle">
+      <article className="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 flex flex-col gap-8 animate-settle">
         {/* Quiet Reader Controls Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setActiveId(null)}
-            className="anye-state-layer min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border inline-flex items-center gap-2 text-xs font-mono-meta cursor-pointer"
+            className="anye-glass-pill anye-state-layer min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border inline-flex items-center gap-2 text-xs font-mono-meta cursor-pointer"
             style={{
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-secondary)',
@@ -64,6 +64,10 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
           />
         </div>
 
+        <div
+          className="anye-surface-plate p-6 sm:p-10 rounded-[24px] border flex flex-col gap-8"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
         <header className="flex flex-col gap-4 pb-8 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
             <span style={{ color: 'var(--accent-primary)' }}>{activeArticle.category}</span>
@@ -93,6 +97,7 @@ export const ArticlesPage: React.FC<Props> = ({ theme, initialArticleId }) => {
               {para}
             </p>
           ))}
+        </div>
         </div>
 
         {/* Personal Essay Sign-off */}

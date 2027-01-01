@@ -17,15 +17,15 @@
   --anye-wild-dark: #B5D4A3;
   --anye-stone: #C4CBC0;
 
-  /* M3 5-Step Tonal Surface Container Ramp (Higher Elevation = Subtle Luminous Lift) */
-  --surface-lowest: #0C0E0C;
+  /* M3 5-Step Translucent Frosted Obsidian Surface Ramp (lets the living prairie breathe softly behind cards) */
+  --surface-lowest: rgba(12, 14, 12, 0.72);
   --bg-canvas: #101210;
-  --surface-low: #151815;
-  --bg-surface: #1A1E1A;
-  --bg-elevated: #222721;
-  --surface-highest: #2A3029;
-  --bg-accent-subtle: #1E281C;
-  --surface-glass: rgba(16, 18, 16, 0.78);
+  --surface-low: rgba(16, 19, 16, 0.74);
+  --bg-surface: rgba(19, 23, 19, 0.80);
+  --bg-elevated: rgba(27, 32, 26, 0.86);
+  --surface-highest: rgba(36, 42, 35, 0.90);
+  --bg-accent-subtle: rgba(30, 42, 28, 0.86);
+  --surface-glass: rgba(15, 18, 15, 0.74);
   --surface-scrim: rgba(8, 10, 8, 0.72);
 
   /* M3 State Layer Tints (Hover / Focus / Pressed) */
@@ -78,15 +78,15 @@
 }
 
 [data-theme="light"] {
-  /* M3 5-Step Warm Alabaster Gallery Surface Ramp */
-  --surface-lowest: #FFFFFF;
+  /* M3 5-Step Translucent Warm Alabaster Glass Ramp (lets the golden morning prairie glow softly behind cards) */
+  --surface-lowest: rgba(255, 255, 255, 0.84);
   --bg-canvas: #F6F4EF;
-  --surface-low: #FBF9F5;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #F2EFE8;
-  --surface-highest: #E9E5DC;
-  --bg-accent-subtle: #E5EEE1;
-  --surface-glass: rgba(246, 244, 239, 0.80);
+  --surface-low: rgba(251, 249, 245, 0.80);
+  --bg-surface: rgba(253, 251, 247, 0.86);
+  --bg-elevated: rgba(244, 240, 232, 0.90);
+  --surface-highest: rgba(235, 230, 220, 0.92);
+  --bg-accent-subtle: rgba(226, 236, 222, 0.90);
+  --surface-glass: rgba(246, 244, 239, 0.78);
   --surface-scrim: rgba(22, 24, 22, 0.44);
 
   /* M3 State Layer Tints */

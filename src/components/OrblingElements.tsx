@@ -1,42 +1,68 @@
 import React, { useEffect, useState } from 'react';
 
-/* 1. Miniature Orbling UI Emblem — Zero-Idle (no infinite idle pulse loop!) */
+/**
+ * 1. Minimal Architectural Anchor-Orbit Mark (Replaces the clunky corner ball mascot).
+ *    Crisp vector geometry directly from Design.md §5.4: inner anchor core + delicate tilted orbit.
+ */
 export const OrblingMini: React.FC<{
   size?: number;
   className?: string;
   pulse?: boolean;
-}> = ({ size = 20, className = '' }) => (
-  <span
-    className={`relative inline-flex items-center justify-center align-middle shrink-0 ${className}`}
-    style={{ width: size, height: size }}
+}> = ({ size = 18, className = '' }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
     aria-hidden="true"
+    className={`inline-block align-middle shrink-0 ${className}`}
   >
-    <img
-      src="/images/mascot/xiao-ye-orbling.png"
-      alt=""
-      className="w-full h-full object-contain block"
-      draggable={false}
+    <ellipse
+      cx="12"
+      cy="12"
+      rx="10"
+      ry="4.2"
+      transform="rotate(-22 12 12)"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      style={{ color: 'var(--accent-primary)', opacity: 0.72 }}
     />
-  </span>
+    <circle
+      cx="12"
+      cy="12"
+      r="4.2"
+      style={{ fill: 'var(--accent-primary)' }}
+    />
+  </svg>
 );
 
-/* 2. Anye Signature Section Divider — clean hairline + centered mini Orbling crest */
+/**
+ * 2. Continuous Prairie Horizon Section Connector
+ *    Visually links consecutive acts on the page so scrolling feels like one unbroken run.
+ */
 export const OrblingDivider: React.FC<{ label?: string }> = ({ label }) => (
-  <div className="flex items-center gap-4 py-2" aria-hidden="true">
-    <span className="flex-1 h-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
-    <div className="inline-flex items-center gap-2">
-      <OrblingMini size={20} />
+  <div className="flex flex-col items-center gap-3 py-2" aria-hidden="true">
+    <span
+      className="w-px h-10"
+      style={{
+        background:
+          'linear-gradient(180deg, transparent 0%, var(--border-strong) 55%, var(--accent-primary) 100%)',
+      }}
+    />
+    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border anye-glass-pill" style={{ borderColor: 'var(--border-subtle)' }}>
+      <OrblingMini size={14} />
       {label && (
-        <span className="font-mono-meta text-xs tracking-[0.16em] uppercase" style={{ color: 'var(--text-muted)' }}>
+        <span className="font-mono-meta text-xs tracking-[0.14em] uppercase" style={{ color: 'var(--text-muted)' }}>
           {label}
         </span>
       )}
     </div>
-    <span className="flex-1 h-px" style={{ backgroundColor: 'var(--border-subtle)' }} />
   </div>
 );
 
-/* 3. Top Reading Progress Hairline — Pure GPU Compositor scaleX() (Zero layout recalc) */
+/**
+ * 3. Top Continuous Journey Progress Hairline — Pure GPU Compositor scaleX()
+ */
 export const ReadingProgressOrb: React.FC = () => {
   const [progress, setProgress] = useState(0);
 
@@ -78,7 +104,7 @@ export const ReadingProgressOrb: React.FC = () => {
   );
 };
 
-/* 4. Non-Flashing Scroll Wrapper (BC-16 compliant) */
+/** 4. Non-Flashing Scroll Wrapper (BC-16 compliant) */
 export const ScrollReveal: React.FC<{
   children: React.ReactNode;
   delayMs?: number;

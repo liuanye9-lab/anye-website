@@ -12,6 +12,7 @@ import { PERSONAL_STICKERS } from '../content/personalItems';
 import { AnyeSignature } from '../components/BrandMarks';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { WildernessPageHeader } from '../components/WildernessPageHeader';
+import { JourneyTimeline } from '../components/JourneyTimeline';
 import { SpotlightCard } from '../components/SpotlightCard';
 
 interface FriendsProps {
@@ -444,7 +445,6 @@ interface AboutProps {
 }
 
 export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) => {
-  const [activeMilestone, setActiveMilestone] = useState<number>(ABOUT_DATA.journey.length - 1);
   const [copiedWx, setCopiedWx] = useState(false);
 
   const handleCopyWx = async () => {
@@ -472,8 +472,11 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
       />
 
       <div className="max-w-4xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-12 flex flex-col gap-16">
-        {/* Intro Narrative */}
-        <section className="flex flex-col gap-4 max-w-3xl text-base leading-[1.95] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
+        {/* Intro Narrative inside Frosted Editorial Plate */}
+        <section
+          className="anye-surface-plate p-6 sm:p-8 rounded-[24px] border flex flex-col gap-4 text-base leading-[1.95] text-pretty-zh"
+          style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+        >
           {ABOUT_DATA.intro.map((p, idx) => (
             <p key={idx} className={idx === 0 ? 'text-[var(--text-primary)] font-medium text-lg' : ''}>
               {p}
@@ -519,45 +522,10 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
           </p>
         </section>
 
-        {/* Interactive Growth Journey Timeline */}
-        <section className="flex flex-col gap-6">
-          <div
-            className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">这几年的经历</h2>
-            <span style={{ color: 'var(--text-muted)' }}>TIMELINE</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {ABOUT_DATA.journey.map((step, i) => {
-              const active = activeMilestone === i;
-              return (
-                <button
-                  key={step.year}
-                  type="button"
-                  onClick={() => setActiveMilestone(i)}
-                  aria-pressed={active}
-                  className="anye-card anye-press p-5 rounded-[20px] border text-left cursor-pointer"
-                  style={{
-                    backgroundColor: active ? 'var(--bg-elevated)' : 'var(--bg-surface)',
-                    borderColor: active ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                  }}
-                >
-                  <span className="anye-press-inner flex flex-col gap-2">
-                    <span className="flex items-center justify-between text-xs font-mono-meta">
-                      <span style={{ color: 'var(--accent-primary)' }}>{step.year}</span>
-                      <span style={{ color: 'var(--text-muted)' }}>0{i + 1}</span>
-                    </span>
-                    <span className="text-sm leading-[1.8] text-pretty-zh" style={{ color: active ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
-                      {step.text}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+        {/* Interactive Life & Creation Timeline (with Ice & Snow World, Dedao/Force, AFFT Book) */}
+        <div className="-mx-4 sm:-mx-8">
+          <JourneyTimeline onNavigate={onNavigate} />
+        </div>
 
         {/* Asymmetric 5-Pillar Beliefs Bento (2 + 3 Magazine Rhythm) */}
         <section className="flex flex-col gap-6">
@@ -593,7 +561,10 @@ export const AboutPage: React.FC<AboutProps> = ({ theme, onNavigate, onToast }) 
         </section>
 
         {/* Beyond Work + Visual Objects Bridge */}
-        <section className="flex flex-col gap-6">
+        <section
+          className="anye-surface-plate p-6 sm:p-8 rounded-[24px] border flex flex-col gap-6"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <h2 className="font-display-zh text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">工作之外</h2>
           <div className="flex flex-col gap-3 text-sm sm:text-base leading-[1.9] text-pretty-zh" style={{ color: 'var(--text-secondary)' }}>
             {ABOUT_DATA.beyondWork.map((p, idx) => (

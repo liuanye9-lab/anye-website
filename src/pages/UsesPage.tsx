@@ -296,7 +296,10 @@ export const UsesPage: React.FC<Props> = ({ theme }) => {
             <span style={{ color: 'var(--text-muted)' }}>0{WORK_PRINCIPLES.length} PRINCIPLES</span>
           </div>
 
-          <div className="divide-y border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div
+            className="anye-surface-plate px-6 sm:px-8 py-2 rounded-[24px] border divide-y"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
             {WORK_PRINCIPLES.map((p, idx) => (
               <div
                 key={p.name}

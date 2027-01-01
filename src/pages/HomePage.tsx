@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Cpu, Layers, Smartphone, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Cpu, History, Layers, Smartphone, X } from 'lucide-react';
 import {
   ARTICLES,
   DOING_NOW,
@@ -14,7 +14,7 @@ import { WorkMotif } from '../components/WorkMotif';
 import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
-import { AnchorFieldBackdrop } from '../components/AnchorFieldBackdrop';
+import { JourneyTimeline } from '../components/JourneyTimeline';
 import { SpotlightCard } from '../components/SpotlightCard';
 
 interface Props {
@@ -41,30 +41,26 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const summonPet = () => {
-    window.dispatchEvent(new CustomEvent('orbling:summon'));
+  const scrollToTimeline = () => {
+    const el = document.getElementById('anye-timeline');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 pb-24 sm:pb-16">
+    <div className="flex flex-col gap-12 sm:gap-16 pb-20 sm:pb-16">
       {/* ========================================================================
-          00 UNIFIED PURE STUDIO HERO —「心有所安，志在旷野」
-          Pure Deep Ink / Warm Paper canvas + Brand Visual Board Anchor-to-Field
-          flowing curves + 3+3 physical personal objects + inline project pills.
+          00 OPEN LIVING PRAIRIE HERO —「心有所安，志在旷野」
+          Backed seamlessly by the root persistent WebGL2 Prairie World (App.tsx).
+          As you scroll down, the prairie glides continuously beneath frosted cards
+          instead of ever cutting to a flat void.
           ======================================================================== */}
-      <section
-        className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden border-b"
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        {/* Signature Brand Anchor-to-Field Vector Backdrop (Zero-Idle, from Design.md) */}
-        <AnchorFieldBackdrop theme={theme} />
-
+      <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
         {/* Integrated Hero Stage: Flanking 3+3 Floating Personal Objects + Center Editorial & Inline Project Pills */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-6 flex-1 flex flex-col justify-center gap-6">
-          <div className="w-full flex items-center justify-between gap-4 lg:gap-8">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 flex-1 flex flex-col justify-between gap-6">
+          <div className="w-full flex items-start justify-between gap-4 lg:gap-8">
             {/* Left Floating 3D Personal Stickers (Piano, Sketchboard, Sneaker) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0"
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-4"
               aria-label="左侧随身物件"
             >
               {leftStickers.map((item, idx) => (
@@ -84,40 +80,43 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </div>
 
             {/* Center Editorial Core (Signature + Motto + Bio with Inline Project Pills + Quick Index) */}
-            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-6 animate-settle">
+            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-5 animate-settle pt-2 sm:pt-4">
               <AnyeSignature
                 height={62}
-                className="text-[var(--text-primary)]"
+                className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
               />
 
               <div className="flex flex-col items-center gap-2">
-                <h1 className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight text-[var(--text-primary)]">
+                <h1
+                  className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
+                  style={{ color: isDark ? '#F6F5F0' : '#161816' }}
+                >
                   心有所安，志在旷野。
                 </h1>
                 <p
                   className="font-display-en italic text-lg sm:text-xl tracking-wide"
-                  style={{ color: 'var(--text-muted)' }}
+                  style={{ color: isDark ? '#DCE5D7' : '#354032' }}
                 >
                   Live with agency. Create with freedom.
                 </p>
               </div>
 
-              <div className="flex flex-col items-center gap-5">
+              <div className="flex flex-col items-center gap-4">
                 <p
-                  className="max-w-3xl text-base sm:text-lg leading-[1.85]"
-                  style={{ color: 'var(--text-secondary)' }}
+                  className="max-w-3xl text-base sm:text-lg leading-[1.8]"
+                  style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
                 >
                   你好，我是
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: 'var(--accent-primary)' }}
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
                   >
                     安野 Anye
                   </span>
                   （Lay），也是
                   <span
                     className="font-display-zh text-[1.12em] inline-block ml-1"
-                    style={{ color: 'var(--accent-primary)' }}
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
                   >
                     社区 Builder
                   </span>
@@ -126,21 +125,21 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   从
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: 'var(--accent-primary)' }}
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
                   >
                     设计
                   </span>
                   出发，关注
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: 'var(--accent-primary)' }}
+                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
                   >
                     AI、商业与组织
                   </span>
                   ，记录我做过的事、写下的思考与正在探索的方向：
                 </p>
 
-                {/* Inline Tonal Project Pills (Clean, Light, Unified with Brand Palette) */}
+                {/* Inline Frosted Glass Project Pills Woven Directly into the Living Prairie Hero */}
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm">
                   <button
                     type="button"
@@ -211,13 +210,25 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
                 {/* Compact Quick-Jump Index Bar */}
                 <div
-                  className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
-                  style={{ color: 'var(--text-muted)' }}
+                  className="anye-glass-pill px-4 py-1 rounded-full border flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-secondary)',
+                  }}
                 >
                   <button
                     type="button"
+                    onClick={scrollToTimeline}
+                    className="min-h-[44px] sm:min-h-[32px] px-2 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    <History className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+                    <span>人生时间轴</span>
+                  </button>
+                  <span className="hidden sm:inline" aria-hidden="true">·</span>
+                  <button
+                    type="button"
                     onClick={() => onNavigate('works')}
-                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[32px] px-2 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
                   >
                     {WORKS.length} 项真实实践
                   </button>
@@ -225,7 +236,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <button
                     type="button"
                     onClick={() => onNavigate('articles')}
-                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[32px] px-2 py-1 rounded-full hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
                   >
                     {ARTICLES.length} 篇原创思考
                   </button>
@@ -233,26 +244,17 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   <button
                     type="button"
                     onClick={() => onNavigate('uses')}
-                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[32px] px-2 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
                   >
                     <Smartphone className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
                     <span>iPhone 6 → 17</span>
-                  </button>
-                  <span className="hidden sm:inline" aria-hidden="true">·</span>
-                  <button
-                    type="button"
-                    onClick={summonPet}
-                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-full inline-flex items-center gap-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
-                  >
-                    <OrblingMini size={16} />
-                    <span>光核小灵</span>
                   </button>
                 </div>
               </div>
 
               {/* Mobile / Tablet Inline 6-Object Floating Strip (shown below < lg) */}
               <div
-                className="lg:hidden w-full max-w-md pt-2 pb-8 grid grid-cols-3 sm:grid-cols-6 gap-2 items-center justify-items-center"
+                className="lg:hidden w-full max-w-md pt-2 pb-4 grid grid-cols-3 sm:grid-cols-6 gap-2 items-center justify-items-center"
                 aria-label="日常陪伴物件"
               >
                 {PERSONAL_STICKERS.map((item) => (
@@ -268,12 +270,11 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                 ))}
               </div>
 
-              {/* Clean Story Card when any Personal Object is Clicked */}
+              {/* Clean Frosted Story Card when any Personal Object is Clicked */}
               {selectedSticker && (
                 <div
-                  className="w-full max-w-lg p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
+                  className="anye-surface-elevated w-full max-w-lg p-4 rounded-2xl border text-left flex items-center justify-between gap-4 animate-settle"
                   style={{
-                    backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--accent-primary)',
                     boxShadow: 'var(--shadow-surface)',
                   }}
@@ -309,7 +310,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
             {/* Right Floating 3D Personal Stickers (Road Bike, DJI Mic, MacBook — clear of top-right pull-cord lamp) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-8"
+              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-10"
               aria-label="右侧随身物件"
             >
               {rightStickers.map((item, idx) => (
@@ -328,38 +329,53 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               ))}
             </div>
           </div>
+
+          {/* Open Horizon Breathing Space (frames the distant prairie ridge & running silhouettes unobstructed!) */}
+          <div className="flex-1 min-h-[90px] sm:min-h-[140px]" aria-hidden="true" />
         </div>
 
         {/* Quiet Bottom Horizon Anchor Cue */}
-        <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-20 sm:pb-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs font-mono-meta">
+        <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pb-8 sm:pb-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-xs font-mono-meta">
           <span
-            className="hidden sm:inline justify-self-start"
-            style={{ color: 'var(--text-muted)' }}
+            className="hidden sm:inline justify-self-start px-3 py-1 rounded-full anye-glass-pill"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            {isDark ? '深墨 · ANCHOR' : '暖纸 · WILDERNESS'}
+            {isDark ? '暮夜 · 安' : '晨光 · 野'}
           </span>
 
           <button
             type="button"
             onClick={scrollToStudio}
-            className="group justify-self-center min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
-            style={{ color: 'var(--text-primary)' }}
+            className="anye-glass-pill group justify-self-center min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border inline-flex items-center gap-2 cursor-pointer transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
           >
-            <span>向下浏览</span>
+            <span>向下奔赴旷野</span>
             <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
 
           <span
-            className="hidden sm:inline justify-self-end"
-            style={{ color: 'var(--text-muted)' }}
+            className="hidden sm:inline justify-self-end px-3 py-1 rounded-full anye-glass-pill"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            点击物件看故事 · 拉灯绳切深浅
+            滑动即奔跑 · 拉灯绳切晨暮
           </span>
         </div>
       </section>
 
-      {/* 00 关于「安野」· 品牌文化与策展草原画幅 */}
-      <AnYeManifesto theme={theme} onNavigate={onNavigate} />
+      <OrblingDivider label="00 · ANCHOR × WILDERNESS" />
+
+      {/* 00 关于「安野」 */}
+      <AnYeManifesto onNavigate={onNavigate} />
+
+      <OrblingDivider label="01 · LIFE & CREATION TIMELINE" />
+
+      {/* 01 人生与创造时间轴（含冰雪大世界、得到发布会、Force 大会、AFFT 书籍出版等高光节点） */}
+      <JourneyTimeline compact onNavigate={onNavigate} onOpenCase={onOpenCase} />
+
+      <OrblingDivider label="02 · NOW" />
 
       {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
@@ -368,7 +384,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>01</span>
+            <span style={{ color: 'var(--accent-primary)' }}>02</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               我正在做什么
             </h2>
@@ -460,14 +476,16 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 02 精选作品 — Flagship Editorial Split + 3-Item Curated Gallery */}
+      <OrblingDivider label="03 · SELECTED WORKS" />
+
+      {/* 03 精选作品 — Flagship Editorial Split + 3-Item Curated Gallery */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>02</span>
+            <span style={{ color: 'var(--accent-primary)' }}>03</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               精选作品与实践
             </h2>
@@ -630,14 +648,16 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 03 最近的思考 & 碎碎念 */}
+      <OrblingDivider label="04 · WRITING & NOTES" />
+
+      {/* 04 最近的思考 & 碎碎念 */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>03</span>
+            <span style={{ color: 'var(--accent-primary)' }}>04</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               最近的思考与碎碎念
             </h2>
@@ -645,14 +665,18 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           <span style={{ color: 'var(--text-muted)' }}>WRITING &amp; NOTES</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7 flex flex-col gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7 flex flex-col gap-4">
             {featuredArticles.map((art) => (
               <button
                 key={art.id}
                 type="button"
                 onClick={() => onNavigate('articles', art.id)}
-                className="group text-left cursor-pointer flex flex-col gap-2"
+                className="anye-card group p-6 rounded-[24px] border text-left cursor-pointer flex flex-col gap-2"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-subtle)',
+                }}
               >
                 <span className="flex flex-wrap items-center gap-3 text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
                   <span>{art.index}</span>
@@ -675,8 +699,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             <button
               type="button"
               onClick={() => onNavigate('articles')}
-              className="group self-start min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
-              style={{ color: 'var(--text-secondary)' }}
+              className="anye-glass-pill group self-start min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-full border inline-flex items-center gap-2 text-sm cursor-pointer transition-colors hover:text-[var(--accent-primary)]"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             >
               <span>阅读全部文章</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -723,7 +747,9 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* 04 愿景与价值交换 — Editorial 5:7 Asymmetric Split */}
+      <OrblingDivider label="05 · VISION & EXCHANGE" />
+
+      {/* 05 愿景与价值交换 — Editorial 5:7 Asymmetric Split */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           id="value-exchange"
@@ -731,7 +757,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <div className="flex items-center gap-3">
-            <span style={{ color: 'var(--text-muted)' }}>04</span>
+            <span style={{ color: 'var(--accent-primary)' }}>05</span>
             <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
               我的愿景与价值交换
             </h2>
@@ -740,7 +766,10 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-5">
+          <div
+            className="anye-surface-plate lg:col-span-5 p-6 sm:p-8 rounded-[24px] border flex flex-col gap-5"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
             <h3 className="font-display-zh text-2xl sm:text-3xl leading-snug font-medium text-[var(--text-primary)]">
               {VALUE_EXCHANGE.visionHeadline}
             </h3>
@@ -814,14 +843,17 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
         </div>
       </section>
 
-      {/* Closing Epigraph — Pure, Poised, Zero Gimmicks */}
+      {/* Closing Epigraph — Pure, Poised, Frosted Over the Opening Prairie */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <OrblingDivider label="ANYE SPACE" />
-        <div className="text-center flex flex-col items-center gap-3">
+        <div
+          className="anye-surface-plate max-w-xl w-full mx-auto px-6 sm:px-10 py-6 sm:py-8 rounded-[24px] border text-center flex flex-col items-center gap-3"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           <p className="font-display-zh text-2xl sm:text-3xl text-[var(--text-primary)] tracking-wide">
             心有所安，志在旷野。
           </p>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             这里记录我的探索，而不是一个已经完成的答案。
           </p>
         </div>
