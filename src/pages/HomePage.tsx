@@ -89,13 +89,19 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               <div className="flex flex-col items-center gap-2">
                 <h1
                   className="font-display-zh text-3xl sm:text-5xl font-normal tracking-wide leading-tight"
-                  style={{ color: isDark ? '#F6F5F0' : '#161816' }}
+                  style={{
+                    color: isDark ? '#F6F5F0' : '#161816',
+                    textShadow: isDark ? '0 2px 18px rgba(10, 12, 10, 0.56)' : 'none',
+                  }}
                 >
                   心有所安，志在旷野。
                 </h1>
                 <p
                   className="font-display-en italic text-lg sm:text-xl tracking-wide"
-                  style={{ color: isDark ? '#DCE5D7' : '#354032' }}
+                  style={{
+                    color: isDark ? '#E4ECE0' : '#2C3729',
+                    textShadow: isDark ? '0 2px 14px rgba(10, 12, 10, 0.62)' : 'none',
+                  }}
                 >
                   Live with agency. Create with freedom.
                 </p>
@@ -104,19 +110,24 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
               <div className="flex flex-col items-center gap-4">
                 <p
                   className="max-w-3xl text-base sm:text-lg leading-[1.8]"
-                  style={{ color: isDark ? '#E2E6DF' : '#262C25' }}
+                  style={{
+                    color: isDark ? '#F0F3EC' : '#1E241D',
+                    textShadow: isDark
+                      ? '0 2px 16px rgba(10, 12, 10, 0.68), 0 1px 3px rgba(10, 12, 10, 0.82)'
+                      : '0 1px 12px rgba(246, 244, 239, 0.86)',
+                  }}
                 >
                   你好，我是
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: isDark ? '#D7ECCB' : '#243820' }}
                   >
                     安野 Anye
                   </span>
                   （Lay），也是
                   <span
                     className="font-display-zh text-[1.12em] inline-block ml-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: isDark ? '#D7ECCB' : '#243820' }}
                   >
                     社区 Builder
                   </span>
@@ -125,14 +136,14 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
                   从
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: isDark ? '#D7ECCB' : '#243820' }}
                   >
                     设计
                   </span>
                   出发，关注
                   <span
                     className="font-display-zh text-[1.12em] inline-block mx-1"
-                    style={{ color: isDark ? '#CBE4BC' : '#2D4127' }}
+                    style={{ color: isDark ? '#D7ECCB' : '#243820' }}
                   >
                     AI、商业与组织
                   </span>
@@ -210,7 +221,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
                 {/* Compact Quick-Jump Index Bar */}
                 <div
-                  className="anye-glass-pill px-4 py-1 rounded-full border flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
+                  className="anye-glass-pill px-4 py-2 sm:py-1 rounded-2xl sm:rounded-full border flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-mono-meta"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     color: 'var(--text-secondary)',

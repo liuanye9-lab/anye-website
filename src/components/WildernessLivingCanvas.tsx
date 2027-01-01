@@ -192,7 +192,9 @@ void main() {
   vec3 canvasLight = vec3(246.0, 244.0, 239.0) / 255.0; // #F6F4EF
   vec3 canvasCol = mix(canvasDark, canvasLight, uLight);
 
-  float topScrim = (1.0 - smoothstep(0.0, 0.44, vUv.y)) * mix(0.46, 0.52, uLight);
+  float portrait = 1.0 - smoothstep(0.68, 0.92, aspect);
+  float scrimReach = mix(0.46, 0.62, portrait);
+  float topScrim = (1.0 - smoothstep(0.0, scrimReach, vUv.y)) * mix(mix(0.48, 0.68, portrait), mix(0.54, 0.72, portrait), uLight);
   col = mix(col, canvasCol, topScrim);
 
   // Dynamic continuous reading veil (0.0 at open Hero -> 0.56–0.68 behind editorial cards)
@@ -489,6 +491,7 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     const moteProg = linkProgram(gl, MOTE_VERT, MOTE_FRAG);
     if (!bgProg || !grassProg || !moteProg) return;
 
+    let disposed = false;
     const bgVao = gl.createVertexArray();
     const texDark = createPlaceholderTexture(gl, [16, 18, 16, 255]);
     const texLight = createPlaceholderTexture(gl, [246, 244, 239, 255]);
@@ -496,14 +499,15 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     let imgH = 756;
     let loadedCount = 0;
 
-    const loadTex = (url: string, tex: WebGLTexture | null) => {
+    const loadTex = (url: string, tex: WebGLTexture | null, unit: number) => {
       const img = new Image();
       img.decoding = 'async';
       img.src = url;
       img.onload = () => {
-        if (!tex) return;
+        if (disposed || !tex) return;
         imgW = img.naturalWidth || 1344;
         imgH = img.naturalHeight || 756;
+        gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
         gl.generateMipmap(gl.TEXTURE_2D);
@@ -513,13 +517,13 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         loadedCount += 1;
-        if (loadedCount >= 2) {
+        if (loadedCount >= 2 && !disposed) {
           setWebglReady(true);
         }
       };
     };
-    loadTex('/images/wilderness-twilight.jpg', texDark);
-    loadTex('/images/wilderness-morning.jpg', texLight);
+    loadTex('/images/wilderness-twilight.jpg', texDark, 0);
+    loadTex('/images/wilderness-morning.jpg', texLight, 1);
 
     const isMobile = window.innerWidth < 768;
     const BLADE_COUNT = isMobile ? 1650 : 3400;
@@ -829,6 +833,7 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     }
 
     return () => {
+      disposed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
