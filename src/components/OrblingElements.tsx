@@ -1,44 +1,26 @@
 import React, { useEffect, useState } from 'react';
 
 /**
- * 1. Minimal Architectural Anchor-Orbit Mark (Replaces the clunky corner ball mascot).
- *    Crisp vector geometry directly from Design.md §5.4: inner anchor core + delicate tilted orbit.
+ * 1. Official Translucent Jade Orbling Miniature (初代光核小灵 — 半透明青绿玉石球 + 发光圆环)
  */
 export const OrblingMini: React.FC<{
   size?: number;
   className?: string;
   pulse?: boolean;
-}> = ({ size = 18, className = '' }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
+}> = ({ size = 20, className = '' }) => (
+  <img
+    src="/images/mascot/xiao-ye-orbling.png"
+    alt=""
     aria-hidden="true"
-    className={`inline-block align-middle shrink-0 ${className}`}
-  >
-    <ellipse
-      cx="12"
-      cy="12"
-      rx="10"
-      ry="4.2"
-      transform="rotate(-22 12 12)"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      style={{ color: 'var(--accent-primary)', opacity: 0.72 }}
-    />
-    <circle
-      cx="12"
-      cy="12"
-      r="4.2"
-      style={{ fill: 'var(--accent-primary)' }}
-    />
-  </svg>
+    draggable={false}
+    style={{ width: size, height: size }}
+    className={`inline-block align-middle object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(165,204,148,0.34)] ${className}`}
+  />
 );
 
 /**
  * 2. Continuous Prairie Horizon Section Connector
- *    Visually links consecutive acts on the page so scrolling feels like one unbroken run.
+ *    Visually threads consecutive acts along one luminous trail.
  */
 export const OrblingDivider: React.FC<{ label?: string }> = ({ label }) => (
   <div className="flex flex-col items-center gap-3 py-2" aria-hidden="true">
@@ -49,10 +31,16 @@ export const OrblingDivider: React.FC<{ label?: string }> = ({ label }) => (
           'linear-gradient(180deg, transparent 0%, var(--border-strong) 55%, var(--accent-primary) 100%)',
       }}
     />
-    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border anye-glass-pill" style={{ borderColor: 'var(--border-subtle)' }}>
-      <OrblingMini size={14} />
+    <div
+      className="inline-flex items-center gap-2 px-3 py-1 rounded-full border anye-glass-pill"
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      <OrblingMini size={16} />
       {label && (
-        <span className="font-mono-meta text-xs tracking-[0.14em] uppercase" style={{ color: 'var(--text-muted)' }}>
+        <span
+          className="font-mono-meta text-xs tracking-[0.14em] uppercase"
+          style={{ color: 'var(--text-muted)' }}
+        >
           {label}
         </span>
       )}

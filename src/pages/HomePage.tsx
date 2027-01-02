@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Cpu, History, Layers, Smartphone, X } from 'lucide-react';
 import {
   ARTICLES,
@@ -15,7 +15,9 @@ import { PersonalSticker } from '../components/PersonalSticker';
 import { OrblingDivider, OrblingMini } from '../components/OrblingElements';
 import { AnYeManifesto } from '../components/AnYeManifesto';
 import { JourneyTimeline } from '../components/JourneyTimeline';
+import { KineticSection } from '../components/KineticSection';
 import { SpotlightCard } from '../components/SpotlightCard';
+import { triggerPrairieGust } from '../utils/prairieBus';
 
 interface Props {
   theme: 'dark' | 'light';
@@ -25,6 +27,9 @@ interface Props {
 
 export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => {
   const [selectedSticker, setSelectedSticker] = useState<PersonalStickerItem | null>(null);
+  const leftWingRef = useRef<HTMLDivElement | null>(null);
+  const rightWingRef = useRef<HTMLDivElement | null>(null);
+  const centerCoreRef = useRef<HTMLDivElement | null>(null);
 
   const flagshipWork = WORKS[0]; // Personal OS
   const secondaryWorks = WORKS.slice(1, 4); // Xiao Ye, form.LAY28.top, Enterprise AI
@@ -36,12 +41,59 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
   const leftStickers = PERSONAL_STICKERS.filter((s) => s.side === 'left');
   const rightStickers = PERSONAL_STICKERS.filter((s) => s.side === 'right');
 
+  // Scroll-Linked Hero Depth Portal: flanking 3D objects glide past the lens as you run forward
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafPending = false;
+
+    const updatePortal = () => {
+      rafPending = false;
+      const vh = window.innerHeight || 900;
+      const p = Math.max(0, Math.min(1, (window.scrollY || 0) / (vh * 0.85)));
+
+      if (p <= 0.005) {
+        if (leftWingRef.current) leftWingRef.current.style.transform = '';
+        if (rightWingRef.current) rightWingRef.current.style.transform = '';
+        if (centerCoreRef.current) centerCoreRef.current.style.transform = '';
+        return;
+      }
+
+      const ease = 1 - Math.pow(1 - p, 2);
+      if (leftWingRef.current) {
+        leftWingRef.current.style.transform = `translate3d(${(-ease * 86).toFixed(1)}px, ${(-ease * 22).toFixed(1)}px, 0) scale(${(1 + ease * 0.11).toFixed(4)})`;
+      }
+      if (rightWingRef.current) {
+        rightWingRef.current.style.transform = `translate3d(${(ease * 86).toFixed(1)}px, ${(-ease * 22).toFixed(1)}px, 0) scale(${(1 + ease * 0.11).toFixed(4)})`;
+      }
+      if (centerCoreRef.current) {
+        centerCoreRef.current.style.transform = `translate3d(0, ${(-ease * 26).toFixed(1)}px, 0) scale(${(1 - ease * 0.035).toFixed(4)})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(updatePortal);
+    };
+
+    updatePortal();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (leftWingRef.current) leftWingRef.current.style.transform = '';
+      if (rightWingRef.current) rightWingRef.current.style.transform = '';
+      if (centerCoreRef.current) centerCoreRef.current.style.transform = '';
+    };
+  }, []);
+
   const scrollToStudio = () => {
+    triggerPrairieGust(0.85);
     const el = document.getElementById('anye-manifesto');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const scrollToTimeline = () => {
+    triggerPrairieGust(0.95);
     const el = document.getElementById('anye-timeline');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -50,17 +102,19 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
     <div className="flex flex-col gap-12 sm:gap-16 pb-20 sm:pb-16">
       {/* ========================================================================
           00 OPEN LIVING PRAIRIE HERO —「心有所安，志在旷野」
-          Backed seamlessly by the root persistent WebGL2 Prairie World (App.tsx).
-          As you scroll down, the prairie glides continuously beneath frosted cards
-          instead of ever cutting to a flat void.
+          Backed seamlessly by the root persistent 3D Forward-Running Prairie World.
           ======================================================================== */}
-      <section className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-hidden">
+      <section
+        id="anye-hero"
+        className="relative w-full min-h-[calc(100vh-3.5rem)] flex flex-col justify-between overflow-x-clip"
+      >
         {/* Integrated Hero Stage: Flanking 3+3 Floating Personal Objects + Center Editorial & Inline Project Pills */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 flex-1 flex flex-col justify-between gap-6">
-          <div className="w-full flex items-start justify-between gap-4 lg:gap-8">
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 flex-1 flex flex-col justify-between gap-6">
+          <div className="w-full flex items-start justify-between gap-4 lg:gap-5">
             {/* Left Floating 3D Personal Stickers (Piano, Sketchboard, Sneaker) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-4"
+              ref={leftWingRef}
+              className="hidden lg:flex flex-col justify-center gap-8 w-32 xl:w-36 shrink-0 pt-4 will-change-transform"
               aria-label="左侧随身物件"
             >
               {leftStickers.map((item, idx) => (
@@ -80,7 +134,10 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
             </div>
 
             {/* Center Editorial Core (Signature + Motto + Bio with Inline Project Pills + Quick Index) */}
-            <div className="flex-1 max-w-3xl flex flex-col items-center text-center gap-5 animate-settle pt-2 sm:pt-4">
+            <div
+              ref={centerCoreRef}
+              className="flex-1 max-w-3xl flex flex-col items-center text-center gap-5 animate-settle pt-2 sm:pt-4 will-change-transform"
+            >
               <AnyeSignature
                 height={62}
                 className={isDark ? 'text-[#F6F5F0]' : 'text-[#161816]'}
@@ -321,7 +378,8 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
             {/* Right Floating 3D Personal Stickers (Road Bike, DJI Mic, MacBook — clear of top-right pull-cord lamp) */}
             <div
-              className="hidden lg:flex flex-col justify-center gap-8 w-36 xl:w-44 shrink-0 pt-10"
+              ref={rightWingRef}
+              className="hidden lg:flex flex-col justify-center gap-8 w-32 xl:w-36 shrink-0 pt-10 will-change-transform"
               aria-label="右侧随身物件"
             >
               {rightStickers.map((item, idx) => (
@@ -378,18 +436,21 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
 
       <OrblingDivider label="00 · ANCHOR × WILDERNESS" />
 
-      {/* 00 关于「安野」 */}
-      <AnYeManifesto onNavigate={onNavigate} />
+      {/* 00 关于「安野」— Interactive Anchor <-> Wilderness Wind Tension Stage */}
+      <KineticSection>
+        <AnYeManifesto onNavigate={onNavigate} />
+      </KineticSection>
 
       <OrblingDivider label="01 · LIFE & CREATION TIMELINE" />
 
-      {/* 01 人生与创造时间轴（含冰雪大世界、得到发布会、Force 大会、AFFT 书籍出版等高光节点） */}
-      <JourneyTimeline compact onNavigate={onNavigate} onOpenCase={onOpenCase} />
+      {/* 01 人生与创造时间轴（桌面端钉屏地平线横向奔跑，移动端丝滑横滑） */}
+      <JourneyTimeline compact stickyHorizontal onNavigate={onNavigate} onOpenCase={onOpenCase} />
 
       <OrblingDivider label="02 · NOW" />
 
-      {/* 01 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      {/* 02 我正在做什么 — Asymmetric 7:5 Magazine Bento */}
+      <KineticSection>
+      <section id="anye-now" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -486,11 +547,13 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </div>
         </div>
       </section>
+      </KineticSection>
 
       <OrblingDivider label="03 · SELECTED WORKS" />
 
       {/* 03 精选作品 — Flagship Editorial Split + 3-Item Curated Gallery */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      <KineticSection>
+      <section id="anye-works" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -658,11 +721,13 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </button>
         </div>
       </section>
+      </KineticSection>
 
       <OrblingDivider label="04 · WRITING & NOTES" />
 
       {/* 04 最近的思考 & 碎碎念 */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      <KineticSection>
+      <section id="anye-thinking" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -757,11 +822,13 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </div>
         </div>
       </section>
+      </KineticSection>
 
       <OrblingDivider label="05 · VISION & EXCHANGE" />
 
       {/* 05 愿景与价值交换 — Editorial 5:7 Asymmetric Split */}
-      <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
+      <KineticSection>
+      <section id="anye-vision" className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">
         <div
           id="value-exchange"
           className="pb-4 border-b flex items-center justify-between text-xs font-mono-meta"
@@ -853,6 +920,7 @@ export const HomePage: React.FC<Props> = ({ theme, onNavigate, onOpenCase }) => 
           </div>
         </div>
       </section>
+      </KineticSection>
 
       {/* Closing Epigraph — Pure, Poised, Frosted Over the Opening Prairie */}
       <section className="max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8">

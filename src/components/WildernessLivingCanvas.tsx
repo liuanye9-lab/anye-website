@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PageId } from '../content/siteData';
+import { prairieBus } from '../utils/prairieBus';
 
 interface Props {
   theme: 'dark' | 'light';
@@ -17,27 +18,27 @@ interface PageCamera {
 /**
  * Each of the 7 pages lives at a distinct spatial coordinate along ONE continuous
  * endless prairie. Navigating between pages glides the WebGL2 camera smoothly across
- * the steppe without ever flashing, resetting, or cutting to a flat void.
+ * the steppe at unbroken 60fps without ever flashing or cutting to a flat void.
  */
 const PAGE_CAMERA: Record<PageId, PageCamera> = {
   home: { panX: 0.0, pitchY: 0.0, zoom: 1.03, baseVeil: 0.0, grassVis: 1.0 },
-  works: { panX: 0.24, pitchY: -0.022, zoom: 1.08, baseVeil: 0.56, grassVis: 0.72 },
-  articles: { panX: 0.48, pitchY: -0.048, zoom: 1.06, baseVeil: 0.68, grassVis: 0.46 },
-  notes: { panX: 0.66, pitchY: -0.018, zoom: 1.10, baseVeil: 0.58, grassVis: 0.68 },
-  uses: { panX: 0.84, pitchY: 0.012, zoom: 1.08, baseVeil: 0.56, grassVis: 0.72 },
-  friends: { panX: 1.02, pitchY: -0.012, zoom: 1.05, baseVeil: 0.52, grassVis: 0.76 },
-  about: { panX: 1.20, pitchY: -0.026, zoom: 1.07, baseVeil: 0.58, grassVis: 0.68 },
+  works: { panX: 0.28, pitchY: -0.022, zoom: 1.09, baseVeil: 0.42, grassVis: 0.82 },
+  articles: { panX: 0.56, pitchY: -0.044, zoom: 1.07, baseVeil: 0.54, grassVis: 0.56 },
+  notes: { panX: 0.78, pitchY: -0.016, zoom: 1.10, baseVeil: 0.44, grassVis: 0.78 },
+  uses: { panX: 1.00, pitchY: 0.010, zoom: 1.08, baseVeil: 0.42, grassVis: 0.82 },
+  friends: { panX: 1.22, pitchY: -0.012, zoom: 1.06, baseVeil: 0.38, grassVis: 0.84 },
+  about: { panX: 1.44, pitchY: -0.024, zoom: 1.08, baseVeil: 0.44, grassVis: 0.78 },
 };
 
 /* ============================================================================
-   WEBGL2 SHADERS — Persistent Continuous Running Prairie Engine
-   - Fixed root-level world layer behind every section & every page.
-   - Seamless MIRRORED_REPEAT horizon panning synced to native scroll + page shifts,
-     so scrolling feels like running smoothly across an endless grassland.
-   - GPU-instanced foreground grass blades wrap & glide in multi-depth parallax
-     driven by scroll velocity, traveling wind fronts, and cursor aerodynamic wake.
-   - Dynamic atmospheric reading veil deepens smoothly behind content cards so
-     APCA legibility stays crisp while the living steppe breathes continuously.
+   WEBGL2 SHADERS — Forward-Running 3D Perspective Prairie World (4 Passes)
+   Pass 1: Endless MIRRORED_REPEAT horizon with forward zoom, journey sky
+           evolution (dusk -> dawn horizon breath), & dynamic wind shear.
+   Pass 2: 3,600 GPU-instanced grass blades rushing TOWARD the camera in true
+           3D Z-perspective as you scroll down, bending in your slipstream.
+   Pass 3: 16 silk-thin procedural aerodynamic wind ribbons sweeping across the
+           steppe, intensifying when running fast or shifting toward "野".
+   Pass 4: 48 3D-depth luminous prairie light motes rushing past in parallax.
    ============================================================================ */
 
 const BG_VERT = `#version 300 es
@@ -70,10 +71,13 @@ uniform vec2 uImgRes;
 uniform float uTime;
 uniform float uLight;       // 0.0 = twilight dark, 1.0 = morning light
 uniform vec2 uMouse;        // normalized -1..1
-uniform float uJourney;     // continuous horizontal prairie travel (page pan + scroll stride)
+uniform float uJourney;     // continuous horizontal prairie travel
+uniform float uRunZ;        // cumulative forward running distance
+uniform float uScrollProg;  // 0..1 vertical journey progress (drives subtle horizon dawn evolution)
+uniform float uWindEnergy;  // combined scroll-speed + An/Ye wild wind intensity
 uniform float uPitchY;      // subtle vertical camera framing per page/scroll
 uniform float uZoom;        // camera zoom depth
-uniform float uVeil;        // dynamic reading atmospheric veil (0.0 open Hero -> 0.68 long-form reading)
+uniform float uVeil;        // dynamic reading atmospheric veil
 
 float hash21(vec2 p) {
   p = fract(p * vec2(234.34, 435.345));
@@ -120,38 +124,43 @@ void main() {
   float aspect = uRes.x / max(uRes.y, 1.0);
   vec2 anchor = aspect < 0.85 ? vec2(0.66, 0.58) : vec2(0.50, 0.58);
 
-  // Subtle living lens breath + continuous journey forward zoom & elevation glide
+  // Subtle rhythmic stride camera breath + forward perspective zoom pulse
+  float strideBob = sin(uRunZ * 9.0) * 0.0022 * clamp(uWindEnergy, 0.0, 1.0);
   float breathX = sin(uTime * 0.22) * 0.0020;
-  float breathY = cos(uTime * 0.17) * 0.0012;
-  vec2 zoomedUv = (vUv - vec2(0.5, 0.55)) / uZoom + vec2(0.5, 0.55);
+  float breathY = cos(uTime * 0.17) * 0.0012 + strideBob;
+
+  // Dynamic forward zoom amplifies slightly with running momentum
+  float dynZoom = uZoom + clamp(uWindEnergy, 0.0, 1.4) * 0.018;
+  vec2 zoomedUv = (vUv - vec2(0.5, 0.54)) / dynZoom + vec2(0.5, 0.54);
   zoomedUv.y += uPitchY;
 
   vec2 baseUv = coverUv(zoomedUv, uRes, uImgRes, anchor);
 
-  // Depth stratification: sky glides slower, midground hills medium, foreground fastest (true running parallax!)
+  // Multi-plane perspective running parallax: sky glides gently, hills medium, foreground sweeps faster
   float depth = smoothstep(0.42, 0.94, baseUv.y);
-  float runShiftX = uJourney * (0.14 + depth * 0.34);
+  float runShiftX = uJourney * (0.18 + depth * 0.44);
 
   vec2 camShift = vec2(
-    (uMouse.x * 0.014 + breathX) * (0.22 + depth * 0.92),
+    (uMouse.x * 0.015 + breathX) * (0.22 + depth * 0.92),
     (uMouse.y * 0.008 + breathY) * (0.18 + depth * 0.68)
   );
   vec2 imgUv = vec2(baseUv.x + runShiftX - camShift.x, baseUv.y - camShift.y);
 
-  // Traveling prairie wind ripples below the ridge line
-  float grassMask = smoothstep(0.58, 0.72, imgUv.y);
-  float windPrimary = fbm(vec2(imgUv.x * 6.2 - uTime * 0.42, imgUv.y * 10.5 - uTime * 0.08));
-  float windGust = sin(imgUv.x * 11.0 - uTime * 1.45 + imgUv.y * 4.0) * 0.5 + 0.5;
-  float windDisplace = ((windPrimary - 0.5) * 0.0080 + (windGust - 0.5) * 0.0030) * grassMask;
+  // Traveling prairie wind waves — noticeably accelerated when running fast or shifting toward "野"
+  float grassMask = smoothstep(0.57, 0.72, imgUv.y);
+  float windSpeed = 1.0 + uWindEnergy * 1.15;
+  float windPrimary = fbm(vec2(imgUv.x * 6.4 - uTime * 0.44 * windSpeed - uRunZ * 0.8, imgUv.y * 10.5 - uTime * 0.10));
+  float windGust = sin(imgUv.x * 11.5 - uTime * 1.55 * windSpeed + imgUv.y * 4.2) * 0.5 + 0.5;
+  float windAmp = 1.0 + uWindEnergy * 0.75;
+  float windDisplace = ((windPrimary - 0.5) * 0.0085 + (windGust - 0.5) * 0.0034) * grassMask * windAmp;
 
   // Gentle cloud drift in upper sky
   float skyMask = 1.0 - smoothstep(0.28, 0.50, imgUv.y);
-  float cloudDrift = (fbm(vec2(imgUv.x * 2.4 - uTime * 0.025, imgUv.y * 3.2)) - 0.5) * 0.004 * skyMask;
+  float cloudDrift = (fbm(vec2(imgUv.x * 2.4 - uTime * 0.028, imgUv.y * 3.2)) - 0.5) * 0.0045 * skyMask;
 
-  // Horizontal UV uses GL_MIRRORED_REPEAT (endless seamless steppe!), vertical stays safely clamped
   vec2 sampleUv = vec2(
     imgUv.x + windDisplace + cloudDrift,
-    clamp(imgUv.y + windDisplace * 0.25, 0.003, 0.997)
+    clamp(imgUv.y + windDisplace * 0.26, 0.003, 0.997)
   );
 
   vec3 colDark = texture(uTexDark, sampleUv).rgb;
@@ -163,31 +172,38 @@ void main() {
   lightBlend = smoothstep(0.0, 1.0, lightBlend);
   vec3 col = mix(colDark, colLight, lightBlend);
 
+  // Journey Horizon Evolution: running deeper into the page subtly warms the distant ridge
+  // like twilight approaching first light (never harms dark-mode text legibility!)
+  float journeyGlow = sin(clamp(uScrollProg, 0.0, 1.0) * 3.14159) * 0.75 + uScrollProg * 0.35;
+  float ridgeRibbon = exp(-pow((imgUv.y - 0.545) / 0.11, 2.0));
+  vec3 dawnHint = mix(vec3(0.14, 0.16, 0.11), vec3(0.18, 0.15, 0.08), lightBlend);
+  col += dawnHint * ridgeRibbon * journeyGlow * 0.52;
+
   // Golden-hour rim bloom right at the transition crest when pulling lamp cord
   float transPeak = 4.0 * uLight * (1.0 - uLight);
   float horizonGlowBand = exp(-pow((imgUv.y - 0.55) / 0.14, 2.0));
-  col += vec3(0.26, 0.19, 0.09) * transPeak * horizonGlowBand * 0.65;
+  col += vec3(0.28, 0.21, 0.10) * transPeak * horizonGlowBand * 0.68;
 
   // Traveling wind-crest specular sheen across the midground grass slopes
-  float sheenWave = smoothstep(0.46, 0.84, windPrimary * 0.72 + windGust * 0.28);
-  vec3 sheenTint = mix(vec3(0.25, 0.29, 0.21), vec3(0.32, 0.30, 0.20), lightBlend);
-  col += sheenTint * sheenWave * grassMask * (0.13 + 0.08 * lightBlend);
+  float sheenWave = smoothstep(0.44, 0.84, windPrimary * 0.70 + windGust * 0.30);
+  vec3 sheenTint = mix(vec3(0.26, 0.31, 0.22), vec3(0.34, 0.31, 0.21), lightBlend);
+  col += sheenTint * sheenWave * grassMask * (0.14 + 0.09 * lightBlend + uWindEnergy * 0.06);
 
   // Drifting highland valley mist along the mountain saddle
   float mistBand = exp(-pow((imgUv.y - 0.555) / 0.095, 2.0));
-  float mistNoise1 = fbm(vec2(imgUv.x * 3.0 - uTime * 0.048, imgUv.y * 5.2 + 1.3));
-  float mistNoise2 = fbm(vec2(imgUv.x * 5.4 - uTime * 0.082, imgUv.y * 7.8 - 2.1));
-  float mist = smoothstep(0.36, 0.84, mistNoise1 * 0.65 + mistNoise2 * 0.35) * mistBand;
-  vec3 mistColor = mix(vec3(0.34, 0.38, 0.33), vec3(0.95, 0.92, 0.86), lightBlend);
-  col = mix(col, mistColor, mist * mix(0.20, 0.32, lightBlend));
+  float mistNoise1 = fbm(vec2(imgUv.x * 3.0 - uTime * 0.055 - uJourney * 0.5, imgUv.y * 5.2 + 1.3));
+  float mistNoise2 = fbm(vec2(imgUv.x * 5.4 - uTime * 0.092, imgUv.y * 7.8 - 2.1));
+  float mist = smoothstep(0.35, 0.84, mistNoise1 * 0.65 + mistNoise2 * 0.35) * mistBand;
+  vec3 mistColor = mix(vec3(0.35, 0.40, 0.34), vec3(0.95, 0.92, 0.86), lightBlend);
+  col = mix(col, mistColor, mist * mix(0.22, 0.34, lightBlend));
 
   // Soft breathing atmospheric sunbeam glow
   float sunBreath = 0.86 + 0.14 * sin(uTime * 0.42);
   float sunSpot = exp(-pow((fract(imgUv.x) - 0.62) / 0.38, 2.0)) * exp(-pow((imgUv.y - 0.53) / 0.16, 2.0));
-  vec3 sunTint = mix(vec3(0.17, 0.15, 0.10), vec3(0.26, 0.22, 0.15), lightBlend);
+  vec3 sunTint = mix(vec3(0.18, 0.16, 0.11), vec3(0.26, 0.22, 0.15), lightBlend);
   col += sunTint * sunSpot * sunBreath * 0.34;
 
-  // Optical Legibility Scrim in upper sky + dynamic atmospheric reading veil as you travel into content
+  // Optical Legibility Scrim in upper sky + dynamic atmospheric reading veil
   vec3 canvasDark = vec3(16.0, 18.0, 16.0) / 255.0;     // #101210
   vec3 canvasLight = vec3(246.0, 244.0, 239.0) / 255.0; // #F6F4EF
   vec3 canvasCol = mix(canvasDark, canvasLight, uLight);
@@ -197,21 +213,25 @@ void main() {
   float topScrim = (1.0 - smoothstep(0.0, scrimReach, vUv.y)) * mix(mix(0.48, 0.68, portrait), mix(0.54, 0.72, portrait), uLight);
   col = mix(col, canvasCol, topScrim);
 
-  // Dynamic continuous reading veil (0.0 at open Hero -> 0.56–0.68 behind editorial cards)
-  // Keeps the lower horizon slightly more translucent so you always feel the living prairie gliding past!
-  float veilShape = uVeil * (1.0 - smoothstep(0.62, 0.96, vUv.y) * 0.24);
-  col = mix(col, canvasCol, clamp(veilShape, 0.0, 0.82));
+  // Lighter, breathing reading veil so the living grassland NEVER vanishes behind cards
+  float veilShape = uVeil * (1.0 - smoothstep(0.55, 0.94, vUv.y) * 0.34);
+  col = mix(col, canvasCol, clamp(veilShape, 0.0, 0.74));
 
   fragColor = vec4(col, 1.0);
 }
 `;
 
+/* ============================================================================
+   PASS 2: 3D PERSPECTIVE FORWARD-RUSHING FOREGROUND GRASS FIELD
+   Blades emerge smoothly from the mid-horizon (z=0), expand radially toward
+   the viewer as you scroll forward (z -> 1), and sweep past your feet!
+   ============================================================================ */
 const GRASS_VERT = `#version 300 es
 precision highp float;
 
 layout(location = 0) in vec2 aBladeCoord;
-layout(location = 1) in vec4 aInstPos;    // x: ndcX, y: baseY, z: depth (0..1), w: height
-layout(location = 2) in vec4 aInstStyle;  // x: width, y: lean, z: phase, w: colorSeed
+layout(location = 1) in vec4 aInstPos;    // x: baseX (-1.24..1.24), y: jitterY, z: depthSeed (0..1), w: heightMul
+layout(location = 2) in vec4 aInstStyle;  // x: widthMul, y: lean, z: phase, w: colorSeed
 
 uniform float uTime;
 uniform float uLight;
@@ -219,7 +239,9 @@ uniform vec2 uRes;
 uniform vec2 uMouse;
 uniform vec2 uMouseVel;
 uniform float uJourney;
+uniform float uRunZ;
 uniform float uScrollVel;
+uniform float uWindEnergy;
 uniform float uGrassVis;
 
 out float vT;
@@ -235,10 +257,10 @@ void main() {
   float t = aBladeCoord.y;
 
   float baseX = aInstPos.x;
-  float baseY = aInstPos.y;
-  float depth = aInstPos.z;
-  float height = aInstPos.w * (0.76 + 0.24 * uGrassVis);
-  float width = aInstStyle.x;
+  float jitterY = aInstPos.y;
+  float depthSeed = aInstPos.z;
+  float heightMul = aInstPos.w;
+  float widthMul = aInstStyle.x;
   float lean = aInstStyle.y;
   float phase = aInstStyle.z;
   float seed = aInstStyle.w;
@@ -246,19 +268,27 @@ void main() {
   float aspect = uRes.x / max(uRes.y, 1.0);
   float xScale = 1.0 / max(aspect, 0.72);
 
-  // Seamless endless lateral running wrap across the viewport!
-  // Nearer blades rush faster than distant blades when scrolling or switching pages.
-  float parallaxSpeed = 0.45 + depth * 1.45;
-  float wrappedX = mod(baseX - uJourney * parallaxSpeed + 1.24, 2.48) - 1.24;
+  // TRUE 3D FORWARD PERSPECTIVE Z-CYCLE: scrolling pulls grass blades toward you!
+  float z = fract(depthSeed + uRunZ * 0.42);
+  float persp = 0.46 + pow(z, 1.35) * 0.92;
 
-  float px = wrappedX - uMouse.x * (0.018 + depth * 0.068);
-  float py = baseY - uMouse.y * (0.010 + depth * 0.032) - (1.0 - uGrassVis) * (0.12 + depth * 0.14);
+  // Lateral wrap + radial perspective expansion from the vanishing point
+  float lateralX = mod(baseX - uJourney * (0.35 + z * 0.95) + 1.24, 2.48) - 1.24;
+  float px = lateralX * (0.72 + z * 0.56) - uMouse.x * (0.018 + z * 0.072);
 
-  // Coherent traveling prairie wind waves + subtle running-breeze surge from scroll velocity
-  float gustEnvelope = 0.62 + 0.38 * sin(uTime * 0.48 - px * 1.15);
-  float wavePrimary = sin(px * 3.4 - uTime * 1.55 + depth * 2.2 + phase * 0.25);
-  float waveRipple  = sin(px * 8.4 - uTime * 2.85 + phase * 1.35) * 0.32;
-  float runBreeze = clamp(uScrollVel * 0.85, -0.65, 0.65) * (0.35 + 0.65 * depth);
+  float hillSlope = 0.078 * MathSin(lateralX * 1.45) + 0.025 * MathSin(lateralX * 2.8 + 0.5);
+  float baseY = -0.58 - pow(z, 1.15) * 0.50 + hillSlope * (1.0 - z * 0.55) + jitterY;
+  float py = baseY - uMouse.y * (0.010 + z * 0.032) - (1.0 - uGrassVis) * (0.10 + z * 0.14);
+
+  float height = (0.068 + persp * 0.19) * heightMul * (0.78 + 0.22 * uGrassVis);
+  float width = (0.0020 + persp * 0.0038) * widthMul;
+
+  // Coherent traveling prairie wind waves + forward-running slipstream surge
+  float windSpd = 1.0 + uWindEnergy * 0.9;
+  float gustEnvelope = 0.62 + 0.38 * sin(uTime * 0.52 * windSpd - px * 1.15);
+  float wavePrimary = sin(px * 3.4 - uTime * 1.60 * windSpd + z * 2.4 + phase * 0.25);
+  float waveRipple  = sin(px * 8.4 - uTime * 2.90 * windSpd + phase * 1.35) * 0.32;
+  float runBreeze = (clamp(uScrollVel * 0.95, -0.85, 0.85) + uWindEnergy * 0.42) * (0.35 + 0.65 * z);
   float windForce = (0.38 + wavePrimary * 0.56 + waveRipple * 0.26) * gustEnvelope + runBreeze;
 
   // Interactive cursor aerodynamic wake
@@ -267,12 +297,12 @@ void main() {
   vec2 diff = bladeTipApprox - mouseNdc;
   diff.x *= aspect * 0.68;
   float dist = length(diff);
-  float wakeInfluence = smoothstep(0.36, 0.0, dist);
-  float pushDir = sign(diff.x + 0.0001) * 0.18 + uMouseVel.x * 2.4;
-  float interactiveBend = wakeInfluence * pushDir * (0.45 + 0.55 * depth);
+  float wakeInfluence = smoothstep(0.38, 0.0, dist);
+  float pushDir = sign(diff.x + 0.0001) * 0.20 + uMouseVel.x * 2.6;
+  float interactiveBend = wakeInfluence * pushDir * (0.45 + 0.55 * z);
 
-  float bend = pow(t, 1.85) * (lean + windForce * 0.21 + interactiveBend) * height * 2.35;
-  float droop = pow(t, 2.3) * abs(windForce + interactiveBend) * height * 0.18;
+  float bend = pow(t, 1.85) * (lean + windForce * 0.22 + interactiveBend) * height * 2.40;
+  float droop = pow(t, 2.3) * abs(windForce + interactiveBend) * height * 0.19;
 
   float taper = (1.0 - pow(t, 1.15));
   float halfW = width * taper * xScale;
@@ -282,17 +312,20 @@ void main() {
     py + t * height - droop
   );
 
+  // Smooth horizon birth (z near 0) and lens-pass exit (z near 1) so no blade ever pops!
+  float zFade = smoothstep(0.0, 0.14, z) * smoothstep(1.0, 0.88, z);
+
   vT = t;
   vEdge = side;
-  vDepth = depth;
+  vDepth = z;
   vWind = clamp(windForce * 0.5 + 0.5, 0.0, 1.0);
   vSeed = seed;
   vScreenY = pos.y * 0.5 + 0.5;
-  vVis = uGrassVis;
+  vVis = uGrassVis * zFade;
 
   gl_Position = vec4(pos, 0.0, 1.0);
 }
-`;
+`.replace(/MathSin/g, 'sin');
 
 const GRASS_FRAG = `#version 300 es
 precision highp float;
@@ -311,8 +344,8 @@ out vec4 fragColor;
 
 void main() {
   vec3 darkRoot = vec3(0.042, 0.052, 0.038);
-  vec3 darkMid  = mix(vec3(0.100, 0.128, 0.086), vec3(0.148, 0.162, 0.104), vSeed);
-  vec3 darkTip  = mix(vec3(0.290, 0.320, 0.225), vec3(0.455, 0.430, 0.305), vSeed * 0.65 + vWind * 0.35);
+  vec3 darkMid  = mix(vec3(0.100, 0.130, 0.088), vec3(0.152, 0.168, 0.106), vSeed);
+  vec3 darkTip  = mix(vec3(0.300, 0.332, 0.232), vec3(0.475, 0.448, 0.318), vSeed * 0.65 + vWind * 0.35);
 
   vec3 lightRoot = vec3(0.265, 0.238, 0.135);
   vec3 lightMid  = mix(vec3(0.455, 0.410, 0.235), vec3(0.585, 0.495, 0.280), vSeed);
@@ -329,17 +362,17 @@ void main() {
   float centerRib = 1.0 - 0.16 * abs(vEdge);
   col *= centerRib;
 
-  vec3 rimTint = mix(vec3(0.20, 0.19, 0.13), vec3(0.28, 0.23, 0.12), uLight);
-  col += rimTint * pow(vT, 2.1) * vWind * (0.40 + 0.40 * vDepth);
+  vec3 rimTint = mix(vec3(0.21, 0.20, 0.14), vec3(0.28, 0.23, 0.12), uLight);
+  col += rimTint * pow(vT, 2.1) * vWind * (0.42 + 0.40 * vDepth);
 
-  vec3 haze = mix(vec3(0.115, 0.132, 0.098), vec3(0.68, 0.63, 0.46), uLight);
-  col = mix(haze, col, 0.48 + 0.52 * vDepth);
+  vec3 haze = mix(vec3(0.115, 0.134, 0.100), vec3(0.68, 0.63, 0.46), uLight);
+  col = mix(haze, col, 0.46 + 0.54 * vDepth);
 
   vec3 canvasCol = mix(vec3(16.0, 18.0, 16.0) / 255.0, vec3(246.0, 244.0, 239.0) / 255.0, uLight);
   float bottomBlend = smoothstep(0.01, 0.12, vScreenY);
   col = mix(canvasCol, col, bottomBlend);
 
-  float depthAlpha = 0.36 + 0.64 * smoothstep(0.0, 0.55, vDepth);
+  float depthAlpha = 0.34 + 0.66 * smoothstep(0.0, 0.50, vDepth);
   float alpha = smoothstep(0.0, 0.18, vT) * edgeSoft * depthAlpha * vVis;
   alpha *= smoothstep(0.0, 0.06, vScreenY);
 
@@ -347,39 +380,123 @@ void main() {
 }
 `;
 
+/* ============================================================================
+   PASS 3: FLOWING AERODYNAMIC WIND RIBBONS
+   16 silk-thin luminous wind streamlines gliding gracefully across the open
+   grassland, surging organically with running speed & the "安 ↔ 野" wind field.
+   ============================================================================ */
+const WIND_VERT = `#version 300 es
+precision highp float;
+
+layout(location = 0) in vec2 aRibCoord;   // x: along ribbon (0..1), y: thickness side (-1..1)
+layout(location = 1) in vec4 aRibInst;    // x: phaseX, y: baseY (-0.55..0.18), z: speed, w: length
+
+uniform float uTime;
+uniform float uRunZ;
+uniform float uWindEnergy;
+uniform vec2 uMouse;
+
+out float vAlong;
+out float vSide;
+out float vEnergy;
+
+void main() {
+  float s = aRibCoord.x;
+  float side = aRibCoord.y;
+
+  float phase = aRibInst.x;
+  float baseY = aRibInst.y;
+  float spd = aRibInst.z;
+  float len = aRibInst.w * (0.85 + clamp(uWindEnergy, 0.0, 1.5) * 0.48);
+
+  // Continuous cycle sweeping across the prairie from left-horizon to right-edge
+  float travel = fract(phase + uTime * (0.075 + spd * 0.055) + uRunZ * (0.14 + spd * 0.10));
+  float headX = travel * 2.9 - 1.45;
+  float x = headX - s * len;
+
+  // Flowing S-curve wind contour
+  float waveY = sin(x * 2.4 - uTime * 1.15 + phase * 6.283) * 0.048
+              + cos(x * 5.2 + phase * 11.0) * 0.016;
+  float y = baseY + waveY - uMouse.y * 0.025;
+
+  // Tapered silk ribbon thickness
+  float taper = sin(s * 3.14159);
+  float thick = (0.0022 + clamp(uWindEnergy, 0.0, 1.2) * 0.0018) * taper;
+
+  vAlong = s;
+  vSide = side;
+  vEnergy = smoothstep(-1.35, -0.75, headX) * (1.0 - smoothstep(0.80, 1.40, headX));
+
+  gl_Position = vec4(x, y + side * thick, 0.0, 1.0);
+}
+`;
+
+const WIND_FRAG = `#version 300 es
+precision highp float;
+
+in float vAlong;
+in float vSide;
+in float vEnergy;
+
+uniform float uLight;
+uniform float uWindEnergy;
+uniform float uVeil;
+
+out vec4 fragColor;
+
+void main() {
+  float core = smoothstep(1.0, 0.0, abs(vSide));
+  float alongFade = sin(vAlong * 3.14159);
+  vec3 darkRibbon = vec3(0.76, 0.86, 0.69);
+  vec3 lightRibbon = vec3(0.99, 0.97, 0.88);
+  vec3 col = mix(darkRibbon, lightRibbon, uLight);
+
+  float baseVis = 0.055 + clamp(uWindEnergy, 0.0, 1.5) * 0.125;
+  float alpha = core * alongFade * vEnergy * baseVis * (1.0 - uVeil * 0.35);
+  fragColor = vec4(col, alpha);
+}
+`;
+
+/* ============================================================================
+   PASS 4: 3D-DEPTH LUMINOUS PRAIRIE LIGHT MOTES
+   ============================================================================ */
 const MOTE_VERT = `#version 300 es
 precision highp float;
 
-layout(location = 0) in vec4 aMote;
+layout(location = 0) in vec4 aMote; // x: seedX, y: seedY, z: depthSeed, w: size
 
 uniform float uTime;
 uniform vec2 uRes;
 uniform vec2 uMouse;
 uniform float uJourney;
+uniform float uRunZ;
+uniform float uWindEnergy;
 
 out float vAlpha;
 
 void main() {
   float sx = aMote.x;
   float sy = aMote.y;
-  float spd = aMote.z;
+  float depthSeed = aMote.z;
   float sz = aMote.w;
 
-  // Drift smoothly on the prairie breeze + glide past as you run through sections
-  float x = fract(sx + uTime * (0.016 + spd * 0.020) - uJourney * (0.18 + spd * 0.25)) * 2.2 - 1.1;
-  float bob = sin(uTime * (0.7 + spd * 0.9) + sx * 19.0) * 0.045;
-  float y = mix(-0.84, -0.05, sy) + bob;
+  // Forward 3D perspective drift as you run through the grassland
+  float z = fract(depthSeed + uRunZ * 0.28 + uTime * 0.015);
+  float rawX = fract(sx + uTime * (0.016 + z * 0.022) - uJourney * (0.18 + z * 0.28)) * 2.2 - 1.1;
+  float x = rawX * (0.78 + z * 0.42);
+  float bob = sin(uTime * (0.7 + depthSeed * 0.9) + sx * 19.0) * 0.042;
+  float y = mix(-0.82, 0.08, sy) + bob;
 
-  x -= uMouse.x * (0.025 + spd * 0.035);
-  y -= uMouse.y * 0.016;
+  x -= uMouse.x * (0.025 + z * 0.040);
+  y -= uMouse.y * 0.018;
 
-  float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + spd * 1.4) + sy * 27.0);
-  float edgeFade = smoothstep(-1.08, -0.82, x) * (1.0 - smoothstep(0.82, 1.08, x));
-  float bottomFade = smoothstep(-0.92, -0.68, y);
-  vAlpha = twinkle * edgeFade * bottomFade;
+  float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + depthSeed * 1.4) + sy * 27.0);
+  float edgeFade = smoothstep(-1.08, -0.80, x) * (1.0 - smoothstep(0.80, 1.08, x));
+  float zFade = smoothstep(0.0, 0.16, z) * smoothstep(1.0, 0.85, z);
+  vAlpha = twinkle * edgeFade * zFade * (0.85 + clamp(uWindEnergy, 0.0, 1.2) * 0.35);
 
   float dpr = clamp(uRes.x / 1280.0, 0.75, 1.5);
-  gl_PointSize = sz * dpr;
+  gl_PointSize = sz * (0.65 + z * 0.75) * dpr;
   gl_Position = vec4(x, y, 0.0, 1.0);
 }
 `;
@@ -399,12 +516,12 @@ void main() {
   if (d > 0.5) discard;
   float soft = pow(1.0 - d * 2.0, 2.2);
 
-  vec3 darkMote = vec3(0.88, 0.87, 0.70);
+  vec3 darkMote = vec3(0.88, 0.88, 0.72);
   vec3 lightMote = vec3(0.99, 0.96, 0.84);
   vec3 col = mix(darkMote, lightMote, uLight);
 
-  float veilDim = 1.0 - uVeil * 0.42;
-  fragColor = vec4(col, soft * vAlpha * mix(0.40, 0.50, uLight) * veilDim);
+  float veilDim = 1.0 - uVeil * 0.35;
+  fragColor = vec4(col, soft * vAlpha * mix(0.42, 0.52, uLight) * veilDim);
 }
 `;
 
@@ -488,8 +605,9 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
 
     const bgProg = linkProgram(gl, BG_VERT, BG_FRAG);
     const grassProg = linkProgram(gl, GRASS_VERT, GRASS_FRAG);
+    const windProg = linkProgram(gl, WIND_VERT, WIND_FRAG);
     const moteProg = linkProgram(gl, MOTE_VERT, MOTE_FRAG);
-    if (!bgProg || !grassProg || !moteProg) return;
+    if (!bgProg || !grassProg || !windProg || !moteProg) return;
 
     let disposed = false;
     const bgVao = gl.createVertexArray();
@@ -513,7 +631,6 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        // MIRRORED_REPEAT enables infinite seamless running across the prairie!
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         loadedCount += 1;
@@ -526,7 +643,7 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     loadTex('/images/wilderness-morning.jpg', texLight, 1);
 
     const isMobile = window.innerWidth < 768;
-    const BLADE_COUNT = isMobile ? 1650 : 3400;
+    const BLADE_COUNT = isMobile ? 1750 : 3600;
     const SEGMENTS = 6;
     const bladeVerts = new Float32Array((SEGMENTS + 1) * 2 * 2);
     let ptr = 0;
@@ -543,25 +660,24 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     const instStyle = new Float32Array(BLADE_COUNT * 4);
 
     for (let i = 0; i < BLADE_COUNT; i++) {
-      const depth = i / (BLADE_COUNT - 1);
+      const depthSeed = i / (BLADE_COUNT - 1);
       const x = rand() * 2.48 - 1.24;
-      const hillSlope = 0.085 * Math.sin(x * 1.45) + 0.028 * Math.sin(x * 2.8 + 0.5);
       const tuftCluster = 0.74 + 0.26 * Math.sin(x * 5.2 + 0.9) + 0.16 * Math.sin(x * 12.7 - 0.4);
-      const isTallStalk = rand() > 0.86 ? 1.35 : 1.0;
+      const isTallStalk = rand() > 0.85 ? 1.38 : 1.0;
 
-      const baseY = -0.62 - depth * 0.46 + hillSlope * (1.0 - depth * 0.55) + (rand() - 0.5) * 0.08;
-      const height = (0.085 + depth * 0.20) * (0.68 + rand() * 0.54) * tuftCluster * isTallStalk;
-      const width = (0.0024 + depth * 0.0040) * (0.72 + rand() * 0.56);
+      const jitterY = (rand() - 0.5) * 0.08;
+      const heightMul = (0.70 + rand() * 0.52) * tuftCluster * isTallStalk;
+      const widthMul = 0.72 + rand() * 0.56;
       const lean = (rand() - 0.28) * 0.38;
       const phase = rand() * Math.PI * 2.0;
       const colorSeed = rand();
 
       instPos[i * 4 + 0] = x;
-      instPos[i * 4 + 1] = baseY;
-      instPos[i * 4 + 2] = depth;
-      instPos[i * 4 + 3] = height;
+      instPos[i * 4 + 1] = jitterY;
+      instPos[i * 4 + 2] = depthSeed;
+      instPos[i * 4 + 3] = heightMul;
 
-      instStyle[i * 4 + 0] = width;
+      instStyle[i * 4 + 0] = widthMul;
       instStyle[i * 4 + 1] = lean;
       instStyle[i * 4 + 2] = phase;
       instStyle[i * 4 + 3] = colorSeed;
@@ -590,7 +706,42 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 0, 0);
     gl.vertexAttribDivisor(2, 1);
 
-    const MOTE_COUNT = isMobile ? 24 : 44;
+    // Wind Ribbons geometry (16 flowing silk curves across the steppe)
+    const RIBBON_COUNT = isMobile ? 10 : 16;
+    const RIB_SEGS = 28;
+    const ribVerts = new Float32Array((RIB_SEGS + 1) * 2 * 2);
+    let rptr = 0;
+    for (let i = 0; i <= RIB_SEGS; i++) {
+      const s = i / RIB_SEGS;
+      ribVerts[rptr++] = s;
+      ribVerts[rptr++] = -1.0;
+      ribVerts[rptr++] = s;
+      ribVerts[rptr++] = 1.0;
+    }
+    const ribInst = new Float32Array(RIBBON_COUNT * 4);
+    for (let i = 0; i < RIBBON_COUNT; i++) {
+      ribInst[i * 4 + 0] = rand();                        // phaseX
+      ribInst[i * 4 + 1] = -0.62 + rand() * 0.78;         // baseY across grassland & lower sky
+      ribInst[i * 4 + 2] = 0.45 + rand() * 0.95;          // speed
+      ribInst[i * 4 + 3] = 0.36 + rand() * 0.46;          // length
+    }
+    const windVao = gl.createVertexArray();
+    gl.bindVertexArray(windVao);
+    const ribGeomBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, ribGeomBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, ribVerts, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+    const ribInstBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, ribInstBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, ribInst, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(1, 1);
+
+    // Prairie Light Motes
+    const MOTE_COUNT = isMobile ? 28 : 48;
     const moteData = new Float32Array(MOTE_COUNT * 4);
     for (let i = 0; i < MOTE_COUNT; i++) {
       moteData[i * 4 + 0] = rand();
@@ -617,6 +768,9 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       light: gl.getUniformLocation(bgProg, 'uLight'),
       mouse: gl.getUniformLocation(bgProg, 'uMouse'),
       journey: gl.getUniformLocation(bgProg, 'uJourney'),
+      runZ: gl.getUniformLocation(bgProg, 'uRunZ'),
+      scrollProg: gl.getUniformLocation(bgProg, 'uScrollProg'),
+      windEnergy: gl.getUniformLocation(bgProg, 'uWindEnergy'),
       pitchY: gl.getUniformLocation(bgProg, 'uPitchY'),
       zoom: gl.getUniformLocation(bgProg, 'uZoom'),
       veil: gl.getUniformLocation(bgProg, 'uVeil'),
@@ -628,14 +782,26 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       mouse: gl.getUniformLocation(grassProg, 'uMouse'),
       mouseVel: gl.getUniformLocation(grassProg, 'uMouseVel'),
       journey: gl.getUniformLocation(grassProg, 'uJourney'),
+      runZ: gl.getUniformLocation(grassProg, 'uRunZ'),
       scrollVel: gl.getUniformLocation(grassProg, 'uScrollVel'),
+      windEnergy: gl.getUniformLocation(grassProg, 'uWindEnergy'),
       grassVis: gl.getUniformLocation(grassProg, 'uGrassVis'),
+    };
+    const uWind = {
+      time: gl.getUniformLocation(windProg, 'uTime'),
+      runZ: gl.getUniformLocation(windProg, 'uRunZ'),
+      windEnergy: gl.getUniformLocation(windProg, 'uWindEnergy'),
+      mouse: gl.getUniformLocation(windProg, 'uMouse'),
+      light: gl.getUniformLocation(windProg, 'uLight'),
+      veil: gl.getUniformLocation(windProg, 'uVeil'),
     };
     const uMote = {
       time: gl.getUniformLocation(moteProg, 'uTime'),
       res: gl.getUniformLocation(moteProg, 'uRes'),
       mouse: gl.getUniformLocation(moteProg, 'uMouse'),
       journey: gl.getUniformLocation(moteProg, 'uJourney'),
+      runZ: gl.getUniformLocation(moteProg, 'uRunZ'),
+      windEnergy: gl.getUniformLocation(moteProg, 'uWindEnergy'),
       light: gl.getUniformLocation(moteProg, 'uLight'),
       veil: gl.getUniformLocation(moteProg, 'uVeil'),
     };
@@ -665,13 +831,15 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
     let mouseVelX = 0;
     let mouseVelY = 0;
 
-    // Continuous journey camera state (smoothly glides across pages AND scroll positions!)
     const initCam = PAGE_CAMERA[pageRef.current];
     let curJourney = initCam.panX;
+    let curRunZ = 0;
+    let curScrollProg = 0;
     let curPitchY = initCam.pitchY;
     let curZoom = initCam.zoom;
     let curVeil = initCam.baseVeil;
     let curGrassVis = initCam.grassVis;
+    let curWindEnergy = 0.25;
     let prevScrollY = window.scrollY || 0;
     let curScrollVel = 0;
 
@@ -698,32 +866,40 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       const sy = window.scrollY || 0;
       const progress = Math.max(0, Math.min(1, sy / maxScroll));
 
-      // Running stride: scrolling down advances eastward along the endless prairie
-      const scrollStride = progress * (page === 'home' ? 0.92 : 0.42);
+      // Continuous forward-running stride + extra horizontal rush inside the sticky timeline
+      const timelineBoost = prairieBus.timelineProgress * 0.85;
+      const scrollStride = progress * (page === 'home' ? 1.15 : 0.48) + timelineBoost;
       const targetJourney = cam.panX + scrollStride;
+      const targetRunZ =
+        (sy / Math.max(420, vh)) * 0.52 +
+        cam.panX * 1.4 +
+        prairieBus.timelineProgress * 1.65;
 
-      // Home Hero stays wide open (veil = 0) at scroll 0, smoothly deepens behind content cards,
-      // then opens slightly at the Footer so swaying grass blades close the journey full-circle.
       let targetVeil = cam.baseVeil;
       let targetGrassVis = cam.grassVis;
-      let targetPitchY = cam.pitchY - progress * 0.032;
-      let targetZoom = cam.zoom + Math.sin(progress * Math.PI) * 0.055;
+      let targetPitchY = cam.pitchY - progress * 0.028;
+      let targetZoom = cam.zoom + Math.sin(progress * Math.PI) * 0.065;
 
       if (page === 'home') {
-        const heroExit = Math.max(0, Math.min(1, (sy - vh * 0.22) / (vh * 0.52)));
-        const footerOpen = Math.max(0, Math.min(1, (progress - 0.86) / 0.14));
-        targetVeil = heroExit * 0.58 - footerOpen * 0.18;
-        targetGrassVis = 1.0 - heroExit * 0.34 + footerOpen * 0.22;
+        const heroExit = Math.max(0, Math.min(1, (sy - vh * 0.25) / (vh * 0.55)));
+        const footerOpen = Math.max(0, Math.min(1, (progress - 0.88) / 0.12));
+        // Lighter breathing veil (max 0.42) — and opens wide to 0.20 during the sticky running timeline!
+        const baseHomeVeil = heroExit * 0.42 - footerOpen * 0.16;
+        targetVeil = baseHomeVeil * (1 - prairieBus.timelineOpen * 0.52);
+        targetGrassVis = Math.min(
+          1.0,
+          1.0 - heroExit * 0.22 + prairieBus.timelineOpen * 0.22 + footerOpen * 0.18
+        );
       }
 
-      return { targetJourney, targetPitchY, targetZoom, targetVeil, targetGrassVis, sy };
+      return { targetJourney, targetRunZ, targetPitchY, targetZoom, targetVeil, targetGrassVis, progress, sy };
     };
 
     const drawFrame = () => {
       gl.disable(gl.DEPTH_TEST);
       gl.disable(gl.BLEND);
 
-      // Pass 1: Continuous Living Prairie Horizon
+      // Pass 1: Endless Living Horizon
       gl.useProgram(bgProg);
       gl.bindVertexArray(bgVao);
       gl.activeTexture(gl.TEXTURE0);
@@ -738,6 +914,9 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       gl.uniform1f(uBg.light, curLight);
       gl.uniform2f(uBg.mouse, curMouseX, curMouseY);
       gl.uniform1f(uBg.journey, curJourney);
+      gl.uniform1f(uBg.runZ, curRunZ);
+      gl.uniform1f(uBg.scrollProg, curScrollProg);
+      gl.uniform1f(uBg.windEnergy, curWindEnergy);
       gl.uniform1f(uBg.pitchY, curPitchY);
       gl.uniform1f(uBg.zoom, curZoom);
       gl.uniform1f(uBg.veil, curVeil);
@@ -746,7 +925,7 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-      // Pass 2: Seamless Parallax-Wrapped Foreground Windblown Grass Blades
+      // Pass 2: 3D Perspective Forward-Rushing Grass Field
       gl.useProgram(grassProg);
       gl.bindVertexArray(grassVao);
       gl.uniform1f(uGrass.time, time);
@@ -755,17 +934,32 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       gl.uniform2f(uGrass.mouse, curMouseX, curMouseY);
       gl.uniform2f(uGrass.mouseVel, mouseVelX, mouseVelY);
       gl.uniform1f(uGrass.journey, curJourney);
+      gl.uniform1f(uGrass.runZ, curRunZ);
       gl.uniform1f(uGrass.scrollVel, curScrollVel);
+      gl.uniform1f(uGrass.windEnergy, curWindEnergy);
       gl.uniform1f(uGrass.grassVis, curGrassVis);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGMENTS + 1) * 2, BLADE_COUNT);
 
-      // Pass 3: Wind-Borne Prairie Light Motes
+      // Pass 3: Flowing Aerodynamic Wind Ribbons
+      gl.useProgram(windProg);
+      gl.bindVertexArray(windVao);
+      gl.uniform1f(uWind.time, time);
+      gl.uniform1f(uWind.runZ, curRunZ);
+      gl.uniform1f(uWind.windEnergy, curWindEnergy);
+      gl.uniform2f(uWind.mouse, curMouseX, curMouseY);
+      gl.uniform1f(uWind.light, curLight);
+      gl.uniform1f(uWind.veil, curVeil);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (RIB_SEGS + 1) * 2, RIBBON_COUNT);
+
+      // Pass 4: 3D-Depth Prairie Light Motes
       gl.useProgram(moteProg);
       gl.bindVertexArray(moteVao);
       gl.uniform1f(uMote.time, time);
       gl.uniform2f(uMote.res, width, height);
       gl.uniform2f(uMote.mouse, curMouseX, curMouseY);
       gl.uniform1f(uMote.journey, curJourney);
+      gl.uniform1f(uMote.runZ, curRunZ);
+      gl.uniform1f(uMote.windEnergy, curWindEnergy);
       gl.uniform1f(uMote.light, curLight);
       gl.uniform1f(uMote.veil, curVeil);
       gl.drawArrays(gl.POINTS, 0, MOTE_COUNT);
@@ -788,17 +982,39 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       mouseVelX = mouseVelX * 0.84 + ((curMouseX - prevMX) / dt) * 0.16;
       mouseVelY = mouseVelY * 0.84 + ((curMouseY - prevMY) / dt) * 0.16;
 
-      const { targetJourney, targetPitchY, targetZoom, targetVeil, targetGrassVis, sy } = computeTargets();
+      const {
+        targetJourney,
+        targetRunZ,
+        targetPitchY,
+        targetZoom,
+        targetVeil,
+        targetGrassVis,
+        progress,
+        sy,
+      } = computeTargets();
+
       const rawScrollVel = (sy - prevScrollY) / Math.max(1, window.innerHeight || 900) / dt;
       prevScrollY = sy;
-      curScrollVel = curScrollVel * 0.86 + Math.max(-2.5, Math.min(2.5, rawScrollVel)) * 0.14;
+      curScrollVel = curScrollVel * 0.85 + Math.max(-3.0, Math.min(3.0, rawScrollVel)) * 0.15;
 
-      const camSmooth = Math.min(1, dt * 4.4);
+      // Decay transient wind gusts smoothly
+      prairieBus.windImpulse *= Math.exp(-dt * 2.2);
+      const targetWindEnergy =
+        0.12 +
+        prairieBus.wildBalance * 0.34 +
+        Math.min(1.1, Math.abs(curScrollVel) * 0.65) +
+        prairieBus.windImpulse +
+        prairieBus.timelineOpen * 0.28;
+
+      const camSmooth = Math.min(1, dt * 4.8);
       curJourney += (targetJourney - curJourney) * camSmooth;
+      curRunZ += (targetRunZ - curRunZ) * Math.min(1, dt * 5.5);
+      curScrollProg += (progress - curScrollProg) * camSmooth;
       curPitchY += (targetPitchY - curPitchY) * camSmooth;
       curZoom += (targetZoom - curZoom) * camSmooth;
       curVeil += (targetVeil - curVeil) * Math.min(1, dt * 5.0);
       curGrassVis += (targetGrassVis - curGrassVis) * camSmooth;
+      curWindEnergy += (targetWindEnergy - curWindEnergy) * Math.min(1, dt * 4.5);
 
       drawFrame();
 
@@ -842,14 +1058,18 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       gl.deleteBuffer(bladeBuf);
       gl.deleteBuffer(posBuf);
       gl.deleteBuffer(styleBuf);
+      gl.deleteBuffer(ribGeomBuf);
+      gl.deleteBuffer(ribInstBuf);
       gl.deleteBuffer(moteBuf);
       gl.deleteVertexArray(bgVao);
       gl.deleteVertexArray(grassVao);
+      gl.deleteVertexArray(windVao);
       gl.deleteVertexArray(moteVao);
       gl.deleteTexture(texDark);
       gl.deleteTexture(texLight);
       gl.deleteProgram(bgProg);
       gl.deleteProgram(grassProg);
+      gl.deleteProgram(windProg);
       gl.deleteProgram(moteProg);
     };
   }, []);
@@ -861,7 +1081,6 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
     >
-      {/* Instant FCP photographic fallback (also serves reduced-motion / non-WebGL2 devices) */}
       <img
         src="/images/wilderness-twilight.jpg"
         alt=""
@@ -879,7 +1098,6 @@ export const WildernessLivingCanvas: React.FC<Props> = ({ theme, activePage }) =
         }`}
       />
 
-      {/* Persistent Root-Level Real-Time WebGL2 Living Prairie World */}
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 w-full h-full block transition-opacity duration-500 ease-out ${

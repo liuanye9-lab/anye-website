@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
 import { PageId } from '../content/siteData';
 import { SegmentedControl } from './SegmentedControl';
+import { OrblingMini } from './OrblingElements';
+import { prairieBus, triggerPrairieGust } from '../utils/prairieBus';
 
 export interface TimelineMilestone {
   id: string;
@@ -125,16 +127,114 @@ type TimelineFilter = 'all' | 'highlight' | 'journey';
 
 interface Props {
   compact?: boolean;
+  /** Desktop sticky pinned horizontal horizon run (used on HomePage); gracefully adapts on mobile & reduced motion */
+  stickyHorizontal?: boolean;
   onNavigate?: (page: PageId, detailId?: string) => void;
   onOpenCase?: (workId: string) => void;
 }
 
-export const JourneyTimeline: React.FC<Props> = ({ compact = false, onNavigate, onOpenCase }) => {
+export const JourneyTimeline: React.FC<Props> = ({
+  compact = false,
+  stickyHorizontal = false,
+  onNavigate,
+  onOpenCase,
+}) => {
   const [filter, setFilter] = useState<TimelineFilter>('all');
   const [activeId, setActiveId] = useState<string>('ice-snow-world');
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [isDesktopSticky, setIsDesktopSticky] = useState<boolean>(false);
+
+  const runwayRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const railFillRef = useRef<HTMLDivElement | null>(null);
+  const runnerRef = useRef<HTMLDivElement | null>(null);
+  const mobileCarouselRef = useRef<HTMLDivElement | null>(null);
 
   const items =
     filter === 'all' ? LIFE_MILESTONES : LIFE_MILESTONES.filter((m) => m.kind === filter);
+
+  // Detect desktop >= 1024px & reduced-motion for Sticky Pinned Horizontal Run
+  useEffect(() => {
+    if (!stickyHorizontal) {
+      setIsDesktopSticky(false);
+      return;
+    }
+    const updateMode = () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setIsDesktopSticky(!reduced && window.innerWidth >= 1024);
+    };
+    updateMode();
+    window.addEventListener('resize', updateMode, { passive: true });
+    return () => window.removeEventListener('resize', updateMode);
+  }, [stickyHorizontal]);
+
+  // Pure passive-scroll + rAF horizontal horizon choreography (Zero idle CPU when stationary!)
+  useEffect(() => {
+    if (!isDesktopSticky) {
+      prairieBus.timelineOpen = 0;
+      prairieBus.timelineProgress = 0;
+      return;
+    }
+
+    let rafPending = false;
+    let lastReportedIdx = -1;
+
+    const syncHorizontal = () => {
+      rafPending = false;
+      const runway = runwayRef.current;
+      const stage = stageRef.current;
+      const track = trackRef.current;
+      if (!runway || !stage || !track) return;
+
+      const rect = runway.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const stickyOffset = 56; // top-14 nav height
+      const scrollSpan = Math.max(1, runway.offsetHeight - (vh - stickyOffset));
+      const traveled = stickyOffset - rect.top;
+      const progress = Math.max(0, Math.min(1, traveled / scrollSpan));
+
+      // Compute smooth open veil signal: 0 before entry -> 1 across runway -> 0 after exit
+      const enterFactor = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.65)));
+      const exitFactor = Math.max(0, Math.min(1, (rect.bottom - vh * 0.25) / (vh * 0.65)));
+      prairieBus.timelineOpen = Math.min(enterFactor, exitFactor);
+      prairieBus.timelineProgress = progress;
+
+      // Apply exact GPU horizontal glide on the card track
+      const maxShift = Math.max(0, track.scrollWidth - stage.clientWidth + 64);
+      track.style.transform = `translate3d(${(-progress * maxShift).toFixed(1)}px, 0, 0)`;
+
+      // Sync luminous horizon rail & gliding Jade Orbling runner
+      if (railFillRef.current) {
+        railFillRef.current.style.transform = `scaleX(${Math.max(0.03, progress).toFixed(4)})`;
+      }
+      if (runnerRef.current) {
+        runnerRef.current.style.left = `${(progress * 100).toFixed(2)}%`;
+      }
+
+      const idx = Math.min(items.length - 1, Math.round(progress * Math.max(0, items.length - 1)));
+      if (idx !== lastReportedIdx) {
+        lastReportedIdx = idx;
+        setActiveIdx(idx);
+      }
+    };
+
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(syncHorizontal);
+    };
+
+    syncHorizontal();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      prairieBus.timelineOpen = 0;
+      prairieBus.timelineProgress = 0;
+    };
+  }, [isDesktopSticky, items.length]);
 
   const handleAction = (action: NonNullable<TimelineMilestone['action']>) => {
     if (action.page === 'works' && action.detailId && onOpenCase) {
@@ -144,12 +244,424 @@ export const JourneyTimeline: React.FC<Props> = ({ compact = false, onNavigate, 
     onNavigate?.(action.page, action.detailId);
   };
 
+  const scrollToMilestoneIndex = (targetIdx: number) => {
+    const clamped = Math.max(0, Math.min(items.length - 1, targetIdx));
+    triggerPrairieGust(0.75);
+    if (isDesktopSticky && runwayRef.current) {
+      const runway = runwayRef.current;
+      const vh = window.innerHeight || 900;
+      const stickyOffset = 56;
+      const scrollSpan = Math.max(1, runway.offsetHeight - (vh - stickyOffset));
+      const runwayDocTop = runway.getBoundingClientRect().top + window.scrollY;
+      const frac = items.length <= 1 ? 0 : clamped / (items.length - 1);
+      window.scrollTo({
+        top: runwayDocTop - stickyOffset + frac * scrollSpan,
+        behavior: 'smooth',
+      });
+      setActiveIdx(clamped);
+      return;
+    }
+    if (mobileCarouselRef.current) {
+      const child = mobileCarouselRef.current.children[clamped] as HTMLElement | undefined;
+      child?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      setActiveIdx(clamped);
+    }
+  };
+
+  const currentNode = items[Math.min(activeIdx, items.length - 1)] ?? items[0];
+
+  /* ==========================================================================
+     MODE 1: DESKTOP STICKY PINNED HORIZONTAL HORIZON RUN (HomePage lg+)
+     Vertical scrolling turns smoothly into running horizontally along the open
+     living prairie horizon while all 9 milestones glide past in crystal clarity.
+     ========================================================================== */
+  if (isDesktopSticky) {
+    const runwayVh = Math.max(210, items.length * 38);
+
+    return (
+      <section
+        id="anye-timeline"
+        ref={runwayRef}
+        className="scroll-mt-20 relative w-full"
+        style={{ height: `${runwayVh}vh` }}
+      >
+        <div
+          ref={stageRef}
+          className="sticky top-14 h-[calc(100vh-3.5rem)] w-full overflow-x-clip flex flex-col justify-between py-6 xl:py-8"
+        >
+          {/* Top Compact Header + Filter + Mileage Counter */}
+          <div className="max-w-5xl w-full mx-auto px-8 flex flex-col gap-4 shrink-0">
+            <div
+              className="pb-4 border-b flex flex-wrap items-center justify-between gap-4"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-3 text-xs font-mono-meta">
+                  <span style={{ color: 'var(--accent-primary)' }}>01</span>
+                  <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
+                    人生与创造时间轴 · 地平线奔跑轨迹
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  向下滑动即沿草原地平线向前穿行——大型实景项目、行业大会现场、书籍出版与 AI 商业落地连成一线。
+                </p>
+              </div>
+
+              <SegmentedControl<TimelineFilter>
+                ariaLabel="筛选时间轴节点"
+                size="sm"
+                value={filter}
+                onChange={(next) => {
+                  setFilter(next);
+                  setActiveIdx(0);
+                }}
+                options={[
+                  { id: 'all', label: '全部节点', count: LIFE_MILESTONES.length },
+                  {
+                    id: 'highlight',
+                    label: '高光与出版',
+                    count: LIFE_MILESTONES.filter((m) => m.kind === 'highlight').length,
+                  },
+                  {
+                    id: 'journey',
+                    label: '跨界轨迹',
+                    count: LIFE_MILESTONES.filter((m) => m.kind === 'journey').length,
+                  },
+                ]}
+              />
+            </div>
+
+            {/* Luminous Horizon Rail with Gliding Jade Orbling Runner */}
+            <div className="flex items-center gap-4">
+              <div className="relative flex-1 h-7 flex items-center">
+                <div
+                  className="w-full h-[2px] rounded-full overflow-hidden"
+                  style={{ backgroundColor: 'var(--border-strong)' }}
+                >
+                  <div
+                    ref={railFillRef}
+                    className="w-full h-full origin-left will-change-transform"
+                    style={{
+                      transform: 'scaleX(0.05)',
+                      background:
+                        'linear-gradient(90deg, var(--accent-primary) 0%, #D9E8CE 100%)',
+                    }}
+                  />
+                </div>
+                <div
+                  ref={runnerRef}
+                  aria-hidden="true"
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
+                  style={{ left: '0%' }}
+                >
+                  <OrblingMini size={26} />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0 text-xs font-mono-meta">
+                <span
+                  className="px-3 py-1 rounded-full anye-glass-pill border"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                >
+                  {String(activeIdx + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')} · {currentNode?.era}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => scrollToMilestoneIndex(activeIdx - 1)}
+                  disabled={activeIdx <= 0}
+                  aria-label="上一节点"
+                  className="min-w-[36px] min-h-[36px] rounded-full border anye-glass-pill inline-flex items-center justify-center cursor-pointer disabled:opacity-35 hover:border-[var(--accent-primary)] transition-colors"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToMilestoneIndex(activeIdx + 1)}
+                  disabled={activeIdx >= items.length - 1}
+                  aria-label="下一节点"
+                  className="min-w-[36px] min-h-[36px] rounded-full border anye-glass-pill inline-flex items-center justify-center cursor-pointer disabled:opacity-35 hover:border-[var(--accent-primary)] transition-colors"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Horizontal Gliding Milestone Track Over the Wide-Open Living Prairie */}
+          <div className="w-full my-auto py-4">
+            <div
+              ref={trackRef}
+              className="flex items-stretch gap-6 pl-[max(2rem,calc((100vw-64rem)/2+2rem))] pr-[28vw] will-change-transform"
+            >
+              {items.map((node, idx) => {
+                const isHighlight = node.kind === 'highlight';
+                const isCurrent = idx === activeIdx;
+
+                return (
+                  <article
+                    key={node.id}
+                    className="anye-card shrink-0 w-[356px] xl:w-[392px] rounded-[24px] border p-6 flex flex-col justify-between gap-5 transition-colors"
+                    style={{
+                      backgroundColor: isCurrent ? 'var(--bg-elevated)' : 'var(--bg-surface)',
+                      borderColor: isCurrent
+                        ? 'var(--accent-primary)'
+                        : isHighlight
+                        ? 'var(--border-strong)'
+                        : 'var(--border-subtle)',
+                    }}
+                  >
+                    <div className="flex flex-col gap-4">
+                      {/* Era + Tag + Index */}
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono-meta">
+                        <span style={{ color: 'var(--accent-primary)' }}>
+                          {String(idx + 1).padStart(2, '0')} · {node.era}
+                        </span>
+                        <span
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full"
+                          style={{
+                            backgroundColor: isHighlight
+                              ? 'var(--bg-accent-subtle)'
+                              : 'var(--surface-low)',
+                            color: isHighlight ? 'var(--accent-primary)' : 'var(--text-muted)',
+                          }}
+                        >
+                          {isHighlight ? (
+                            <Sparkles className="w-3.5 h-3.5" />
+                          ) : (
+                            <Compass className="w-3.5 h-3.5" />
+                          )}
+                          <span>{node.tag}</span>
+                        </span>
+                      </div>
+
+                      <h3 className="font-display-zh text-2xl font-normal text-[var(--text-primary)] leading-snug">
+                        {node.title}
+                      </h3>
+
+                      <p
+                        className="text-sm leading-[1.8] text-pretty-zh"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {node.summary}
+                      </p>
+
+                      <p
+                        className="text-xs sm:text-sm leading-[1.8] text-pretty-zh pt-3 border-t"
+                        style={{
+                          borderColor: 'var(--border-subtle)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        {node.detail}
+                      </p>
+                    </div>
+
+                    {/* Footer Status / Action */}
+                    <div className="flex items-center justify-between gap-3 pt-2">
+                      {node.statusNote ? (
+                        <span
+                          className="inline-flex items-center gap-2 text-xs font-mono-meta px-3 py-1 rounded-full border"
+                          style={{
+                            borderColor: 'var(--border-subtle)',
+                            color: 'var(--text-muted)',
+                          }}
+                        >
+                          <BookOpen
+                            className="w-3.5 h-3.5"
+                            style={{ color: 'var(--accent-primary)' }}
+                          />
+                          <span>{node.statusNote}</span>
+                        </span>
+                      ) : (
+                        <span className="text-xs font-mono-meta" style={{ color: 'var(--text-muted)' }}>
+                          ANYE TRAIL · {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      )}
+
+                      {node.action && (
+                        <button
+                          type="button"
+                          onClick={() => handleAction(node.action!)}
+                          className="anye-state-layer min-h-[36px] px-4 py-2 rounded-full inline-flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0"
+                          style={{ color: 'var(--accent-primary)' }}
+                        >
+                          <span>{node.action.label}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom Interactive Milestone Quick-Jump Dots */}
+          <div className="max-w-5xl w-full mx-auto px-8 flex items-center justify-between gap-4 text-xs font-mono-meta shrink-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              {items.map((node, idx) => (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => scrollToMilestoneIndex(idx)}
+                    className="min-h-[32px] px-3 py-1 rounded-full border cursor-pointer transition-colors"
+                  style={{
+                    borderColor:
+                      idx === activeIdx ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                    backgroundColor:
+                      idx === activeIdx ? 'var(--bg-accent-subtle)' : 'var(--surface-glass)',
+                    color:
+                      idx === activeIdx ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {String(idx + 1).padStart(2, '0')} {node.tag.split(' · ')[0]}
+                </button>
+              ))}
+            </div>
+            <span className="hidden xl:inline whitespace-nowrap shrink-0" style={{ color: 'var(--text-muted)' }}>
+              继续滚轮穿越草原 ↓
+            </span>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ==========================================================================
+     MODE 2: MOBILE HORIZONTAL SWIPE CAROUSEL (when stickyHorizontal=true on < lg)
+     ========================================================================== */
+  if (stickyHorizontal) {
+    return (
+      <section
+        id="anye-timeline"
+        className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-6"
+      >
+        <div
+          className="pb-4 border-b flex flex-wrap items-center justify-between gap-4"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-3 text-xs font-mono-meta">
+              <span style={{ color: 'var(--accent-primary)' }}>01</span>
+              <h2 className="font-sans text-sm font-medium text-[var(--text-primary)]">
+                人生与创造时间轴
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              左右轻滑穿越我的 9 个成长与高光节点。
+            </p>
+          </div>
+
+          <SegmentedControl<TimelineFilter>
+            ariaLabel="筛选时间轴节点"
+            size="sm"
+            value={filter}
+            onChange={(next) => {
+              setFilter(next);
+              setActiveIdx(0);
+            }}
+            options={[
+              { id: 'all', label: '全部节点', count: LIFE_MILESTONES.length },
+              {
+                id: 'highlight',
+                label: '高光与出版',
+                count: LIFE_MILESTONES.filter((m) => m.kind === 'highlight').length,
+              },
+              {
+                id: 'journey',
+                label: '跨界轨迹',
+                count: LIFE_MILESTONES.filter((m) => m.kind === 'journey').length,
+              },
+            ]}
+          />
+        </div>
+
+        <div
+          ref={mobileCarouselRef}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory anye-no-scrollbar pb-2 -mx-4 px-4"
+        >
+          {items.map((node, idx) => {
+            const isHighlight = node.kind === 'highlight';
+            return (
+              <article
+                key={node.id}
+                className="anye-card snap-center shrink-0 w-[84vw] max-w-[360px] rounded-[20px] border p-5 flex flex-col justify-between gap-4"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: isHighlight ? 'var(--border-strong)' : 'var(--border-subtle)',
+                }}
+              >
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono-meta">
+                    <span style={{ color: 'var(--accent-primary)' }}>
+                      {String(idx + 1).padStart(2, '0')} · {node.era}
+                    </span>
+                    <span
+                      className="px-2.5 py-1 rounded-full"
+                      style={{
+                        backgroundColor: isHighlight
+                          ? 'var(--bg-accent-subtle)'
+                          : 'var(--surface-low)',
+                        color: isHighlight ? 'var(--accent-primary)' : 'var(--text-muted)',
+                      }}
+                    >
+                      {node.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-display-zh text-xl font-normal text-[var(--text-primary)] leading-snug">
+                    {node.title}
+                  </h3>
+                  <p className="text-sm leading-[1.8]" style={{ color: 'var(--text-secondary)' }}>
+                    {node.summary}
+                  </p>
+                  <p
+                    className="text-xs leading-[1.8] pt-3 border-t"
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                  >
+                    {node.detail}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {node.statusNote && (
+                    <span
+                      className="inline-flex items-center gap-1.5 text-xs font-mono-meta px-3 py-1 rounded-full border"
+                      style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                    >
+                      <BookOpen className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+                      <span>{node.statusNote}</span>
+                    </span>
+                  )}
+                  {node.action && (
+                    <button
+                      type="button"
+                      onClick={() => handleAction(node.action!)}
+                      className="anye-state-layer min-h-[44px] px-3 py-2 rounded-full inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"
+                      style={{ color: 'var(--accent-primary)' }}
+                    >
+                      <span>{node.action.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
+
+  /* ==========================================================================
+     MODE 3: VERTICAL CONTINUOUS SPINE TIMELINE (AboutPage)
+     ========================================================================== */
   return (
     <section
       id="anye-timeline"
       className="scroll-mt-24 max-w-5xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-8"
     >
-      {/* Header + Filter */}
       <div
         className="pb-4 border-b flex flex-wrap items-center justify-between gap-4"
         style={{ borderColor: 'var(--border-subtle)' }}
@@ -187,9 +699,7 @@ export const JourneyTimeline: React.FC<Props> = ({ compact = false, onNavigate, 
         />
       </div>
 
-      {/* Continuous Vertical Running Trail Spine */}
       <div className="relative flex flex-col gap-4 pl-6 sm:pl-10">
-        {/* Continuous vertical spine connecting every life node */}
         <span
           aria-hidden="true"
           className="absolute left-[9px] sm:left-[15px] top-3 bottom-3 w-px"
@@ -205,7 +715,6 @@ export const JourneyTimeline: React.FC<Props> = ({ compact = false, onNavigate, 
 
           return (
             <div key={node.id} className="relative">
-              {/* Node Anchor Marker on the continuous spine */}
               <span
                 aria-hidden="true"
                 className="absolute -left-6 sm:-left-10 top-6 w-[19px] h-[19px] sm:w-[31px] sm:h-[31px] flex items-center justify-center"

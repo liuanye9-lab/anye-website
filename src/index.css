@@ -17,7 +17,7 @@
     min-height: 100vh;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     transition:
       background-color var(--duration-theme) var(--ease-emphasized),
       color var(--duration-theme) var(--ease-emphasized);
@@ -124,26 +124,41 @@
 /* Unified Frosted Architectural Glass Surfaces over the Persistent Living Prairie */
 .anye-surface-plate {
   background-color: var(--bg-surface);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow-surface);
 }
 .anye-surface-low {
   background-color: var(--surface-low);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
   box-shadow: inset 0 1px 0 var(--rim-highlight);
 }
 .anye-surface-elevated {
   background-color: var(--bg-elevated);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   box-shadow: inset 0 1px 0 var(--rim-highlight);
 }
 .anye-glass-pill {
   background-color: var(--surface-glass);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+/* Scroll-linked kinetic arrival wrapper (pure GPU transform, never hidden at opacity:0) */
+.anye-kinetic {
+  will-change: transform;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels */
+.anye-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.anye-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Stationary Hit-Box Interactive Card (BC-17 compliant + M3 State Layer Elevation) */

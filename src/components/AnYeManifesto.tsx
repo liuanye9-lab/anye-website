@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { PageId } from '../content/siteData';
 import { OrblingMini } from './OrblingElements';
 import { SegmentedControl } from './SegmentedControl';
+import { setWildBalance } from '../utils/prairieBus';
 
 interface Props {
   onNavigate: (page: PageId, detailId?: string) => void;
@@ -89,8 +90,30 @@ const POSITIONING_AXIS: {
 ];
 
 export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
-  const [tab, setTab] = useState<PhilosophyTab>('ye');
+  // 0 = pure 安 (Anchor), 100 = pure 野 (Wilderness) — directly couples to the live WebGL2 prairie wind!
+  const [tension, setTension] = useState<number>(78);
+  const tab: PhilosophyTab = tension < 50 ? 'an' : 'ye';
   const active = PHILOSOPHY_COPY[tab];
+
+  const handleSelectTab = (next: PhilosophyTab) => {
+    const targetVal = next === 'an' ? 18 : 84;
+    setTension(targetVal);
+    setWildBalance(targetVal / 100);
+  };
+
+  const handleSliderChange = (val: number) => {
+    setTension(val);
+    setWildBalance(val / 100);
+  };
+
+  const wild = tension / 100;
+  // Geometric Brand-Board Morph: tight concentric anchor rings -> sweeping organic prairie wind wave
+  const anchorX = 96 - wild * 36;
+  const ringR1 = 28 - wild * 6;
+  const ringR2 = 54 - wild * 12;
+  const waveLift = 12 + wild * 54;
+  const waveSpread = 8 + wild * 42;
+  const waveOpacity = 0.16 + wild * 0.42;
 
   return (
     <section
@@ -111,23 +134,127 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
         <span style={{ color: 'var(--text-muted)' }}>ANCHOR × WILDERNESS</span>
       </div>
 
-      {/* Main Split Card: M3 Tonal Surface Container */}
+      {/* Main Split Interactive Card */}
       <div
         className="anye-surface-plate rounded-[24px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        {/* Left: Apple HIG × M3 Expressive Sliding Segmented Control */}
-        <div className="lg:col-span-5 flex flex-col gap-6">
+        {/* Left: Interactive Anchor <-> Wilderness Field + Tension Dial */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
           <SegmentedControl<PhilosophyTab>
             ariaLabel="切换安与野的精神内核"
             variant="accent"
             value={tab}
-            onChange={setTab}
+            onChange={handleSelectTab}
             options={[
               { id: 'an', label: '安 · ANCHOR' },
               { id: 'ye', label: '野 · WILD' },
             ]}
           />
+
+          {/* Interactive Brand-Board Geometric Wave (Anchor dot -> Concentric Rings -> Prairie Wind Field) */}
+          <div
+            className="anye-surface-low relative rounded-[20px] border p-4 overflow-hidden flex flex-col gap-3"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <svg
+              viewBox="0 0 320 132"
+              className="w-full h-[112px] select-none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="anyeWaveFill" x1="0%" y1="50%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="var(--accent-primary)" stopOpacity="0.06" />
+                  <stop offset="100%" stopColor="var(--accent-primary)" stopOpacity={waveOpacity} />
+                </linearGradient>
+              </defs>
+
+              {/* Horizon reference axis */}
+              <line
+                x1="12"
+                y1="66"
+                x2="308"
+                y2="66"
+                stroke="var(--border-strong)"
+                strokeWidth="0.75"
+                strokeDasharray="3 4"
+              />
+
+              {/* Concentric Anchor Rings (stronger toward 安) */}
+              <circle
+                cx={anchorX}
+                cy="66"
+                r={ringR2}
+                fill="none"
+                stroke="var(--accent-primary)"
+                strokeOpacity={0.48 - wild * 0.24}
+                strokeWidth="1"
+              />
+              <circle
+                cx={anchorX}
+                cy="66"
+                r={ringR1}
+                fill="none"
+                stroke="var(--accent-primary)"
+                strokeOpacity={0.68 - wild * 0.22}
+                strokeWidth="1.2"
+              />
+
+              {/* Sweeping Organic Wilderness Wave (unfolds smoothly toward 野) */}
+              <path
+                d={`M ${anchorX} 66 C ${anchorX + 74} 66, ${anchorX + 130} ${66 - waveLift * 0.65}, 312 ${66 - waveLift} L 312 ${66 + waveSpread * 0.55} C ${anchorX + 136} ${66 + waveSpread * 0.25}, ${anchorX + 76} 66, ${anchorX} 66 Z`}
+                fill="url(#anyeWaveFill)"
+              />
+              <path
+                d={`M ${anchorX} 66 C ${anchorX + 68} 66, ${anchorX + 128} ${66 - waveLift * 0.72}, 312 ${66 - waveLift}`}
+                fill="none"
+                stroke="var(--accent-primary)"
+                strokeOpacity={0.35 + wild * 0.55}
+                strokeWidth="1.4"
+              />
+              <path
+                d={`M ${anchorX} 66 C ${anchorX + 82} 66, ${anchorX + 148} ${66 + waveSpread * 0.45}, 312 ${66 + waveSpread * 0.85}`}
+                fill="none"
+                stroke="var(--accent-primary)"
+                strokeOpacity={0.22 + wild * 0.36}
+                strokeWidth="1"
+              />
+
+              {/* Inner Anchor Core */}
+              <circle
+                cx={anchorX}
+                cy="66"
+                r="5"
+                fill="var(--accent-primary)"
+              />
+            </svg>
+
+            {/* Tactile Range Slider coupling directly to live prairie wind */}
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center justify-between text-xs font-mono-meta">
+                <span style={{ color: tab === 'an' ? 'var(--accent-primary)' : 'var(--text-muted)' }}>
+                  安 · 定力
+                </span>
+                <span style={{ color: 'var(--text-muted)' }}>
+                  拖动感受风场 · {tension}%
+                </span>
+                <span style={{ color: tab === 'ye' ? 'var(--accent-primary)' : 'var(--text-muted)' }}>
+                  野 · 奔赴
+                </span>
+              </div>
+              <div className="min-h-[44px] sm:min-h-[32px] flex items-center">
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={tension}
+                  onChange={(e) => handleSliderChange(Number(e.target.value))}
+                  aria-label="调节安与野的平衡张力并联动草原风场"
+                  className="w-full h-11 sm:h-8 cursor-pointer accent-[var(--accent-primary)]"
+                />
+              </div>
+            </div>
+          </div>
 
           <div className="flex items-end gap-5">
             <span
@@ -146,10 +273,6 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
               </span>
             </div>
           </div>
-
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            很多人觉得「安」和「野」是矛盾的，但在我眼里，心里定得住，反而更敢往外闯。
-          </p>
         </div>
 
         {/* Right: Editorial Narrative */}
@@ -166,11 +289,15 @@ export const AnYeManifesto: React.FC<Props> = ({ onNavigate }) => {
             ))}
           </div>
 
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            很多人觉得「安」和「野」是矛盾的，但在我眼里，心里定得住，反而更敢往外闯。拖动左侧滑杆或切换标签，背景旷野的风速也会随你的心境变化。
+          </p>
+
           <div
             className="pt-4 border-t flex items-center gap-3 text-sm font-display-zh text-[var(--text-primary)]"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <OrblingMini size={16} />
+            <OrblingMini size={18} />
             <span>{active.motto}</span>
           </div>
         </div>

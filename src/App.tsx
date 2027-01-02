@@ -4,9 +4,11 @@ import { Navigation } from './components/Navigation';
 import { PullCordLamp } from './components/PullCordLamp';
 import { WildernessLivingCanvas } from './components/WildernessLivingCanvas';
 import { ReadingProgressOrb } from './components/OrblingElements';
+import { OrblingTrailRunner } from './components/OrblingTrailRunner';
 import { WorkCaseSheet } from './components/WorkCaseSheet';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
+import { triggerPrairieGust } from './utils/prairieBus';
 import { HomePage } from './pages/HomePage';
 import { WorksPage } from './pages/WorksPage';
 import { ArticlesPage } from './pages/ArticlesPage';
@@ -143,6 +145,9 @@ export function App() {
     }
 
     // Keep the persistent WebGL2 prairie panning at unbroken 60fps across page transitions
+    if (page !== activePage) {
+      triggerPrairieGust(0.95);
+    }
     setActivePage(page);
     setDetailId(nextDetail);
     setActiveCaseId(null);
@@ -213,6 +218,16 @@ export function App() {
         soundEnabled={true}
         onToggle={handleToggleTheme}
         onFollowSystem={handleFollowSystem}
+      />
+
+      {/* Trail-Running Translucent Jade Orbling & Prairie Journey Rail */}
+      <OrblingTrailRunner
+        activePage={activePage}
+        theme={theme}
+        onNavigate={handleNavigate}
+        onOpenCase={handleOpenCase}
+        onToggleTheme={handleToggleTheme}
+        onOpenCommand={() => setCommandOpen(true)}
       />
 
       {/* Main Page View with Continuous Atmosphere & Fluid Transition */}
